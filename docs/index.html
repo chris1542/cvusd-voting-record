@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cajon Valley USD — Trustee Voting Records</title>
+  <meta name="description" content="See how each Cajon Valley Union School District board trustee voted, with links to the exact moment in the meeting video.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="#/">
+        <span class="brand-mark">🗳️</span>
+        <span class="brand-text">
+          <strong>Cajon Valley USD</strong>
+          <small>Board of Trustees — Voting Record</small>
+        </span>
+      </a>
+      <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">◐</button>
+    </div>
+  </header>
+
+  <main id="app" class="wrap"></main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Built from official <a href="https://go.boarddocs.com/ca/cvusd/Board.nsf/vpublic?open" target="_blank" rel="noopener">BoardDocs</a> meeting minutes. Vote links jump to the timestamped moment in each meeting's YouTube video.</p>
+      <p class="muted" id="footer-meta"></p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="trustees.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
