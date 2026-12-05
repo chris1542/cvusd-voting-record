@@ -1,7 +1,7 @@
 window.DATA = {
   "district": "Cajon Valley Union School District",
   "committee": "Governing Board",
-  "generated": "2026-08-13",
+  "generated": "2026-12-04",
   "meetings": [
     {
       "date": "2026-07-23",
@@ -478,7 +478,26 @@ window.DATA = {
             "James Miller": "Aye",
             "Karen Clark-Mejia": "Aye",
             "Anthony Carnevale": "Aye",
-            "Jolyana Jirjees": "\u2014",
+            "Jolyana Jirjees": "Absent",
+            "Lily Schworm": "Aye"
+          }
+        },
+        {
+          "section": "10. ACTION ITEMS",
+          "item": "E. Approve: Intellectual Property Assignment and Licensing Agreement by and Between Cajon Valley Union School District and The World of Work Foundation",
+          "motion_by": "Lily Schworm",
+          "second_by": "Anthony Carnevale",
+          "result": "Motion to table: Motion Carries",
+          "desc": "",
+          "unanimous": false,
+          "split": true,
+          "video": "https://youtu.be/TQYG6i9us9Q",
+          "t": 5168,
+          "votes": {
+            "James Miller": "Nay",
+            "Karen Clark-Mejia": "Nay",
+            "Anthony Carnevale": "Aye",
+            "Jolyana Jirjees": "Aye",
             "Lily Schworm": "Aye"
           }
         },
@@ -1168,7 +1187,7 @@ window.DATA = {
           "item": "F. Approve: Intellectual Property Assignment and Licensing Agreement by and Between Cajon Valley Union School District and The World of Work Foundation",
           "motion_by": "Karen Clark-Mejia",
           "second_by": "Anthony Carnevale",
-          "result": "Motion Carries",
+          "result": "Motion to table: Motion Carries",
           "desc": "It is recommended the Governing Board Approve either Option 1 Intellectual Property Assignment and Licensing Agreement or Option 2 Intellectual Property Exclusive Licensing Agreement by and Between Cajon Valley Union School District and The World of Work Foundation.",
           "unanimous": false,
           "split": true,
@@ -1301,7 +1320,7 @@ window.DATA = {
           "item": "M. Adopt Resolution: Cooperative Contract for TadHealth Software",
           "motion_by": "Anthony Carnevale",
           "second_by": "Lily Schworm",
-          "result": "Motion Carries",
+          "result": "Motion to table: Motion Carries",
           "desc": "",
           "unanimous": false,
           "split": true,
@@ -1312,6 +1331,25 @@ window.DATA = {
             "Karen Clark-Mejia": "Nay",
             "Anthony Carnevale": "Aye",
             "Jolyana Jirjees": "Aye",
+            "Lily Schworm": "Aye"
+          }
+        },
+        {
+          "section": "12. COMMUNICATIONS",
+          "item": "C. Public Participation",
+          "motion_by": "Lily Schworm",
+          "second_by": "Anthony Carnevale",
+          "result": "Motion to extend the meeting: Motion Carries",
+          "desc": "",
+          "unanimous": false,
+          "split": true,
+          "video": "https://youtu.be/4g-KwGrYowI",
+          "t": 14581,
+          "votes": {
+            "James Miller": "Nay",
+            "Karen Clark-Mejia": "Aye",
+            "Anthony Carnevale": "Aye",
+            "Jolyana Jirjees": "Absent",
             "Lily Schworm": "Aye"
           }
         }
@@ -2606,7 +2644,7 @@ window.DATA = {
           "item": "K. Approve / Ratify: Consultant Agreements",
           "motion_by": "Anthony Carnevale",
           "second_by": "Lily Schworm",
-          "result": "Motion Carries",
+          "result": "Motion to table Item 16: Motion Carries",
           "desc": "",
           "unanimous": false,
           "split": true,
@@ -2897,7 +2935,7 @@ window.DATA = {
           "votes": {
             "James Miller": "Aye",
             "Karen Clark-Mejia": "Aye",
-            "Anthony Carnevale": "\u2014",
+            "Anthony Carnevale": "Absent",
             "Jolyana Jirjees": "Aye",
             "Lily Schworm": "Aye"
           }
@@ -3472,7 +3510,7 @@ window.DATA = {
           "t": 1724,
           "votes": {
             "James Miller": "Aye",
-            "Karen Clark-Mejia": "\u2014",
+            "Karen Clark-Mejia": "Absent",
             "Anthony Carnevale": "Aye",
             "Jolyana Jirjees": "Aye",
             "Lily Schworm": "Aye"
@@ -3491,7 +3529,7 @@ window.DATA = {
           "t": 1724,
           "votes": {
             "James Miller": "Aye",
-            "Karen Clark-Mejia": "\u2014",
+            "Karen Clark-Mejia": "Absent",
             "Anthony Carnevale": "Aye",
             "Jolyana Jirjees": "Aye",
             "Lily Schworm": "Aye"
@@ -3806,7 +3844,7 @@ window.DATA = {
           "item": "B. Approve: Lease Amendment for Jamacha/Chase Property (El Cajon Center, Inc.)",
           "motion_by": "Anthony Carnevale",
           "second_by": "James Miller",
-          "result": "Motion Carries",
+          "result": "Motion to table this item: Motion Carries",
           "desc": "It is recommended the Governing Board approve Amendment #2 to the property lease with El Cajon Center, Inc. for the Chase/Jamacha property.",
           "unanimous": true,
           "split": false,
@@ -4287,7 +4325,7 @@ window.DATA = {
           "item": "D. Amend Employment Agreement: Superintendent",
           "motion_by": "Anthony Carnevale",
           "second_by": "Lily Schworm",
-          "result": "Motion Fails",
+          "result": "Motion to remove the last sentence from Amendment 6: Motion Fails",
           "desc": "It is recommended the Governing Board approve Amendment No. 6 to reflect a 2% salary increase effective July 1, 2025, attached hereto as Exhibit A, Step 10, to be paid in monthly installments of one-twelfth of such annual salary.",
           "unanimous": false,
           "split": true,
@@ -7920,7 +7958,7 @@ window.DATA = {
             "James Miller": "Aye",
             "Karen Clark-Mejia": "Aye",
             "Anthony Carnevale": "Aye",
-            "Jolyana Jirjees": "\u2014",
+            "Jolyana Jirjees": "Absent",
             "Lily Schworm": "Aye"
           }
         },
@@ -8357,7 +8395,7 @@ window.DATA = {
             "James Miller": "Aye",
             "Karen Clark-Mejia": "Aye",
             "Anthony Carnevale": "Nay",
-            "Jolyana Jirjees": "\u2014",
+            "Jolyana Jirjees": "Absent",
             "Lily Schworm": "Nay"
           }
         },
@@ -8376,7 +8414,7 @@ window.DATA = {
             "James Miller": "Aye",
             "Karen Clark-Mejia": "Aye",
             "Anthony Carnevale": "Aye",
-            "Jolyana Jirjees": "\u2014",
+            "Jolyana Jirjees": "Absent",
             "Lily Schworm": "Aye"
           }
         },
@@ -8395,7 +8433,7 @@ window.DATA = {
             "James Miller": "Aye",
             "Karen Clark-Mejia": "Aye",
             "Anthony Carnevale": "Aye",
-            "Jolyana Jirjees": "\u2014",
+            "Jolyana Jirjees": "Absent",
             "Lily Schworm": "Aye"
           }
         },
@@ -8414,7 +8452,7 @@ window.DATA = {
             "James Miller": "Aye",
             "Karen Clark-Mejia": "Aye",
             "Anthony Carnevale": "Aye",
-            "Jolyana Jirjees": "\u2014",
+            "Jolyana Jirjees": "Absent",
             "Lily Schworm": "Aye"
           }
         },
@@ -8433,7 +8471,7 @@ window.DATA = {
             "James Miller": "Aye",
             "Karen Clark-Mejia": "Aye",
             "Anthony Carnevale": "Aye",
-            "Jolyana Jirjees": "\u2014",
+            "Jolyana Jirjees": "Absent",
             "Lily Schworm": "Aye"
           }
         },
@@ -8452,7 +8490,7 @@ window.DATA = {
             "James Miller": "Aye",
             "Karen Clark-Mejia": "Aye",
             "Anthony Carnevale": "Aye",
-            "Jolyana Jirjees": "\u2014",
+            "Jolyana Jirjees": "Absent",
             "Lily Schworm": "Aye"
           }
         },
@@ -8471,7 +8509,7 @@ window.DATA = {
             "James Miller": "Aye",
             "Karen Clark-Mejia": "Aye",
             "Anthony Carnevale": "Aye",
-            "Jolyana Jirjees": "\u2014",
+            "Jolyana Jirjees": "Absent",
             "Lily Schworm": "Aye"
           }
         },
@@ -8490,7 +8528,7 @@ window.DATA = {
             "James Miller": "Aye",
             "Karen Clark-Mejia": "Aye",
             "Anthony Carnevale": "Aye",
-            "Jolyana Jirjees": "\u2014",
+            "Jolyana Jirjees": "Absent",
             "Lily Schworm": "Aye"
           }
         },
@@ -8509,7 +8547,7 @@ window.DATA = {
             "James Miller": "Aye",
             "Karen Clark-Mejia": "Aye",
             "Anthony Carnevale": "Aye",
-            "Jolyana Jirjees": "\u2014",
+            "Jolyana Jirjees": "Absent",
             "Lily Schworm": "Aye"
           }
         },
@@ -8528,7 +8566,7 @@ window.DATA = {
             "James Miller": "Aye",
             "Karen Clark-Mejia": "Aye",
             "Anthony Carnevale": "Aye",
-            "Jolyana Jirjees": "\u2014",
+            "Jolyana Jirjees": "Absent",
             "Lily Schworm": "Aye"
           }
         },
@@ -8547,7 +8585,7 @@ window.DATA = {
             "James Miller": "Aye",
             "Karen Clark-Mejia": "Aye",
             "Anthony Carnevale": "Aye",
-            "Jolyana Jirjees": "\u2014",
+            "Jolyana Jirjees": "Absent",
             "Lily Schworm": "Aye"
           }
         },
@@ -8566,7 +8604,7 @@ window.DATA = {
             "James Miller": "Aye",
             "Karen Clark-Mejia": "Aye",
             "Anthony Carnevale": "Aye",
-            "Jolyana Jirjees": "\u2014",
+            "Jolyana Jirjees": "Absent",
             "Lily Schworm": "Aye"
           }
         },
@@ -8585,7 +8623,7 @@ window.DATA = {
             "James Miller": "Aye",
             "Karen Clark-Mejia": "Aye",
             "Anthony Carnevale": "Aye",
-            "Jolyana Jirjees": "\u2014",
+            "Jolyana Jirjees": "Absent",
             "Lily Schworm": "Aye"
           }
         },
@@ -8604,7 +8642,7 @@ window.DATA = {
             "James Miller": "Aye",
             "Karen Clark-Mejia": "Aye",
             "Anthony Carnevale": "Aye",
-            "Jolyana Jirjees": "\u2014",
+            "Jolyana Jirjees": "Absent",
             "Lily Schworm": "Aye"
           }
         },
@@ -8623,7 +8661,7 @@ window.DATA = {
             "James Miller": "Aye",
             "Karen Clark-Mejia": "Aye",
             "Anthony Carnevale": "Aye",
-            "Jolyana Jirjees": "\u2014",
+            "Jolyana Jirjees": "Absent",
             "Lily Schworm": "Aye"
           }
         }
@@ -8691,7 +8729,7 @@ window.DATA = {
             "James Miller": "Aye",
             "Karen Clark-Mejia": "Aye",
             "Anthony Carnevale": "Nay",
-            "Jolyana Jirjees": "\u2014",
+            "Jolyana Jirjees": "Absent",
             "Lily Schworm": "Aye"
           }
         },
@@ -8710,7 +8748,7 @@ window.DATA = {
             "James Miller": "Aye",
             "Karen Clark-Mejia": "Aye",
             "Anthony Carnevale": "Nay",
-            "Jolyana Jirjees": "\u2014",
+            "Jolyana Jirjees": "Absent",
             "Lily Schworm": "Aye"
           }
         },
@@ -9533,7 +9571,7 @@ window.DATA = {
           "item": "12. ACTION ITEMS",
           "motion_by": "Anthony Carnevale",
           "second_by": "Lily Schworm",
-          "result": "Motion Carries",
+          "result": "Motion to amend the motion: Motion Carries",
           "desc": "",
           "unanimous": false,
           "split": true,
@@ -10173,6 +10211,24 @@ window.DATA = {
       ],
       "votes": [
         {
+          "section": "4. ADOPTION OF AGENDA",
+          "item": "Adoption of Agenda",
+          "motion_by": "Anthony Carnevale",
+          "second_by": "Jolyana Jirjees",
+          "result": "Motion Carries",
+          "desc": "It is recommended the Governing Board adopt the agenda less Action Item A, Bostonia Charter School Accountability Report Card (SARC) as it was withdrawn by staff.",
+          "unanimous": true,
+          "split": false,
+          "video": "https://www.youtube.com/watch?v=S7P-SHDaY3A",
+          "t": 2,
+          "votes": {
+            "Karen Clark-Mejia": "Aye",
+            "Anthony Carnevale": "Aye",
+            "Jolyana Jirjees": "Aye",
+            "Lily Schworm": "Aye"
+          }
+        },
+        {
           "section": "5. ACTION",
           "item": "Approve: Bostonia Charter School Accountability Report Card (SARC) - 2023-2024",
           "motion_by": "Anthony Carnevale",
@@ -10435,7 +10491,7 @@ window.DATA = {
           "item": "Approve: Board Meeting Minutes",
           "motion_by": "Karen Clark-Mejia",
           "second_by": "Anthony Carnevale",
-          "result": "Motion Carries",
+          "result": "Motion to table the minutes: Motion Carries",
           "desc": "It is recommended the Governing Board approve minutes from the December 17, 2024 Annual Reorganization of the Board and Regular Board Meeting.",
           "unanimous": false,
           "split": true,
@@ -10815,7 +10871,7 @@ window.DATA = {
           "item": "Approve: School Accountability Report Card (SARC) - 2023-2024",
           "motion_by": "James Miller",
           "second_by": "Anthony Carnevale",
-          "result": "Motion Carries",
+          "result": "Motion to amend the motion to remove the Bostonia Global SARC: Motion Carries",
           "desc": "It is recommended the Governing Board approve the School Accountability Report Card for 2023-2024.",
           "unanimous": true,
           "split": false,
@@ -10961,7 +11017,7 @@ window.DATA = {
         },
         {
           "section": "9. ANNUAL REORGANIZATION OF THE BOARD",
-          "item": "Results: 5-0",
+          "item": "Appoint: Superintendent as Secretary to the Governing Board (Education Code 35025)",
           "motion_by": "James Miller",
           "second_by": "Anthony Carnevale",
           "result": "Motion Carries",
@@ -11306,7 +11362,7 @@ window.DATA = {
           "item": "13. ACTION ITEMS",
           "motion_by": null,
           "second_by": "Lily",
-          "result": "Motion Carries (4-1)",
+          "result": "Motion to table: Motion Carries (4-1)",
           "desc": "",
           "unanimous": false,
           "split": true,
@@ -11496,7 +11552,7 @@ window.DATA = {
           "item": "Adopt Resolution: Kidinnu Academy Charter School Material Revision",
           "motion_by": "Jolyana Jirjees",
           "second_by": "Lily Schworm",
-          "result": "Motion Carries (5-0)",
+          "result": "Motion to table: Motion Carries (5-0)",
           "desc": "",
           "unanimous": true,
           "split": false,
@@ -11515,7 +11571,7 @@ window.DATA = {
           "item": "Discuss Future Agenda Items",
           "motion_by": "Karen Clark-Mejia",
           "second_by": null,
-          "result": "Motion Carries (4-0)",
+          "result": "Motion to adjourn open session: Motion Carries (4-0)",
           "desc": "",
           "unanimous": false,
           "split": true,
@@ -11595,7 +11651,7 @@ window.DATA = {
           "video": null,
           "t": null,
           "votes": {
-            "James Miller": "\u2014",
+            "James Miller": "Absent",
             "Karen Clark-Mejia": "Aye",
             "Anthony Carnevale": "Aye",
             "Jolyana Jirjees": "Aye",
@@ -11614,7 +11670,7 @@ window.DATA = {
           "video": null,
           "t": null,
           "votes": {
-            "James Miller": "\u2014",
+            "James Miller": "Absent",
             "Karen Clark-Mejia": "Aye",
             "Anthony Carnevale": "Aye",
             "Jolyana Jirjees": "Aye",
@@ -11633,7 +11689,7 @@ window.DATA = {
           "video": null,
           "t": null,
           "votes": {
-            "James Miller": "\u2014",
+            "James Miller": "Absent",
             "Karen Clark-Mejia": "Aye",
             "Anthony Carnevale": "Aye",
             "Jolyana Jirjees": "Aye",
@@ -11652,7 +11708,7 @@ window.DATA = {
           "video": null,
           "t": null,
           "votes": {
-            "James Miller": "\u2014",
+            "James Miller": "Absent",
             "Karen Clark-Mejia": "Aye",
             "Anthony Carnevale": "Aye",
             "Jolyana Jirjees": "Aye",
@@ -11671,7 +11727,7 @@ window.DATA = {
           "video": null,
           "t": null,
           "votes": {
-            "James Miller": "\u2014",
+            "James Miller": "Absent",
             "Karen Clark-Mejia": "Aye",
             "Anthony Carnevale": "Aye",
             "Jolyana Jirjees": "Aye",
@@ -11690,7 +11746,7 @@ window.DATA = {
           "video": null,
           "t": null,
           "votes": {
-            "James Miller": "\u2014",
+            "James Miller": "Absent",
             "Karen Clark-Mejia": "Aye",
             "Anthony Carnevale": "Aye",
             "Jolyana Jirjees": "Aye",
@@ -11709,7 +11765,7 @@ window.DATA = {
           "video": null,
           "t": null,
           "votes": {
-            "James Miller": "\u2014",
+            "James Miller": "Absent",
             "Karen Clark-Mejia": "Aye",
             "Anthony Carnevale": "Aye",
             "Jolyana Jirjees": "Aye",
@@ -11747,7 +11803,7 @@ window.DATA = {
           "video": null,
           "t": null,
           "votes": {
-            "James Miller": "\u2014",
+            "James Miller": "Absent",
             "Karen Clark-Mejia": "Aye",
             "Anthony Carnevale": "Aye",
             "Jolyana Jirjees": "Aye",
@@ -11766,7 +11822,7 @@ window.DATA = {
           "video": null,
           "t": null,
           "votes": {
-            "James Miller": "\u2014",
+            "James Miller": "Absent",
             "Karen Clark-Mejia": "Aye",
             "Anthony Carnevale": "Aye",
             "Jolyana Jirjees": "Aye",
@@ -11785,7 +11841,7 @@ window.DATA = {
           "video": null,
           "t": null,
           "votes": {
-            "James Miller": "\u2014",
+            "James Miller": "Absent",
             "Karen Clark-Mejia": "Aye",
             "Anthony Carnevale": "Aye",
             "Jolyana Jirjees": "Aye",
@@ -11804,7 +11860,7 @@ window.DATA = {
           "video": null,
           "t": null,
           "votes": {
-            "James Miller": "\u2014",
+            "James Miller": "Absent",
             "Karen Clark-Mejia": "Aye",
             "Anthony Carnevale": "Aye",
             "Jolyana Jirjees": "Aye",
@@ -11823,7 +11879,7 @@ window.DATA = {
           "video": null,
           "t": null,
           "votes": {
-            "James Miller": "\u2014",
+            "James Miller": "Absent",
             "Karen Clark-Mejia": "Aye",
             "Anthony Carnevale": "Aye",
             "Jolyana Jirjees": "Aye",
@@ -11842,7 +11898,7 @@ window.DATA = {
           "video": null,
           "t": null,
           "votes": {
-            "James Miller": "\u2014",
+            "James Miller": "Absent",
             "Karen Clark-Mejia": "Aye",
             "Anthony Carnevale": "Aye",
             "Jolyana Jirjees": "Aye",
@@ -11861,7 +11917,7 @@ window.DATA = {
           "video": null,
           "t": null,
           "votes": {
-            "James Miller": "\u2014",
+            "James Miller": "Absent",
             "Karen Clark-Mejia": "Aye",
             "Anthony Carnevale": "Aye",
             "Jolyana Jirjees": "Aye",
@@ -11880,7 +11936,7 @@ window.DATA = {
           "video": null,
           "t": null,
           "votes": {
-            "James Miller": "\u2014",
+            "James Miller": "Absent",
             "Karen Clark-Mejia": "Aye",
             "Anthony Carnevale": "Aye",
             "Jolyana Jirjees": "Aye",
@@ -11918,7 +11974,7 @@ window.DATA = {
           "video": null,
           "t": null,
           "votes": {
-            "James Miller": "\u2014",
+            "James Miller": "Absent",
             "Karen Clark-Mejia": "Aye",
             "Anthony Carnevale": "Aye",
             "Jolyana Jirjees": "Aye",
@@ -11937,7 +11993,7 @@ window.DATA = {
           "video": null,
           "t": null,
           "votes": {
-            "James Miller": "\u2014",
+            "James Miller": "Absent",
             "Karen Clark-Mejia": "Aye",
             "Anthony Carnevale": "Aye",
             "Jolyana Jirjees": "Aye",
@@ -11949,14 +12005,14 @@ window.DATA = {
           "item": "Adopt: 2025 Board Meeting Schedule",
           "motion_by": "Anthony Carnevale",
           "second_by": "Lily Schworm",
-          "result": "Motion Carries",
+          "result": "Motion to table: Motion Carries",
           "desc": "It is recommended the Governing Board adopt the Board Meeting Schedule for 2025.",
           "unanimous": true,
           "split": false,
           "video": null,
           "t": null,
           "votes": {
-            "James Miller": "\u2014",
+            "James Miller": "Absent",
             "Karen Clark-Mejia": "Aye",
             "Anthony Carnevale": "Aye",
             "Jolyana Jirjees": "Aye",
@@ -11975,7 +12031,7 @@ window.DATA = {
           "video": null,
           "t": null,
           "votes": {
-            "James Miller": "\u2014",
+            "James Miller": "Absent",
             "Karen Clark-Mejia": "Aye",
             "Anthony Carnevale": "Aye",
             "Jolyana Jirjees": "Aye",
@@ -11987,14 +12043,14 @@ window.DATA = {
           "item": "D. First Reading/Adoption: Board Policy \u2013 Cyber Bullying \u2013 Students",
           "motion_by": "Lily Schworm",
           "second_by": "Karen Clark-Mejia",
-          "result": "Motion Carries",
+          "result": "Motion to table: Motion Carries",
           "desc": "It is recommended the Governing Board conduct a first reading and adopt the proposed Student Cyber Bullying Policy.",
           "unanimous": true,
           "split": false,
           "video": null,
           "t": null,
           "votes": {
-            "James Miller": "\u2014",
+            "James Miller": "Absent",
             "Karen Clark-Mejia": "Aye",
             "Anthony Carnevale": "Aye",
             "Jolyana Jirjees": "Aye",
@@ -12006,14 +12062,14 @@ window.DATA = {
           "item": "E. First Reading/Adoption: Board Policy \u2013 Cyber Bullying - District Employees",
           "motion_by": "Anthony Carnevale",
           "second_by": "Jolyana Jirjees",
-          "result": "Motion Carries",
+          "result": "Motion to table with instruction to staff: Motion Carries",
           "desc": "It is recommended the Governing Board conduct a first reading and adopt the proposed District Employees Cyber Bullying Policy.",
           "unanimous": true,
           "split": false,
           "video": null,
           "t": null,
           "votes": {
-            "James Miller": "\u2014",
+            "James Miller": "Absent",
             "Karen Clark-Mejia": "Aye",
             "Anthony Carnevale": "Aye",
             "Jolyana Jirjees": "Aye",
@@ -12032,7 +12088,7 @@ window.DATA = {
           "video": null,
           "t": null,
           "votes": {
-            "James Miller": "\u2014",
+            "James Miller": "Absent",
             "Karen Clark-Mejia": "Aye",
             "Anthony Carnevale": "Aye",
             "Jolyana Jirjees": "Aye",
@@ -12051,7 +12107,7 @@ window.DATA = {
           "video": null,
           "t": null,
           "votes": {
-            "James Miller": "\u2014",
+            "James Miller": "Absent",
             "Karen Clark-Mejia": "Aye",
             "Anthony Carnevale": "Aye",
             "Jolyana Jirjees": "Aye",
@@ -12070,7 +12126,7 @@ window.DATA = {
           "video": null,
           "t": null,
           "votes": {
-            "James Miller": "\u2014",
+            "James Miller": "Absent",
             "Karen Clark-Mejia": "Aye",
             "Anthony Carnevale": "Aye",
             "Jolyana Jirjees": "Aye",
@@ -12630,7 +12686,7 @@ window.DATA = {
             "James Miller": "Aye",
             "Karen Clark-Mejia": "Aye",
             "Anthony Carnevale": "Aye",
-            "Jolyana Jirjees": "\u2014",
+            "Jolyana Jirjees": "Absent",
             "Lily Schworm": "Aye"
           }
         },
@@ -12668,7 +12724,7 @@ window.DATA = {
             "James Miller": "Aye",
             "Karen Clark-Mejia": "Aye",
             "Anthony Carnevale": "Aye",
-            "Jolyana Jirjees": "\u2014",
+            "Jolyana Jirjees": "Absent",
             "Lily Schworm": "Aye"
           }
         },
@@ -12687,7 +12743,7 @@ window.DATA = {
             "James Miller": "Aye",
             "Karen Clark-Mejia": "Aye",
             "Anthony Carnevale": "Aye",
-            "Jolyana Jirjees": "\u2014",
+            "Jolyana Jirjees": "Absent",
             "Lily Schworm": "Aye"
           }
         },
@@ -12706,7 +12762,7 @@ window.DATA = {
             "James Miller": "Aye",
             "Karen Clark-Mejia": "Aye",
             "Anthony Carnevale": "Aye",
-            "Jolyana Jirjees": "\u2014",
+            "Jolyana Jirjees": "Absent",
             "Lily Schworm": "Aye"
           }
         },
@@ -12725,7 +12781,7 @@ window.DATA = {
             "James Miller": "Aye",
             "Karen Clark-Mejia": "Aye",
             "Anthony Carnevale": "Aye",
-            "Jolyana Jirjees": "\u2014",
+            "Jolyana Jirjees": "Absent",
             "Lily Schworm": "Aye"
           }
         },
@@ -12763,7 +12819,7 @@ window.DATA = {
             "James Miller": "Aye",
             "Karen Clark-Mejia": "Aye",
             "Anthony Carnevale": "Aye",
-            "Jolyana Jirjees": "\u2014",
+            "Jolyana Jirjees": "Absent",
             "Lily Schworm": "Aye"
           }
         },
@@ -12782,7 +12838,7 @@ window.DATA = {
             "James Miller": "Aye",
             "Karen Clark-Mejia": "Aye",
             "Anthony Carnevale": "Aye",
-            "Jolyana Jirjees": "\u2014",
+            "Jolyana Jirjees": "Absent",
             "Lily Schworm": "Aye"
           }
         },
@@ -12801,7 +12857,7 @@ window.DATA = {
             "James Miller": "Aye",
             "Karen Clark-Mejia": "Aye",
             "Anthony Carnevale": "Aye",
-            "Jolyana Jirjees": "\u2014",
+            "Jolyana Jirjees": "Absent",
             "Lily Schworm": "Aye"
           }
         },
@@ -12820,7 +12876,7 @@ window.DATA = {
             "James Miller": "Aye",
             "Karen Clark-Mejia": "Aye",
             "Anthony Carnevale": "Aye",
-            "Jolyana Jirjees": "\u2014",
+            "Jolyana Jirjees": "Absent",
             "Lily Schworm": "Aye"
           }
         },
@@ -12839,7 +12895,7 @@ window.DATA = {
             "James Miller": "Aye",
             "Karen Clark-Mejia": "Aye",
             "Anthony Carnevale": "Aye",
-            "Jolyana Jirjees": "\u2014",
+            "Jolyana Jirjees": "Absent",
             "Lily Schworm": "Aye"
           }
         },
@@ -12858,7 +12914,7 @@ window.DATA = {
             "James Miller": "Aye",
             "Karen Clark-Mejia": "Aye",
             "Anthony Carnevale": "Aye",
-            "Jolyana Jirjees": "\u2014",
+            "Jolyana Jirjees": "Absent",
             "Lily Schworm": "Aye"
           }
         },
@@ -12877,7 +12933,7 @@ window.DATA = {
             "James Miller": "Aye",
             "Karen Clark-Mejia": "Aye",
             "Anthony Carnevale": "Aye",
-            "Jolyana Jirjees": "\u2014",
+            "Jolyana Jirjees": "Absent",
             "Lily Schworm": "Aye"
           }
         },
@@ -12896,7 +12952,7 @@ window.DATA = {
             "James Miller": "Aye",
             "Karen Clark-Mejia": "Aye",
             "Anthony Carnevale": "Aye",
-            "Jolyana Jirjees": "\u2014",
+            "Jolyana Jirjees": "Absent",
             "Lily Schworm": "Aye"
           }
         },
@@ -12915,7 +12971,7 @@ window.DATA = {
             "James Miller": "Aye",
             "Karen Clark-Mejia": "Aye",
             "Anthony Carnevale": "Aye",
-            "Jolyana Jirjees": "\u2014",
+            "Jolyana Jirjees": "Absent",
             "Lily Schworm": "Aye"
           }
         },
@@ -12934,7 +12990,7 @@ window.DATA = {
             "James Miller": "Aye",
             "Karen Clark-Mejia": "Aye",
             "Anthony Carnevale": "Aye",
-            "Jolyana Jirjees": "\u2014",
+            "Jolyana Jirjees": "Absent",
             "Lily Schworm": "Aye"
           }
         },
@@ -12953,7 +13009,7 @@ window.DATA = {
             "James Miller": "Aye",
             "Karen Clark-Mejia": "Aye",
             "Anthony Carnevale": "Aye",
-            "Jolyana Jirjees": "\u2014",
+            "Jolyana Jirjees": "Absent",
             "Lily Schworm": "Aye"
           }
         },
@@ -13035,7 +13091,26 @@ window.DATA = {
         },
         {
           "section": "13. ACTION ITEMS",
-          "item": "Noes: Anthony Carnevale, Lily Schworm",
+          "item": "Approve: Agreement between Beable Education, Inc.and Cajon Valley Union School District",
+          "motion_by": "James Miller",
+          "second_by": "Karen Clark-Mejia",
+          "result": "Motion Carries",
+          "desc": "",
+          "unanimous": false,
+          "split": true,
+          "video": null,
+          "t": null,
+          "votes": {
+            "James Miller": "Aye",
+            "Karen Clark-Mejia": "Aye",
+            "Anthony Carnevale": "Nay",
+            "Jolyana Jirjees": "Aye",
+            "Lily Schworm": "Nay"
+          }
+        },
+        {
+          "section": "13. ACTION ITEMS",
+          "item": "Approve / Ratify: Consultant Agreements",
           "motion_by": "Lily Schworm",
           "second_by": "Anthony Carnevale",
           "result": "Motion Carries",
@@ -13102,7 +13177,7 @@ window.DATA = {
           "video": null,
           "t": null,
           "votes": {
-            "James Miller": "\u2014",
+            "James Miller": "Absent",
             "Karen Clark-Mejia": "Aye",
             "Anthony Carnevale": "Aye",
             "Jolyana Jirjees": "Aye",
@@ -13121,7 +13196,7 @@ window.DATA = {
           "video": null,
           "t": null,
           "votes": {
-            "James Miller": "\u2014",
+            "James Miller": "Absent",
             "Karen Clark-Mejia": "Aye",
             "Anthony Carnevale": "Aye",
             "Jolyana Jirjees": "Aye",
@@ -13140,7 +13215,7 @@ window.DATA = {
           "video": null,
           "t": null,
           "votes": {
-            "James Miller": "\u2014",
+            "James Miller": "Absent",
             "Karen Clark-Mejia": "Aye",
             "Anthony Carnevale": "Aye",
             "Jolyana Jirjees": "Aye",
@@ -13159,7 +13234,7 @@ window.DATA = {
           "video": null,
           "t": null,
           "votes": {
-            "James Miller": "\u2014",
+            "James Miller": "Absent",
             "Karen Clark-Mejia": "Aye",
             "Anthony Carnevale": "Aye",
             "Jolyana Jirjees": "Aye",
@@ -13178,7 +13253,7 @@ window.DATA = {
           "video": null,
           "t": null,
           "votes": {
-            "James Miller": "\u2014",
+            "James Miller": "Absent",
             "Karen Clark-Mejia": "Aye",
             "Anthony Carnevale": "Aye",
             "Jolyana Jirjees": "Aye",
@@ -13277,7 +13352,7 @@ window.DATA = {
           "item": "9. CONSENT ITEMS",
           "motion_by": "Jim Miller to table",
           "second_by": "Karen Clark-Mejia",
-          "result": "Motion Carries",
+          "result": "Motion to table: Motion Carries",
           "desc": "",
           "unanimous": true,
           "split": false,
@@ -13600,7 +13675,7 @@ window.DATA = {
           "item": "L. Approve: Memorandum of Understanding between Beable Education, Inc.and Cajon Valley Union School District",
           "motion_by": "Anthony",
           "second_by": "Lily",
-          "result": "Motion Carries",
+          "result": "Motion to table: Motion Carries",
           "desc": "",
           "unanimous": false,
           "split": true,
@@ -14044,7 +14119,7 @@ window.DATA = {
             "James Miller": "Aye",
             "Karen Clark-Mejia": "Aye",
             "Anthony Carnevale": "Aye",
-            "Jolyana Jirjees": "\u2014",
+            "Jolyana Jirjees": "Absent",
             "Lily Schworm": "Aye"
           }
         },
@@ -14063,7 +14138,7 @@ window.DATA = {
             "James Miller": "Aye",
             "Karen Clark-Mejia": "Aye",
             "Anthony Carnevale": "Nay",
-            "Jolyana Jirjees": "\u2014",
+            "Jolyana Jirjees": "Absent",
             "Lily Schworm": "Aye"
           }
         },
@@ -14207,6 +14282,25 @@ window.DATA = {
           "second_by": "Anthony Carnevale",
           "result": "Motion Carries",
           "desc": "It is recommended the Governing Board approve architectural and engineering services by HED for additional classrooms at listed schools; and authorize staff to execute necessary documents.",
+          "unanimous": true,
+          "split": false,
+          "video": null,
+          "t": null,
+          "votes": {
+            "James Miller": "Aye",
+            "Karen Clark-Mejia": "Aye",
+            "Anthony Carnevale": "Aye",
+            "Jolyana Jirjees": "Aye",
+            "Lily Schworm": "Aye"
+          }
+        },
+        {
+          "section": "12. ACTION ITEMS",
+          "item": "O. Approve / Ratify: Consultant Agreements",
+          "motion_by": "Anthony Carnevale",
+          "second_by": "Karen Clark-Mejia",
+          "result": "Motion Carries",
+          "desc": "It is recommended the Governing Board approve/ratify the consultant agreements listed.",
           "unanimous": true,
           "split": false,
           "video": null,
@@ -15643,7 +15737,7 @@ window.DATA = {
           "item": "14. ACTION ITEMS",
           "motion_by": "Anthony Carnevale to approve",
           "second_by": "Karen Clark-Mejia",
-          "result": "Motion Carries",
+          "result": "Motion to table: Motion Carries",
           "desc": "",
           "unanimous": true,
           "split": false,
@@ -16549,7 +16643,7 @@ window.DATA = {
             "James Miller": "Aye",
             "Karen Clark-Mejia": "Aye",
             "Anthony Carnevale": "Aye",
-            "Jolyana Jirjees": "\u2014"
+            "Jolyana Jirjees": "Absent"
           }
         },
         {
@@ -16595,6 +16689,24 @@ window.DATA = {
           "second_by": "Anthony Carnevale",
           "result": "Motion Carries",
           "desc": "It is recommended the Governing Board approve the recommendations of the Administrative Hearing Panel in the matter of Student 2023/2024 \u2013 AH#06.",
+          "unanimous": true,
+          "split": false,
+          "video": null,
+          "t": null,
+          "votes": {
+            "James Miller": "Aye",
+            "Karen Clark-Mejia": "Aye",
+            "Anthony Carnevale": "Aye",
+            "Jolyana Jirjees": "Aye"
+          }
+        },
+        {
+          "section": "9. CONSENT ITEMS",
+          "item": "A. Approve: Consent Agenda",
+          "motion_by": "Anthony Carnevale",
+          "second_by": "Karen Clark-Mejia",
+          "result": "Motion Carries",
+          "desc": "It is recommended the Governing Board approve Consent Agenda presented.",
           "unanimous": true,
           "split": false,
           "video": null,
@@ -16879,7 +16991,7 @@ window.DATA = {
         {
           "section": "10. ACTION ITEMS",
           "item": "L. Approve: Educators Cooperative Consultant Proposal \u2013 Community Schools Planning Grant",
-          "motion_by": "James Miller to adopt with modification by the Board to stipulate money to be used for academics and no clinics",
+          "motion_by": "James Miller",
           "second_by": "Karen Clark-Mejia",
           "result": "Motion Fails",
           "desc": "",
@@ -16977,7 +17089,7 @@ window.DATA = {
           "item": "6. ACTION ITEMS",
           "motion_by": null,
           "second_by": "Jolyana",
-          "result": "Motion Fails",
+          "result": "Motion to adjourn: Motion Fails",
           "desc": "",
           "unanimous": false,
           "split": true,
@@ -16987,6 +17099,24 @@ window.DATA = {
             "James Miller": "Nay",
             "Karen Clark-Mejia": "Nay",
             "Anthony Carnevale": "Aye",
+            "Jolyana Jirjees": "Aye"
+          }
+        },
+        {
+          "section": "6. ACTION ITEMS",
+          "item": "6. ACTION ITEMS",
+          "motion_by": null,
+          "second_by": null,
+          "result": "Motion Carries",
+          "desc": "",
+          "unanimous": false,
+          "split": true,
+          "video": null,
+          "t": null,
+          "votes": {
+            "James Miller": "Aye",
+            "Karen Clark-Mejia": "Aye",
+            "Anthony Carnevale": "Abstain",
             "Jolyana Jirjees": "Aye"
           }
         }
@@ -17018,6 +17148,25 @@ window.DATA = {
         {
           "section": "5. ADOPTION OF AGENDA",
           "item": "A. Adoption of Agenda",
+          "motion_by": null,
+          "second_by": "Karen Clark-Mejia",
+          "result": "Motion Carries",
+          "desc": "",
+          "unanimous": true,
+          "split": false,
+          "video": null,
+          "t": null,
+          "votes": {
+            "Jo Alegria": "Aye",
+            "James Miller": "Aye",
+            "Karen Clark-Mejia": "Aye",
+            "Anthony Carnevale": "Aye",
+            "Jolyana Jirjees": "Aye"
+          }
+        },
+        {
+          "section": "5. ADOPTION OF AGENDA",
+          "item": "A. Adoption of Agenda",
           "motion_by": "Karen Clark-Mejia",
           "second_by": "Jolyana Jirjees",
           "result": "Motion Carries",
@@ -17037,7 +17186,7 @@ window.DATA = {
         {
           "section": "8. CONSENT ITEMS",
           "item": "I. Renew Bid: Student Charter Bus Transportation Services",
-          "motion_by": "Jo Alegria to approve consent agenda as presented",
+          "motion_by": "Jo Alegria",
           "second_by": "Anthony Carnevale",
           "result": "Motion Carries",
           "desc": "",
@@ -17093,6 +17242,25 @@ window.DATA = {
         },
         {
           "section": "9. ACTION ITEMS",
+          "item": "C. Approve: Variable Term Waiver (Ed. Spec: Mild/Moderate)",
+          "motion_by": null,
+          "second_by": "Jo Alegria",
+          "result": "Motion Carries",
+          "desc": "It is recommended the Governing Board approve the Variable Term Waiver.",
+          "unanimous": true,
+          "split": false,
+          "video": null,
+          "t": null,
+          "votes": {
+            "Jo Alegria": "Aye",
+            "James Miller": "Aye",
+            "Karen Clark-Mejia": "Aye",
+            "Anthony Carnevale": "Aye",
+            "Jolyana Jirjees": "Aye"
+          }
+        },
+        {
+          "section": "9. ACTION ITEMS",
           "item": "D. Approve: Project Inspection Services (Various Projects)",
           "motion_by": "Jo Alegria",
           "second_by": "Karen Clark-Mejia",
@@ -17115,7 +17283,7 @@ window.DATA = {
           "item": "E. First Reading/Adoption: Board Policy Updates",
           "motion_by": null,
           "second_by": "Jolyana Jirjees",
-          "result": "Motion Carries",
+          "result": "Motion to table: Motion Carries",
           "desc": "",
           "unanimous": false,
           "split": true,
@@ -17132,7 +17300,7 @@ window.DATA = {
         {
           "section": "9. ACTION ITEMS",
           "item": "F. Approve/Ratify: Consultant Agreements",
-          "motion_by": "Jolyana Jirjees to approve Consultant Agreements less #9 Getting Smart",
+          "motion_by": "Jolyana Jirjees",
           "second_by": "Karen Clark-Mejia",
           "result": "Motion Carries",
           "desc": "It is recommended the Governing Board approve/ratify the consultant agreements listed.",
@@ -17511,7 +17679,7 @@ window.DATA = {
           "item": "H. Approve/Ratify: Consultant Agreements",
           "motion_by": "Anthony Carnevale",
           "second_by": "Jolyana Jirjees",
-          "result": "Motion Fails",
+          "result": "Motion to table: Motion Fails",
           "desc": "",
           "unanimous": false,
           "split": true,
@@ -17547,7 +17715,7 @@ window.DATA = {
           "item": "H. Approve/Ratify: Consultant Agreements",
           "motion_by": null,
           "second_by": "Anthony Carnevale",
-          "result": "Motion Carries",
+          "result": "Motion to table pending additional information from staff: Motion Carries",
           "desc": "",
           "unanimous": true,
           "split": false,
@@ -17677,7 +17845,7 @@ window.DATA = {
         {
           "section": "9. CONSENT ITEMS",
           "item": "Approve: Board Meeting Minutes",
-          "motion_by": "facilitated meeting)",
+          "motion_by": "Karen Clark-Mejia",
           "second_by": "Jo Alegria",
           "result": "Motion Carries",
           "desc": "",
@@ -17694,9 +17862,27 @@ window.DATA = {
         },
         {
           "section": "9. CONSENT ITEMS",
-          "item": "Approve: Gifts and Donations",
-          "motion_by": "James Miller to table this matter",
-          "second_by": "Jo Alegria",
+          "item": "Approve: Travel and Conference",
+          "motion_by": "Jo Alegria",
+          "second_by": "Karen Clark-Mejia",
+          "result": "Motion Carries",
+          "desc": "",
+          "unanimous": false,
+          "split": true,
+          "video": null,
+          "t": null,
+          "votes": {
+            "Jo Alegria": "Aye",
+            "Karen Clark-Mejia": "Aye",
+            "Anthony Carnevale": "Nay",
+            "Jolyana Jirjees": "\u2014"
+          }
+        },
+        {
+          "section": "9. CONSENT ITEMS",
+          "item": "Approve/Ratify: Consultant Agreements",
+          "motion_by": "Anthony Carnevale",
+          "second_by": "Jolyana Jirjees",
           "result": "Motion Carries",
           "desc": "",
           "unanimous": true,
@@ -17713,7 +17899,25 @@ window.DATA = {
         {
           "section": "9. CONSENT ITEMS",
           "item": "9. CONSENT ITEMS",
-          "motion_by": "Anthony Carnevale to approve with/SDCOE removing DSYS from the agreement & potential",
+          "motion_by": "James Miller",
+          "second_by": "Jo Alegria",
+          "result": "Motion to table this matter: Motion Carries",
+          "desc": "",
+          "unanimous": true,
+          "split": false,
+          "video": null,
+          "t": null,
+          "votes": {
+            "Jo Alegria": "Aye",
+            "Karen Clark-Mejia": "Aye",
+            "Anthony Carnevale": "Aye",
+            "Jolyana Jirjees": "Aye"
+          }
+        },
+        {
+          "section": "9. CONSENT ITEMS",
+          "item": "9. CONSENT ITEMS",
+          "motion_by": "Anthony Carnevale",
           "second_by": "Jo Alergia",
           "result": "Motion Carries",
           "desc": "",
@@ -18091,10 +18295,28 @@ window.DATA = {
         {
           "section": "10. ACTION ITEMS",
           "item": "Approve: Educators Cooperative Consultant Proposal \u2013 Community Schools Planning Grant",
+          "motion_by": "James Miller",
+          "second_by": "Jo Alegria",
+          "result": "Motion to table: Motion Carries",
+          "desc": "It is recommended that the Governing Board approve the contract with Educators Cooperative for the gathering of site-based planning grant interest and needs and authorize staff to sign contract documents.",
+          "unanimous": true,
+          "split": false,
+          "video": null,
+          "t": null,
+          "votes": {
+            "Jo Alegria": "Aye",
+            "Karen Clark-Mejia": "Aye",
+            "Anthony Carnevale": "Aye",
+            "Jolyana Jirjees": "Aye"
+          }
+        },
+        {
+          "section": "10. ACTION ITEMS",
+          "item": "Approve: COC Member Appointment",
           "motion_by": "Jo Alegria",
           "second_by": "Karen Clark Meijia",
           "result": "Motion Carries",
-          "desc": "It is recommended that the Governing Board approve the contract with Educators Cooperative for the gathering of site-based planning grant interest and needs and authorize staff to sign contract documents.",
+          "desc": "It is recommended the Board appoint Felicia Ferrell to the Citizens\u2019 Oversight Committee effective December 1, 2023.",
           "unanimous": false,
           "split": true,
           "video": null,
@@ -18443,7 +18665,7 @@ window.DATA = {
           "item": "First Reading/Adoption: Board Bylaw 9323 \u2013 Meeting Conduct",
           "motion_by": null,
           "second_by": "Jo",
-          "result": "Motion Carries",
+          "result": "Motion to table pending a Board Policy Update Workshop: Motion Carries",
           "desc": "",
           "unanimous": true,
           "split": false,
@@ -18460,7 +18682,7 @@ window.DATA = {
           "item": "Adoption: Updated Language CVUSD Governance Handbook",
           "motion_by": null,
           "second_by": "Karen",
-          "result": "Motion Carries",
+          "result": "Motion to table pending a Board Policy Update Workshop: Motion Carries",
           "desc": "",
           "unanimous": true,
           "split": false,
@@ -18603,10 +18825,29 @@ window.DATA = {
         {
           "section": "9. CONSENT ITEMS",
           "item": "Approve: Consent Agenda",
+          "motion_by": "Karen Clark-Mejia",
+          "second_by": "Anthony Carnevale",
+          "result": "Motion Carries",
+          "desc": "It is recommended the Governing Board approve Consent Agenda presented.",
+          "unanimous": true,
+          "split": false,
+          "video": null,
+          "t": null,
+          "votes": {
+            "Jo Alegria": "Aye",
+            "James Miller": "Aye",
+            "Karen Clark-Mejia": "Aye",
+            "Anthony Carnevale": "Aye",
+            "Jolyana Jirjees": "Aye"
+          }
+        },
+        {
+          "section": "9. CONSENT ITEMS",
+          "item": "Approve: Board Meeting Minutes",
           "motion_by": "Anthony Carnevale",
           "second_by": "Jo Alegria",
           "result": "Motion Carries",
-          "desc": "It is recommended the Governing Board approve Consent Agenda presented.",
+          "desc": "",
           "unanimous": true,
           "split": false,
           "video": null,
@@ -18959,6 +19200,24 @@ window.DATA = {
           "second_by": "Karen Clark-Mejia",
           "result": "Motion Carries",
           "desc": "",
+          "unanimous": true,
+          "split": false,
+          "video": null,
+          "t": null,
+          "votes": {
+            "Jo Alegria": "Aye",
+            "James Miller": "Aye",
+            "Karen Clark-Mejia": "Aye",
+            "Anthony Carnevale": "Aye"
+          }
+        },
+        {
+          "section": "7. CONSENT ITEMS",
+          "item": "Approve: Consent Agenda",
+          "motion_by": "Karen Clark-Mejia",
+          "second_by": "Jo Alegria",
+          "result": "Motion Carries",
+          "desc": "It is recommended the Governing Board approve Consent Agenda presented.",
           "unanimous": true,
           "split": false,
           "video": null,
@@ -19566,7 +19825,7 @@ window.DATA = {
           "item": "9. ACTION ITEMS",
           "motion_by": "Anthony Carnevale to table item 9:K",
           "second_by": "Jolyana",
-          "result": "Motion Carries",
+          "result": "Motion to table item 9:K: Motion Carries",
           "desc": "",
           "unanimous": false,
           "split": true,
@@ -19656,6 +19915,25 @@ window.DATA = {
           "second_by": "Karen Clark-Mejia",
           "result": "Motion Carries",
           "desc": "It is recommended the Governing Board adopt the agenda.",
+          "unanimous": true,
+          "split": false,
+          "video": null,
+          "t": null,
+          "votes": {
+            "Jo Alegria": "Aye",
+            "James Miller": "Aye",
+            "Karen Clark-Mejia": "Aye",
+            "Anthony Carnevale": "Aye",
+            "Jolyana Jirjees": "Aye"
+          }
+        },
+        {
+          "section": "7. INFORMATION & DISCUSSION",
+          "item": "Second Reading/Adopt: Amended Board Bylaw 9320: Meetings and Notices",
+          "motion_by": "Karen",
+          "second_by": "Jo",
+          "result": "Motion Carries",
+          "desc": "",
           "unanimous": true,
           "split": false,
           "video": null,
@@ -19823,10 +20101,29 @@ window.DATA = {
         {
           "section": "11. ACTION ITEMS",
           "item": "Amend Employment Agreement: Superintendent",
+          "motion_by": "Jo Alegria",
+          "second_by": "Karen Clark-Mejia",
+          "result": "Motion Carries",
+          "desc": "It is recommended the Governing Board approve Amendment No. 2 to the Employment Agreement with David Miyashiro, Superintendent.",
+          "unanimous": false,
+          "split": true,
+          "video": null,
+          "t": null,
+          "votes": {
+            "Jo Alegria": "Aye",
+            "James Miller": "Aye",
+            "Karen Clark-Mejia": "Aye",
+            "Anthony Carnevale": "Nay",
+            "Jolyana Jirjees": "Aye"
+          }
+        },
+        {
+          "section": "11. ACTION ITEMS",
+          "item": "Amend Employment Agreement: Chief Technology Officer",
           "motion_by": "Karen Clark-Mejia",
           "second_by": "Anthony Carnevale",
           "result": "Motion Carries",
-          "desc": "It is recommended the Governing Board approve Amendment No. 2 to the Employment Agreement with David Miyashiro, Superintendent.",
+          "desc": "It is recommended the Governing Board approve Amendment No. 2 to the Employment Agreement with Jonathon Guertin, Chief Technology Officer.",
           "unanimous": true,
           "split": false,
           "video": null,
@@ -27104,7 +27401,7 @@ window.DATA = {
             "Jo Alegria": "Aye",
             "Tamara Otero": "Aye",
             "Jill Barto": "Aye",
-            "James Miller": "\u2014",
+            "James Miller": "Absent",
             "Karen Clark-Mejia": "Aye"
           }
         },
@@ -27113,7 +27410,7 @@ window.DATA = {
           "item": "A. First Reading/Adopt: BP 0470 - COVID-19 Mitigation Plan",
           "motion_by": "James Miller",
           "second_by": "Jill Barto",
-          "result": "Motion Carries",
+          "result": "Motion to amend: Motion Carries",
           "desc": "It is recommended the Governing Board adopt updated Board Policy 0470 - COVID-19 Mitigation Plan.",
           "unanimous": true,
           "split": false,
@@ -27850,7 +28147,7 @@ window.DATA = {
           "item": "A. Student Discipline Matter: Student 2021/2022 - AH# 02",
           "motion_by": "James Miller",
           "second_by": "Jo Alegria",
-          "result": "Motion Carries",
+          "result": "Motion to table this item for more information: Motion Carries",
           "desc": "It is recommended the Governing Board approve the recommendations of the Administrative Hearing Panel in the matter of Student 2021/2022 - AH# 02. Jim Miller motioned to table this item for more information.",
           "unanimous": true,
           "split": false,
@@ -28502,7 +28799,7 @@ window.DATA = {
             "Jill Barto (did not attend Closed Session)": "\u2014",
             "James Miller (arrived at 4:40pm)": "\u2014",
             "James Miller": "Aye",
-            "Karen Clark-Mejia": "\u2014"
+            "Karen Clark-Mejia": "Absent"
           }
         },
         {
@@ -28522,7 +28819,7 @@ window.DATA = {
             "Jill Barto (did not attend Closed Session)": "\u2014",
             "James Miller (arrived at 4:40pm)": "\u2014",
             "James Miller": "Aye",
-            "Karen Clark-Mejia": "\u2014"
+            "Karen Clark-Mejia": "Absent"
           }
         },
         {
@@ -28542,7 +28839,7 @@ window.DATA = {
             "Jill Barto (did not attend Closed Session)": "\u2014",
             "James Miller (arrived at 4:40pm)": "\u2014",
             "James Miller": "Aye",
-            "Karen Clark-Mejia": "\u2014"
+            "Karen Clark-Mejia": "Absent"
           }
         },
         {
@@ -30409,7 +30706,7 @@ window.DATA = {
             "Tamara Otero": "Aye",
             "Jill Barto": "Aye",
             "James Miller": "Aye",
-            "Karen Clark-Mejia": "\u2014"
+            "Karen Clark-Mejia": "Absent"
           }
         }
       ]
@@ -37865,7 +38162,7 @@ window.DATA = {
           "votes": {
             "Jo Alegria": "Aye",
             "Tamara Otero": "Aye",
-            "Jill Barto": "\u2014",
+            "Jill Barto": "Absent",
             "James Miller": "Aye",
             "Karen Clark-Mejia": "Aye"
           }
@@ -38883,7 +39180,7 @@ window.DATA = {
           "video": null,
           "t": null,
           "votes": {
-            "Jo Alegria": "\u2014",
+            "Jo Alegria": "Absent",
             "Tamara Otero": "Aye",
             "Jill Barto": "Aye",
             "Karen Clark-Mejia": "Aye"
@@ -43263,7 +43560,7 @@ window.DATA = {
             "Jo Alegria": "Aye",
             "Tamara Otero": "Aye",
             "Jill Barto": "Aye",
-            "James Miller": "\u2014",
+            "James Miller": "Absent",
             "Karen Clark-Mejia": "Aye"
           }
         },
@@ -55981,7 +56278,7 @@ window.DATA = {
             "Jo Alegria": "Aye",
             "Tamara Otero": "Aye",
             "Jill Barto": "Aye",
-            "James Miller": "\u2014",
+            "James Miller": "Absent",
             "Karen Clark-Mejia": "Aye"
           }
         },
@@ -66312,7 +66609,7 @@ window.DATA = {
             "Tamara Otero": "Aye",
             "Suzanne Mullins": "Aye",
             "Justin Slagle": "Aye",
-            "Jill Barto": "\u2014"
+            "Jill Barto": "Absent"
           }
         },
         {
@@ -70986,13 +71283,13 @@ window.DATA = {
       "name": "Karen Clark-Mejia",
       "current": true,
       "totals": {
-        "aye": 2839,
-        "nay": 18,
+        "aye": 2854,
+        "nay": 19,
         "abstain": 6,
-        "total": 2863
+        "total": 2879
       },
-      "motions": 709,
-      "seconds": 735,
+      "motions": 712,
+      "seconds": 741,
       "first": "2016-12-13",
       "last": "2026-06-30"
     },
@@ -71000,12 +71297,12 @@ window.DATA = {
       "name": "James Miller",
       "current": true,
       "totals": {
-        "aye": 2420,
-        "nay": 66,
+        "aye": 2430,
+        "nay": 68,
         "abstain": 22,
-        "total": 2508
+        "total": 2520
       },
-      "motions": 712,
+      "motions": 716,
       "seconds": 476,
       "first": "2016-12-13",
       "last": "2026-06-30"
@@ -71014,13 +71311,13 @@ window.DATA = {
       "name": "Anthony Carnevale",
       "current": true,
       "totals": {
-        "aye": 1022,
-        "nay": 83,
-        "abstain": 4,
-        "total": 1109
+        "aye": 1034,
+        "nay": 86,
+        "abstain": 5,
+        "total": 1125
       },
-      "motions": 191,
-      "seconds": 287,
+      "motions": 196,
+      "seconds": 290,
       "first": "2022-12-13",
       "last": "2026-06-30"
     },
@@ -71028,13 +71325,13 @@ window.DATA = {
       "name": "Jolyana Jirjees",
       "current": true,
       "totals": {
-        "aye": 958,
+        "aye": 971,
         "nay": 19,
         "abstain": 2,
-        "total": 979
+        "total": 992
       },
-      "motions": 38,
-      "seconds": 358,
+      "motions": 39,
+      "seconds": 360,
       "first": "2022-12-13",
       "last": "2026-06-30"
     },
@@ -71042,12 +71339,12 @@ window.DATA = {
       "name": "Lily Schworm",
       "current": true,
       "totals": {
-        "aye": 755,
-        "nay": 40,
+        "aye": 759,
+        "nay": 41,
         "abstain": 1,
-        "total": 796
+        "total": 801
       },
-      "motions": 109,
+      "motions": 111,
       "seconds": 151,
       "first": "2024-05-07",
       "last": "2026-06-30"
@@ -71056,13 +71353,13 @@ window.DATA = {
       "name": "Jo Alegria",
       "current": false,
       "totals": {
-        "aye": 2417,
+        "aye": 2426,
         "nay": 16,
         "abstain": 7,
-        "total": 2440
+        "total": 2449
       },
-      "motions": 463,
-      "seconds": 571,
+      "motions": 466,
+      "seconds": 574,
       "first": "2014-12-09",
       "last": "2024-01-10"
     },

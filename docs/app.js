@@ -21,17 +21,138 @@
   function allVotesFor(name) {
     var out = [];
     DATA.meetings.forEach(function (m) {
-      m.votes.forEach(function (v) {
+      m.votes.forEach(function (v, i) {
         var mine = v.votes[name];
-        if (mine === "Aye" || mine === "Nay" || mine === "Abstain") out.push(Object.assign({ date: m.date, meetingVideo: m.video, minutesUrl: m.minutes_url, mine: mine }, v));
+        if (mine === "Aye" || mine === "Nay" || mine === "Abstain") out.push(Object.assign({ date: m.date, meetingVideo: m.video, minutesUrl: m.minutes_url, mine: mine, mid: m.id, vi: i }, v));
       });
     });
     return out;
   }
   function splitVotes() {
     var out = [];
-    DATA.meetings.forEach(function (m) { m.votes.forEach(function (v) { if (v.split) out.push(Object.assign({ date: m.date, minutesUrl: m.minutes_url }, v)); }); });
+    DATA.meetings.forEach(function (m) { m.votes.forEach(function (v, i) { if (v.split) out.push(Object.assign({ date: m.date, minutesUrl: m.minutes_url, mid: m.id, vi: i }, v)); }); });
     return out;
+  }
+
+  // ---- trustee remarks from the minutes (Phase 2; data from remarks.py) ----
+  // remarks_index.js (small) says which votes have remarks; remarks.js (large)
+  // is loaded only when a visitor opens remarks.
+  var RIX = window.REMARKS_INDEX || null;
+  var MEET_BY_ID = {};
+  DATA.meetings.forEach(function (m) { MEET_BY_ID[m.id] = m; });
+  function remarkCount(v) { return RIX && v.mid && RIX.votes[v.mid] ? (RIX.votes[v.mid][v.vi] || 0) : 0; }
+  var remarkWaiters = null;
+  function loadRemarks(cb) {
+    if (window.REMARKS) return cb(true);
+    if (remarkWaiters) { remarkWaiters.push(cb); return; }
+    remarkWaiters = [cb];
+    var s = document.createElement("script");
+    s.src = "remarks.js";
+    function done(ok) { var w = remarkWaiters; remarkWaiters = null; w.forEach(function (f) { f(ok && !!window.REMARKS); }); }
+    s.onload = function () { done(true); };
+    s.onerror = function () { done(false); };
+    document.head.appendChild(s);
+  }
+  var REMARKS_NOTE = "Only trustees’ own words are shown. Lines by staff and members of the public are left out and marked. " +
+    "Remarks on closed-session, student, personnel and public-comment items are not shown.";
+  function remarkLabel(style) {
+    var L = (window.REMARKS && window.REMARKS.labels) || {};
+    return '<p class="rm-label">' + esc(L[style] || "") + "</p>";
+  }
+  function clipLink(video, t) {
+    if (!video || t == null) return "";
+    return ' <a class="rm-t" href="' + esc(video + (video.indexOf("?") > -1 ? "&" : "?") + "t=" + t) + '" target="_blank" rel="noopener">▶ ' + fmtClock(t) + "</a>";
+  }
+  function remarkLines(entries, video, only) {
+    var out = [], skipped = 0;
+    entries.forEach(function (e) {
+      if (only && e.s && e.s !== only) { skipped++; return; }
+      if (e.s) {
+        if (skipped && only && out.length) out.push('<p class="rm-other">…</p>');
+        skipped = 0;
+        out.push('<p class="rm-line">' + esc(e.x) + clipLink(video, e.t) + "</p>");
+      } else if (e.a) {
+        out.push('<p class="rm-after">After the vote</p>');
+      } else if (!only) {
+        out.push('<p class="rm-other">… ' + e.o + (e.o === 1 ? " line" : " lines") + " by others; see the minutes</p>");
+      } else skipped++;
+    });
+    return out.join("");
+  }
+  function openVoteRemarks(btn) {
+    var box = btn.closest(".vote").querySelector(".rm-box");
+    if (!box) return;
+    if (!box.hidden) { box.hidden = true; btn.setAttribute("aria-expanded", "false"); return; }
+    box.hidden = false; btn.setAttribute("aria-expanded", "true");
+    if (box.getAttribute("data-filled")) return;
+    box.innerHTML = '<p class="note">Loading remarks…</p>';
+    loadRemarks(function (ok) {
+      var r = ok && window.REMARKS.meetings[btn.getAttribute("data-mid")];
+      var es = r && r.votes[btn.getAttribute("data-vi")];
+      if (!es) { box.innerHTML = '<p class="note">Remarks could not be loaded.</p>'; return; }
+      box.innerHTML = '<div class="rm-head">Trustee remarks on this item</div>' + remarkLabel(r.style) +
+        remarkLines(es, btn.getAttribute("data-video")) + '<p class="note">' + esc(REMARKS_NOTE) + "</p>";
+      box.setAttribute("data-filled", "1");
+    });
+  }
+  app.addEventListener("click", function (e) {
+    var b = e.target.closest(".rm-toggle");
+    if (b) openVoteRemarks(b);
+  });
+
+  // remarks outside votes (Board Reports, Future Agenda Items, discussion items)
+  function trusteeRemarkGroups(name) {
+    var out = [];
+    Object.keys(window.REMARKS.meetings).forEach(function (mid) {
+      var r = window.REMARKS.meetings[mid], m = MEET_BY_ID[mid];
+      if (!m) return;
+      r.other.forEach(function (g) {
+        if (g.entries.some(function (e) { return e.s === name; })) out.push({ m: m, g: g, style: r.style });
+      });
+    });
+    out.sort(function (a, b) { return a.m.date < b.m.date ? 1 : a.m.date > b.m.date ? -1 : 0; });
+    return out;
+  }
+  function remarkGroupHtml(x, name) {
+    var g = x.g, label = g.heading || g.section || "Remarks";
+    if (g.after) label += " (after the vote on " + g.after.replace(/^[A-Z0-9]+\.\s*/, "") + ")";
+    return '<div class="rm-group">' +
+      '<div class="rm-ghead"><b>' + esc(label) + '</b><span class="muted"> · ' + fmtDate(x.m.date) + "</span>" +
+        (x.m.minutes_url ? ' <a class="rm-min" href="' + esc(x.m.minutes_url) + '" target="_blank" rel="noopener">📄 Minutes</a>' : "") + "</div>" +
+      remarkLabel(x.style) + remarkLines(g.entries, x.m.video, name) + "</div>";
+  }
+  function trusteeRemarksSection(name) {
+    if (!RIX || RIX.trustees.indexOf(name) < 0) return "";
+    return '<details class="splitbox" id="rmbox">' +
+      '<summary><span class="chev">▸</span> Other remarks in the minutes</summary>' +
+      '<div class="splitbody"><div class="callout">What ' + esc(name) + " said in parts of meetings with no vote: Board Reports, Future Agenda Items, " +
+        "information and discussion items, and items with no vote recorded on this site. Remarks on an item that was voted on appear under that vote below. " + esc(REMARKS_NOTE) + "</div>" +
+        '<div id="rmlist"><p class="note">Loading…</p></div></div></details>';
+  }
+  function wireTrusteeRemarks(name) {
+    var box = document.getElementById("rmbox");
+    if (!box) return;
+    var shown = 0, groups = null, PAGE = 25;
+    function more() {
+      var list = document.getElementById("rmlist");
+      var next = groups.slice(shown, shown + PAGE);
+      shown += next.length;
+      var html = next.map(function (x) { return remarkGroupHtml(x, name); }).join("");
+      var btn = list.querySelector(".rm-more"); if (btn) btn.remove();
+      list.insertAdjacentHTML("beforeend", html +
+        (shown < groups.length ? '<button class="chip rm-more">Show more (' + (groups.length - shown) + " left)</button>" : ""));
+      var nb = list.querySelector(".rm-more"); if (nb) nb.addEventListener("click", more);
+    }
+    box.addEventListener("toggle", function () {
+      if (!box.open || groups) return;
+      loadRemarks(function (ok) {
+        var list = document.getElementById("rmlist");
+        if (!ok) { list.innerHTML = '<p class="note">Remarks could not be loaded.</p>'; return; }
+        groups = trusteeRemarkGroups(name);
+        list.innerHTML = groups.length ? "" : '<p class="note">No remarks outside votes.</p>';
+        if (groups.length) more();
+      });
+    });
   }
 
   // ---- voting relationships (Phase 1; figures from analyze.py) ------------
@@ -218,11 +339,13 @@
       var color = val === "Aye" ? "var(--aye)" : val === "Nay" ? "var(--nay)" : val === "Abstain" ? "var(--abstain)" : "var(--muted)";
       return '<span class="rc"><b>' + esc(n.split(" ")[0]) + '</b>: <span style="color:' + color + '">' + esc(val) + "</span></span>";
     }).join("");
+    var nrm = remarkCount(v);
     var desc = v.desc ? (v.desc.length > 180 ? v.desc.slice(0, 177) + "…" : v.desc) : "";
     var actions =
       '<div class="vactions">' +
         (link ? '<a class="watch" href="' + esc(link) + '" target="_blank" rel="noopener">▶ Watch ' + fmtClock(v.t) + "</a>" : "") +
         (v.minutesUrl ? '<a class="watch minutes" href="' + esc(v.minutesUrl) + '" target="_blank" rel="noopener">📄 Minutes</a>' : "") +
+        (nrm ? '<button class="watch rm-toggle" aria-expanded="false" data-mid="' + esc(v.mid) + '" data-vi="' + v.vi + '" data-video="' + esc(v.video || "") + '">💬 Remarks (' + nrm + ")</button>" : "") +
       "</div>";
     return (
       '<div class="vote">' +
@@ -237,6 +360,7 @@
           '<div class="rollcall">' + rollcall + "</div>" +
         "</div>" +
         actions +
+        (nrm ? '<div class="rm-box" hidden></div>' : "") +
       "</div>"
     );
   }
@@ -248,12 +372,12 @@
     if (!known) { app.innerHTML = '<p class="back"><a href="#/">← Back</a></p><div class="empty">Unknown pair of trustees.</div>'; return; }
     var rows = [];
     DATA.meetings.forEach(function (m) {
-      m.votes.forEach(function (v) {
+      m.votes.forEach(function (v, i) {
         var va = v.votes[a], vb = v.votes[b];
         if ((va !== "Aye" && va !== "Nay") || (vb !== "Aye" && vb !== "Nay")) return;
         var cast = Object.keys(v.votes).filter(function (n) { return REL.trustees.indexOf(n) > -1; }).map(function (n) { return v.votes[n]; });
         var contested = cast.indexOf("Aye") > -1 && cast.indexOf("Nay") > -1;
-        rows.push(Object.assign({ date: m.date, minutesUrl: m.minutes_url, same: va === vb, contested: contested, va: va, vb: vb }, v));
+        rows.push(Object.assign({ date: m.date, minutesUrl: m.minutes_url, mid: m.id, vi: i, same: va === vb, contested: contested, va: va, vb: vb }, v));
       });
     });
     var sc = pairStat(REL.pairs.contested, a, b), sa = pairStat(REL.pairs.all, a, b);
@@ -302,11 +426,13 @@
     if (!t) { app.innerHTML = '<p class="back"><a href="#/">← Back</a></p><div class="empty">Unknown trustee.</div>'; return; }
     var info = INFO[name] || {};
     var votes = allVotesFor(name);
+    var nDiscussed = votes.filter(function (v) { return remarkCount(v) > 0; }).length;
 
     function list() {
       var filtered = votes.filter(function (v) {
         if (currentFilter === "all") return true;
         if (currentFilter === "split") return v.split;
+        if (currentFilter === "remarks") return remarkCount(v) > 0;
         return v.mine === currentFilter;
       });
       return filtered.length
@@ -339,6 +465,7 @@
         '<div class="tile"><b>' + t.seconds + "</b><span>Seconds</span></div>" +
       "</div>" +
       relationsTrustee(name) +
+      trusteeRemarksSection(name) +
       '<div class="section-title">Every recorded vote</div>' +
       '<div class="filters" id="filters">' +
         chip("all", "All " + votes.length) +
@@ -346,6 +473,7 @@
         chip("Nay", "Nay " + t.totals.nay) +
         chip("Abstain", "Abstain " + t.totals.abstain) +
         chip("split", "Split votes") +
+        (nDiscussed ? chip("remarks", "With remarks " + nDiscussed) : "") +
       "</div>" +
       '<div id="votelist">' + list() + "</div>";
 
@@ -355,6 +483,7 @@
       Array.prototype.forEach.call(this.children, function (ch) { ch.classList.toggle("active", ch.getAttribute("data-f") === currentFilter); });
       document.getElementById("votelist").innerHTML = list();
     });
+    wireTrusteeRemarks(name);
     var yb = document.getElementById("yrbasis");
     if (yb) yb.addEventListener("click", function (e) {
       var c = e.target.closest(".chip"); if (!c) return;

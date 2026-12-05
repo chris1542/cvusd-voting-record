@@ -10,3 +10,6 @@ board meeting/
 
 # Unreviewed topic tags: keep out of the public repo until the owner reviews them.
 data/topics*
+
+# Generated check list from remarks.py (large; rebuild any time).
+data/remarks_check.md

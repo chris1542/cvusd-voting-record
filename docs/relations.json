@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-04T17:07:10",
- "source_generated": "2026-08-13",
+ "generated": "2026-12-04T22:07:32",
+ "source_generated": "2026-12-04",
  "definitions": {
   "compared": "Only Aye and Nay votes are compared. Abstain, Absent and not-recorded votes are left out.",
   "contested": "A contested vote has at least one Aye and at least one Nay.",
@@ -9,8 +9,8 @@
   "board_year": "A board year runs from Dec 8 to the next Dec 7, so it starts with the December reorganization meeting (always held Dec 8 or later in this data)."
  },
  "totals": {
-  "votes": 3556,
-  "contested": 261
+  "votes": 3572,
+  "contested": 266
  },
  "trustees": [
   "Karen Clark-Mejia",
@@ -36,28 +36,28 @@
   "contested": {
    "Anthony Carnevale|James Miller": {
     "agree": 14,
-    "n": 104,
-    "pct": 13.5
+    "n": 108,
+    "pct": 13.0
    },
    "Anthony Carnevale|Jo Alegria": {
     "agree": 3,
-    "n": 33,
-    "pct": 9.1
+    "n": 35,
+    "pct": 8.6
    },
    "Anthony Carnevale|Jolyana Jirjees": {
-    "agree": 38,
-    "n": 105,
-    "pct": 36.2
+    "agree": 39,
+    "n": 108,
+    "pct": 36.1
    },
    "Anthony Carnevale|Karen Clark-Mejia": {
-    "agree": 22,
-    "n": 116,
+    "agree": 23,
+    "n": 121,
     "pct": 19.0
    },
    "Anthony Carnevale|Lily Schworm": {
-    "agree": 40,
-    "n": 74,
-    "pct": 54.1
+    "agree": 43,
+    "n": 77,
+    "pct": 55.8
    },
    "Deanne Markle|Jill Barto": {
     "agree": 1,
@@ -85,24 +85,24 @@
     "pct": 11.8
    },
    "James Miller|Jo Alegria": {
-    "agree": 74,
-    "n": 119,
-    "pct": 62.2
+    "agree": 75,
+    "n": 120,
+    "pct": 62.5
    },
    "James Miller|Jolyana Jirjees": {
-    "agree": 73,
-    "n": 94,
-    "pct": 77.7
+    "agree": 75,
+    "n": 97,
+    "pct": 77.3
    },
    "James Miller|Karen Clark-Mejia": {
-    "agree": 164,
-    "n": 215,
+    "agree": 167,
+    "n": 219,
     "pct": 76.3
    },
    "James Miller|Lily Schworm": {
     "agree": 24,
-    "n": 74,
-    "pct": 32.4
+    "n": 77,
+    "pct": 31.2
    },
    "James Miller|Tamara Otero": {
     "agree": 67,
@@ -135,9 +135,9 @@
     "pct": 27.4
    },
    "Jo Alegria|Jolyana Jirjees": {
-    "agree": 20,
-    "n": 29,
-    "pct": 69.0
+    "agree": 21,
+    "n": 30,
+    "pct": 70.0
    },
    "Jo Alegria|Justin Slagle": {
     "agree": 4,
@@ -145,9 +145,9 @@
     "pct": 40.0
    },
    "Jo Alegria|Karen Clark-Mejia": {
-    "agree": 127,
-    "n": 138,
-    "pct": 92.0
+    "agree": 129,
+    "n": 140,
+    "pct": 92.1
    },
    "Jo Alegria|Suzanne Mullins": {
     "agree": 8,
@@ -160,14 +160,14 @@
     "pct": 91.6
    },
    "Jolyana Jirjees|Karen Clark-Mejia": {
-    "agree": 84,
-    "n": 107,
-    "pct": 78.5
+    "agree": 86,
+    "n": 110,
+    "pct": 78.2
    },
    "Jolyana Jirjees|Lily Schworm": {
-    "agree": 30,
-    "n": 69,
-    "pct": 43.5
+    "agree": 31,
+    "n": 71,
+    "pct": 43.7
    },
    "Justin Slagle|Suzanne Mullins": {
     "agree": 5,
@@ -180,9 +180,9 @@
     "pct": 45.5
    },
    "Karen Clark-Mejia|Lily Schworm": {
-    "agree": 31,
-    "n": 78,
-    "pct": 39.7
+    "agree": 32,
+    "n": 81,
+    "pct": 39.5
    },
    "Karen Clark-Mejia|Tamara Otero": {
     "agree": 120,
@@ -197,28 +197,28 @@
   },
   "all": {
    "Anthony Carnevale|James Miller": {
-    "agree": 854,
-    "n": 944,
-    "pct": 90.5
+    "agree": 861,
+    "n": 955,
+    "pct": 90.2
    },
    "Anthony Carnevale|Jo Alegria": {
-    "agree": 244,
-    "n": 274,
-    "pct": 89.1
+    "agree": 251,
+    "n": 283,
+    "pct": 88.7
    },
    "Anthony Carnevale|Jolyana Jirjees": {
-    "agree": 873,
-    "n": 940,
-    "pct": 92.9
+    "agree": 883,
+    "n": 952,
+    "pct": 92.8
    },
    "Anthony Carnevale|Karen Clark-Mejia": {
-    "agree": 1005,
-    "n": 1099,
-    "pct": 91.4
+    "agree": 1016,
+    "n": 1114,
+    "pct": 91.2
    },
    "Anthony Carnevale|Lily Schworm": {
-    "agree": 725,
-    "n": 759,
+    "agree": 730,
+    "n": 764,
     "pct": 95.5
    },
    "Deanne Markle|Jill Barto": {
@@ -247,24 +247,24 @@
     "pct": 92.1
    },
    "James Miller|Jo Alegria": {
-    "agree": 1513,
-    "n": 1558,
+    "agree": 1519,
+    "n": 1564,
     "pct": 97.1
    },
    "James Miller|Jolyana Jirjees": {
-    "agree": 796,
-    "n": 817,
-    "pct": 97.4
+    "agree": 805,
+    "n": 827,
+    "pct": 97.3
    },
    "James Miller|Karen Clark-Mejia": {
-    "agree": 2353,
-    "n": 2404,
-    "pct": 97.9
+    "agree": 2364,
+    "n": 2416,
+    "pct": 97.8
    },
    "James Miller|Lily Schworm": {
-    "agree": 660,
-    "n": 710,
-    "pct": 93.0
+    "agree": 661,
+    "n": 714,
+    "pct": 92.6
    },
    "James Miller|Tamara Otero": {
     "agree": 1392,
@@ -297,9 +297,9 @@
     "pct": 94.8
    },
    "Jo Alegria|Jolyana Jirjees": {
-    "agree": 238,
-    "n": 247,
-    "pct": 96.4
+    "agree": 245,
+    "n": 254,
+    "pct": 96.5
    },
    "Jo Alegria|Justin Slagle": {
     "agree": 441,
@@ -307,8 +307,8 @@
     "pct": 98.7
    },
    "Jo Alegria|Karen Clark-Mejia": {
-    "agree": 1815,
-    "n": 1826,
+    "agree": 1824,
+    "n": 1835,
     "pct": 99.4
    },
    "Jo Alegria|Suzanne Mullins": {
@@ -322,14 +322,14 @@
     "pct": 99.5
    },
    "Jolyana Jirjees|Karen Clark-Mejia": {
-    "agree": 948,
-    "n": 971,
+    "agree": 960,
+    "n": 984,
     "pct": 97.6
    },
    "Jolyana Jirjees|Lily Schworm": {
-    "agree": 634,
-    "n": 673,
-    "pct": 94.2
+    "agree": 637,
+    "n": 677,
+    "pct": 94.1
    },
    "Justin Slagle|Suzanne Mullins": {
     "agree": 504,
@@ -342,9 +342,9 @@
     "pct": 98.8
    },
    "Karen Clark-Mejia|Lily Schworm": {
-    "agree": 743,
-    "n": 790,
-    "pct": 94.1
+    "agree": 746,
+    "n": 795,
+    "pct": 93.8
    },
    "Karen Clark-Mejia|Tamara Otero": {
     "agree": 1639,
@@ -361,9 +361,9 @@
  "majority": {
   "contested": {
    "Anthony Carnevale": {
-    "with": 29,
-    "n": 100,
-    "pct": 29.0
+    "with": 31,
+    "n": 105,
+    "pct": 29.5
    },
    "Deanne Markle": {
     "with": 1,
@@ -371,9 +371,9 @@
     "pct": 100.0
    },
    "James Miller": {
-    "with": 154,
-    "n": 212,
-    "pct": 72.6
+    "with": 156,
+    "n": 216,
+    "pct": 72.2
    },
    "Jill Barto": {
     "with": 39,
@@ -381,14 +381,14 @@
     "pct": 28.5
    },
    "Jo Alegria": {
-    "with": 135,
-    "n": 145,
-    "pct": 93.1
+    "with": 137,
+    "n": 147,
+    "pct": 93.2
    },
    "Jolyana Jirjees": {
-    "with": 89,
-    "n": 93,
-    "pct": 95.7
+    "with": 92,
+    "n": 96,
+    "pct": 95.8
    },
    "Justin Slagle": {
     "with": 6,
@@ -396,14 +396,14 @@
     "pct": 54.5
    },
    "Karen Clark-Mejia": {
-    "with": 219,
-    "n": 228,
-    "pct": 96.1
+    "with": 223,
+    "n": 233,
+    "pct": 95.7
    },
    "Lily Schworm": {
-    "with": 38,
-    "n": 73,
-    "pct": 52.1
+    "with": 40,
+    "n": 76,
+    "pct": 52.6
    },
    "Suzanne Mullins": {
     "with": 11,
@@ -418,9 +418,9 @@
   },
   "all": {
    "Anthony Carnevale": {
-    "with": 1017,
-    "n": 1088,
-    "pct": 93.5
+    "with": 1029,
+    "n": 1103,
+    "pct": 93.3
    },
    "Deanne Markle": {
     "with": 74,
@@ -428,9 +428,9 @@
     "pct": 100.0
    },
    "James Miller": {
-    "with": 2421,
-    "n": 2479,
-    "pct": 97.7
+    "with": 2431,
+    "n": 2491,
+    "pct": 97.6
    },
    "Jill Barto": {
     "with": 1864,
@@ -438,13 +438,13 @@
     "pct": 95.0
    },
    "Jo Alegria": {
-    "with": 2414,
-    "n": 2424,
+    "with": 2423,
+    "n": 2433,
     "pct": 99.6
    },
    "Jolyana Jirjees": {
-    "with": 958,
-    "n": 962,
+    "with": 971,
+    "n": 975,
     "pct": 99.6
    },
    "Justin Slagle": {
@@ -453,14 +453,14 @@
     "pct": 99.0
    },
    "Karen Clark-Mejia": {
-    "with": 2832,
-    "n": 2841,
-    "pct": 99.7
+    "with": 2847,
+    "n": 2857,
+    "pct": 99.6
    },
    "Lily Schworm": {
-    "with": 755,
-    "n": 790,
-    "pct": 95.6
+    "with": 759,
+    "n": 795,
+    "pct": 95.5
    },
    "Suzanne Mullins": {
     "with": 611,
@@ -2053,8 +2053,8 @@
   {
    "start": 2022,
    "label": "Dec 2022 – Dec 2023",
-   "votes": 266,
-   "contested_votes": 23,
+   "votes": 273,
+   "contested_votes": 25,
    "members": [
     "Anthony Carnevale",
     "James Miller",
@@ -2066,104 +2066,104 @@
     "contested": {
      "Anthony Carnevale|James Miller": {
       "agree": 2,
-      "n": 19,
-      "pct": 10.5
+      "n": 20,
+      "pct": 10.0
      },
      "Anthony Carnevale|Jo Alegria": {
       "agree": 2,
-      "n": 23,
-      "pct": 8.7
+      "n": 25,
+      "pct": 8.0
      },
      "Anthony Carnevale|Jolyana Jirjees": {
       "agree": 3,
-      "n": 19,
-      "pct": 15.8
+      "n": 20,
+      "pct": 15.0
      },
      "Anthony Carnevale|Karen Clark-Mejia": {
       "agree": 3,
-      "n": 22,
-      "pct": 13.6
+      "n": 24,
+      "pct": 12.5
      },
      "James Miller|Jo Alegria": {
-      "agree": 16,
-      "n": 19,
-      "pct": 84.2
+      "agree": 17,
+      "n": 20,
+      "pct": 85.0
      },
      "James Miller|Jolyana Jirjees": {
-      "agree": 12,
-      "n": 15,
-      "pct": 80.0
+      "agree": 13,
+      "n": 16,
+      "pct": 81.2
      },
      "James Miller|Karen Clark-Mejia": {
-      "agree": 18,
-      "n": 18,
+      "agree": 19,
+      "n": 19,
       "pct": 100.0
      },
      "Jo Alegria|Jolyana Jirjees": {
-      "agree": 16,
-      "n": 19,
-      "pct": 84.2
+      "agree": 17,
+      "n": 20,
+      "pct": 85.0
      },
      "Jo Alegria|Karen Clark-Mejia": {
-      "agree": 19,
-      "n": 22,
-      "pct": 86.4
+      "agree": 21,
+      "n": 24,
+      "pct": 87.5
      },
      "Jolyana Jirjees|Karen Clark-Mejia": {
-      "agree": 14,
-      "n": 18,
-      "pct": 77.8
+      "agree": 15,
+      "n": 19,
+      "pct": 78.9
      }
     },
     "all": {
      "Anthony Carnevale|James Miller": {
-      "agree": 177,
-      "n": 194,
-      "pct": 91.2
+      "agree": 180,
+      "n": 198,
+      "pct": 90.9
      },
      "Anthony Carnevale|Jo Alegria": {
-      "agree": 224,
-      "n": 245,
-      "pct": 91.4
+      "agree": 229,
+      "n": 252,
+      "pct": 90.9
      },
      "Anthony Carnevale|Jolyana Jirjees": {
-      "agree": 205,
-      "n": 221,
-      "pct": 92.8
+      "agree": 209,
+      "n": 226,
+      "pct": 92.5
      },
      "Anthony Carnevale|Karen Clark-Mejia": {
-      "agree": 228,
-      "n": 247,
-      "pct": 92.3
+      "agree": 233,
+      "n": 254,
+      "pct": 91.7
      },
      "James Miller|Jo Alegria": {
-      "agree": 208,
-      "n": 211,
+      "agree": 212,
+      "n": 215,
       "pct": 98.6
      },
      "James Miller|Jolyana Jirjees": {
-      "agree": 165,
-      "n": 168,
+      "agree": 168,
+      "n": 171,
       "pct": 98.2
      },
      "James Miller|Karen Clark-Mejia": {
-      "agree": 193,
-      "n": 193,
+      "agree": 197,
+      "n": 197,
       "pct": 100.0
      },
      "Jo Alegria|Jolyana Jirjees": {
-      "agree": 215,
-      "n": 218,
-      "pct": 98.6
+      "agree": 220,
+      "n": 223,
+      "pct": 98.7
      },
      "Jo Alegria|Karen Clark-Mejia": {
-      "agree": 241,
-      "n": 244,
+      "agree": 248,
+      "n": 251,
       "pct": 98.8
      },
      "Jolyana Jirjees|Karen Clark-Mejia": {
-      "agree": 216,
-      "n": 220,
+      "agree": 221,
+      "n": 225,
       "pct": 98.2
      }
     }
@@ -2172,54 +2172,54 @@
     "contested": {
      "Anthony Carnevale": {
       "with": 3,
-      "n": 21,
-      "pct": 14.3
+      "n": 23,
+      "pct": 13.0
      },
      "James Miller": {
-      "with": 17,
-      "n": 18,
-      "pct": 94.4
+      "with": 18,
+      "n": 19,
+      "pct": 94.7
      },
      "Jo Alegria": {
-      "with": 20,
-      "n": 21,
-      "pct": 95.2
+      "with": 22,
+      "n": 23,
+      "pct": 95.7
      },
      "Jolyana Jirjees": {
-      "with": 15,
-      "n": 17,
-      "pct": 88.2
+      "with": 16,
+      "n": 18,
+      "pct": 88.9
      },
      "Karen Clark-Mejia": {
-      "with": 20,
-      "n": 21,
-      "pct": 95.2
+      "with": 22,
+      "n": 23,
+      "pct": 95.7
      }
     },
     "all": {
      "Anthony Carnevale": {
-      "with": 228,
-      "n": 246,
-      "pct": 92.7
+      "with": 233,
+      "n": 253,
+      "pct": 92.1
      },
      "James Miller": {
-      "with": 210,
-      "n": 211,
+      "with": 214,
+      "n": 215,
       "pct": 99.5
      },
      "Jo Alegria": {
-      "with": 260,
-      "n": 261,
+      "with": 267,
+      "n": 268,
       "pct": 99.6
      },
      "Jolyana Jirjees": {
-      "with": 217,
-      "n": 219,
+      "with": 222,
+      "n": 224,
       "pct": 99.1
      },
      "Karen Clark-Mejia": {
-      "with": 245,
-      "n": 246,
+      "with": 252,
+      "n": 253,
       "pct": 99.6
      }
     }
@@ -2228,8 +2228,8 @@
   {
    "start": 2023,
    "label": "Dec 2023 – Dec 2024",
-   "votes": 309,
-   "contested_votes": 35,
+   "votes": 315,
+   "contested_votes": 36,
    "members": [
     "Anthony Carnevale",
     "James Miller",
@@ -2242,8 +2242,8 @@
     "contested": {
      "Anthony Carnevale|James Miller": {
       "agree": 1,
-      "n": 29,
-      "pct": 3.4
+      "n": 30,
+      "pct": 3.3
      },
      "Anthony Carnevale|Jo Alegria": {
       "agree": 1,
@@ -2252,18 +2252,18 @@
      },
      "Anthony Carnevale|Jolyana Jirjees": {
       "agree": 13,
-      "n": 32,
-      "pct": 40.6
+      "n": 33,
+      "pct": 39.4
      },
      "Anthony Carnevale|Karen Clark-Mejia": {
       "agree": 3,
-      "n": 35,
-      "pct": 8.6
+      "n": 36,
+      "pct": 8.3
      },
      "Anthony Carnevale|Lily Schworm": {
-      "agree": 5,
-      "n": 16,
-      "pct": 31.2
+      "agree": 6,
+      "n": 17,
+      "pct": 35.3
      },
      "James Miller|Jo Alegria": {
       "agree": 3,
@@ -2271,19 +2271,19 @@
       "pct": 75.0
      },
      "James Miller|Jolyana Jirjees": {
-      "agree": 20,
-      "n": 26,
-      "pct": 76.9
+      "agree": 21,
+      "n": 27,
+      "pct": 77.8
      },
      "James Miller|Karen Clark-Mejia": {
-      "agree": 27,
-      "n": 29,
-      "pct": 93.1
+      "agree": 28,
+      "n": 30,
+      "pct": 93.3
      },
      "James Miller|Lily Schworm": {
       "agree": 10,
-      "n": 16,
-      "pct": 62.5
+      "n": 17,
+      "pct": 58.8
      },
      "Jo Alegria|Jolyana Jirjees": {
       "agree": 4,
@@ -2296,91 +2296,91 @@
       "pct": 90.0
      },
      "Jolyana Jirjees|Karen Clark-Mejia": {
-      "agree": 20,
-      "n": 32,
-      "pct": 62.5
+      "agree": 21,
+      "n": 33,
+      "pct": 63.6
      },
      "Jolyana Jirjees|Lily Schworm": {
       "agree": 7,
-      "n": 13,
-      "pct": 53.8
+      "n": 14,
+      "pct": 50.0
      },
      "Karen Clark-Mejia|Lily Schworm": {
       "agree": 12,
-      "n": 16,
-      "pct": 75.0
+      "n": 17,
+      "pct": 70.6
      }
     },
     "all": {
      "Anthony Carnevale|James Miller": {
-      "agree": 223,
-      "n": 251,
-      "pct": 88.8
+      "agree": 227,
+      "n": 256,
+      "pct": 88.7
      },
      "Anthony Carnevale|Jo Alegria": {
-      "agree": 20,
-      "n": 29,
-      "pct": 69.0
+      "agree": 22,
+      "n": 31,
+      "pct": 71.0
      },
      "Anthony Carnevale|Jolyana Jirjees": {
-      "agree": 207,
-      "n": 226,
-      "pct": 91.6
+      "agree": 211,
+      "n": 231,
+      "pct": 91.3
      },
      "Anthony Carnevale|Karen Clark-Mejia": {
-      "agree": 271,
-      "n": 303,
-      "pct": 89.4
+      "agree": 275,
+      "n": 308,
+      "pct": 89.3
      },
      "Anthony Carnevale|Lily Schworm": {
-      "agree": 198,
-      "n": 209,
-      "pct": 94.7
+      "agree": 200,
+      "n": 211,
+      "pct": 94.8
      },
      "James Miller|Jo Alegria": {
-      "agree": 6,
-      "n": 7,
-      "pct": 85.7
+      "agree": 8,
+      "n": 9,
+      "pct": 88.9
      },
      "James Miller|Jolyana Jirjees": {
-      "agree": 171,
-      "n": 177,
-      "pct": 96.6
+      "agree": 177,
+      "n": 183,
+      "pct": 96.7
      },
      "James Miller|Karen Clark-Mejia": {
-      "agree": 252,
-      "n": 254,
+      "agree": 258,
+      "n": 260,
       "pct": 99.2
      },
      "James Miller|Lily Schworm": {
-      "agree": 173,
-      "n": 179,
-      "pct": 96.6
+      "agree": 174,
+      "n": 181,
+      "pct": 96.1
      },
      "Jo Alegria|Jolyana Jirjees": {
-      "agree": 23,
-      "n": 29,
-      "pct": 79.3
+      "agree": 25,
+      "n": 31,
+      "pct": 80.6
      },
      "Jo Alegria|Karen Clark-Mejia": {
-      "agree": 28,
-      "n": 29,
-      "pct": 96.6
+      "agree": 30,
+      "n": 31,
+      "pct": 96.8
      },
      "Jolyana Jirjees|Karen Clark-Mejia": {
-      "agree": 218,
-      "n": 230,
-      "pct": 94.8
+      "agree": 224,
+      "n": 236,
+      "pct": 94.9
      },
      "Jolyana Jirjees|Lily Schworm": {
-      "agree": 145,
-      "n": 151,
-      "pct": 96.0
+      "agree": 146,
+      "n": 153,
+      "pct": 95.4
      },
      "Karen Clark-Mejia|Lily Schworm": {
-      "agree": 207,
-      "n": 211,
-      "pct": 98.1
+      "agree": 208,
+      "n": 213,
+      "pct": 97.7
      }
     }
    },
@@ -2388,13 +2388,13 @@
     "contested": {
      "Anthony Carnevale": {
       "with": 4,
-      "n": 26,
-      "pct": 15.4
+      "n": 27,
+      "pct": 14.8
      },
      "James Miller": {
-      "with": 23,
-      "n": 26,
-      "pct": 88.5
+      "with": 24,
+      "n": 27,
+      "pct": 88.9
      },
      "Jo Alegria": {
       "with": 4,
@@ -2402,51 +2402,51 @@
       "pct": 100.0
      },
      "Jolyana Jirjees": {
-      "with": 21,
-      "n": 23,
-      "pct": 91.3
+      "with": 22,
+      "n": 24,
+      "pct": 91.7
      },
      "Karen Clark-Mejia": {
-      "with": 25,
-      "n": 26,
-      "pct": 96.2
+      "with": 26,
+      "n": 27,
+      "pct": 96.3
      },
      "Lily Schworm": {
       "with": 12,
-      "n": 16,
-      "pct": 75.0
+      "n": 17,
+      "pct": 70.6
      }
     },
     "all": {
      "Anthony Carnevale": {
-      "with": 273,
-      "n": 295,
-      "pct": 92.5
+      "with": 277,
+      "n": 300,
+      "pct": 92.3
      },
      "James Miller": {
-      "with": 249,
-      "n": 252,
+      "with": 255,
+      "n": 258,
       "pct": 98.8
      },
      "Jo Alegria": {
-      "with": 23,
-      "n": 23,
+      "with": 25,
+      "n": 25,
       "pct": 100.0
      },
      "Jolyana Jirjees": {
-      "with": 220,
-      "n": 222,
+      "with": 226,
+      "n": 228,
       "pct": 99.1
      },
      "Karen Clark-Mejia": {
-      "with": 298,
-      "n": 299,
+      "with": 304,
+      "n": 305,
       "pct": 99.7
      },
      "Lily Schworm": {
-      "with": 207,
-      "n": 211,
-      "pct": 98.1
+      "with": 208,
+      "n": 213,
+      "pct": 97.7
      }
     }
    }
@@ -2454,7 +2454,7 @@
   {
    "start": 2024,
    "label": "Dec 2024 – Dec 2025",
-   "votes": 310,
+   "votes": 311,
    "contested_votes": 29,
    "members": [
     "Anthony Carnevale",
@@ -2523,18 +2523,18 @@
       "pct": 92.5
      },
      "Anthony Carnevale|Jolyana Jirjees": {
-      "agree": 208,
-      "n": 218,
+      "agree": 209,
+      "n": 219,
       "pct": 95.4
      },
      "Anthony Carnevale|Karen Clark-Mejia": {
-      "agree": 255,
-      "n": 274,
+      "agree": 256,
+      "n": 275,
       "pct": 93.1
      },
      "Anthony Carnevale|Lily Schworm": {
-      "agree": 265,
-      "n": 274,
+      "agree": 266,
+      "n": 275,
       "pct": 96.7
      },
      "James Miller|Jolyana Jirjees": {
@@ -2553,18 +2553,18 @@
       "pct": 94.3
      },
      "Jolyana Jirjees|Karen Clark-Mejia": {
-      "agree": 242,
-      "n": 247,
+      "agree": 243,
+      "n": 248,
       "pct": 98.0
      },
      "Jolyana Jirjees|Lily Schworm": {
-      "agree": 238,
-      "n": 247,
+      "agree": 239,
+      "n": 248,
       "pct": 96.4
      },
      "Karen Clark-Mejia|Lily Schworm": {
-      "agree": 287,
-      "n": 304,
+      "agree": 288,
+      "n": 305,
       "pct": 94.4
      }
     }
@@ -2599,8 +2599,8 @@
     },
     "all": {
      "Anthony Carnevale": {
-      "with": 261,
-      "n": 271,
+      "with": 262,
+      "n": 272,
       "pct": 96.3
      },
      "James Miller": {
@@ -2609,18 +2609,18 @@
       "pct": 97.7
      },
      "Jolyana Jirjees": {
-      "with": 246,
-      "n": 246,
+      "with": 247,
+      "n": 247,
       "pct": 100.0
      },
      "Karen Clark-Mejia": {
-      "with": 297,
-      "n": 302,
+      "with": 298,
+      "n": 303,
       "pct": 98.3
      },
      "Lily Schworm": {
-      "with": 295,
-      "n": 303,
+      "with": 296,
+      "n": 304,
       "pct": 97.4
      }
     }
@@ -2629,8 +2629,8 @@
   {
    "start": 2025,
    "label": "Dec 2025 – Dec 2026",
-   "votes": 278,
-   "contested_votes": 34,
+   "votes": 280,
+   "contested_votes": 36,
    "members": [
     "Anthony Carnevale",
     "James Miller",
@@ -2642,160 +2642,160 @@
     "contested": {
      "Anthony Carnevale|James Miller": {
       "agree": 8,
-      "n": 33,
-      "pct": 24.2
+      "n": 35,
+      "pct": 22.9
      },
      "Anthony Carnevale|Jolyana Jirjees": {
-      "agree": 12,
-      "n": 34,
-      "pct": 35.3
+      "agree": 13,
+      "n": 35,
+      "pct": 37.1
      },
      "Anthony Carnevale|Karen Clark-Mejia": {
-      "agree": 10,
-      "n": 34,
-      "pct": 29.4
+      "agree": 11,
+      "n": 36,
+      "pct": 30.6
      },
      "Anthony Carnevale|Lily Schworm": {
-      "agree": 20,
-      "n": 34,
-      "pct": 58.8
+      "agree": 22,
+      "n": 36,
+      "pct": 61.1
      },
      "James Miller|Jolyana Jirjees": {
       "agree": 29,
-      "n": 33,
-      "pct": 87.9
+      "n": 34,
+      "pct": 85.3
      },
      "James Miller|Karen Clark-Mejia": {
-      "agree": 31,
-      "n": 33,
-      "pct": 93.9
+      "agree": 32,
+      "n": 35,
+      "pct": 91.4
      },
      "James Miller|Lily Schworm": {
       "agree": 6,
-      "n": 33,
-      "pct": 18.2
+      "n": 35,
+      "pct": 17.1
      },
      "Jolyana Jirjees|Karen Clark-Mejia": {
       "agree": 32,
-      "n": 34,
-      "pct": 94.1
+      "n": 35,
+      "pct": 91.4
      },
      "Jolyana Jirjees|Lily Schworm": {
-      "agree": 10,
-      "n": 34,
-      "pct": 29.4
+      "agree": 11,
+      "n": 35,
+      "pct": 31.4
      },
      "Karen Clark-Mejia|Lily Schworm": {
-      "agree": 8,
-      "n": 34,
-      "pct": 23.5
+      "agree": 9,
+      "n": 36,
+      "pct": 25.0
      }
     },
     "all": {
      "Anthony Carnevale|James Miller": {
       "agree": 206,
-      "n": 231,
-      "pct": 89.2
+      "n": 233,
+      "pct": 88.4
      },
      "Anthony Carnevale|Jolyana Jirjees": {
-      "agree": 253,
-      "n": 275,
+      "agree": 254,
+      "n": 276,
       "pct": 92.0
      },
      "Anthony Carnevale|Karen Clark-Mejia": {
-      "agree": 251,
-      "n": 275,
-      "pct": 91.3
+      "agree": 252,
+      "n": 277,
+      "pct": 91.0
      },
      "Anthony Carnevale|Lily Schworm": {
-      "agree": 262,
-      "n": 276,
-      "pct": 94.9
+      "agree": 264,
+      "n": 278,
+      "pct": 95.0
      },
      "James Miller|Jolyana Jirjees": {
       "agree": 226,
-      "n": 230,
-      "pct": 98.3
+      "n": 231,
+      "pct": 97.8
      },
      "James Miller|Karen Clark-Mejia": {
-      "agree": 228,
-      "n": 230,
-      "pct": 99.1
+      "agree": 229,
+      "n": 232,
+      "pct": 98.7
      },
      "James Miller|Lily Schworm": {
       "agree": 205,
-      "n": 232,
-      "pct": 88.4
+      "n": 234,
+      "pct": 87.6
      },
      "Jolyana Jirjees|Karen Clark-Mejia": {
       "agree": 272,
-      "n": 274,
-      "pct": 99.3
+      "n": 275,
+      "pct": 98.9
      },
      "Jolyana Jirjees|Lily Schworm": {
-      "agree": 251,
-      "n": 275,
+      "agree": 252,
+      "n": 276,
       "pct": 91.3
      },
      "Karen Clark-Mejia|Lily Schworm": {
-      "agree": 249,
-      "n": 275,
-      "pct": 90.5
+      "agree": 250,
+      "n": 277,
+      "pct": 90.3
      }
     }
    },
    "majority": {
     "contested": {
      "Anthony Carnevale": {
-      "with": 12,
-      "n": 33,
-      "pct": 36.4
+      "with": 14,
+      "n": 35,
+      "pct": 40.0
      },
      "James Miller": {
       "with": 29,
-      "n": 33,
-      "pct": 87.9
+      "n": 35,
+      "pct": 82.9
      },
      "Jolyana Jirjees": {
-      "with": 33,
-      "n": 33,
+      "with": 34,
+      "n": 34,
       "pct": 100.0
      },
      "Karen Clark-Mejia": {
-      "with": 31,
-      "n": 33,
-      "pct": 93.9
+      "with": 32,
+      "n": 35,
+      "pct": 91.4
      },
      "Lily Schworm": {
-      "with": 10,
-      "n": 33,
-      "pct": 30.3
+      "with": 12,
+      "n": 35,
+      "pct": 34.3
      }
     },
     "all": {
      "Anthony Carnevale": {
-      "with": 255,
-      "n": 276,
+      "with": 257,
+      "n": 278,
       "pct": 92.4
      },
      "James Miller": {
       "with": 228,
-      "n": 232,
-      "pct": 98.3
+      "n": 234,
+      "pct": 97.4
      },
      "Jolyana Jirjees": {
-      "with": 275,
-      "n": 275,
+      "with": 276,
+      "n": 276,
       "pct": 100.0
      },
      "Karen Clark-Mejia": {
-      "with": 273,
-      "n": 275,
-      "pct": 99.3
+      "with": 274,
+      "n": 277,
+      "pct": 98.9
      },
      "Lily Schworm": {
-      "with": 253,
-      "n": 276,
+      "with": 255,
+      "n": 278,
       "pct": 91.7
      }
     }
