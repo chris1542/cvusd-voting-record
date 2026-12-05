@@ -3,6 +3,7 @@
   "use strict";
   var DATA = window.DATA || { meetings: [], trustees: [] };
   var INFO = window.TRUSTEE_INFO || {};
+  var REL = window.RELATIONS || null;
   var app = document.getElementById("app");
 
   // ---- helpers ------------------------------------------------------------
@@ -31,6 +32,110 @@
     var out = [];
     DATA.meetings.forEach(function (m) { m.votes.forEach(function (v) { if (v.split) out.push(Object.assign({ date: m.date, minutesUrl: m.minutes_url }, v)); }); });
     return out;
+  }
+
+  // ---- voting relationships (Phase 1; figures from analyze.py) ------------
+  var BASIS_LABEL = { contested: "Contested votes", all: "All votes" };
+  function pairKey(a, b) { return a < b ? a + "|" + b : b + "|" + a; }
+  function pairStat(store, a, b) { return store ? store[pairKey(a, b)] : null; }
+  function first(name) { return name.split(" ")[0]; }
+  // Whole percent, except never show 100% (or 0%) unless it is exactly that.
+  function pctText(agree, n) {
+    if (!n) return "—";
+    if (agree === n) return "100%";
+    if (agree === 0) return "0%";
+    var p = 100 * agree / n;
+    if (p >= 99.5) return (Math.floor(p * 10) / 10).toFixed(1) + "%";
+    if (p < 0.5) return (Math.ceil(p * 10) / 10).toFixed(1) + "%";
+    return Math.round(p) + "%";
+  }
+  function pairHref(a, b) { return "#/pair/" + encodeURIComponent(a) + "/" + encodeURIComponent(b); }
+  function heatColor(p) {
+    if (p == null) return "";
+    var mix = Math.round(8 + p * 0.8);  // 0% -> 8%, 100% -> 88% accent
+    return "background:color-mix(in srgb, var(--accent) " + mix + "%, var(--surface));" + (mix > 55 ? "color:#fff;" : "");
+  }
+  function heatmap(names, basis) {
+    var store = REL.pairs[basis];
+    var head = "<tr><th></th>" + names.map(function (n) { return '<th scope="col" title="' + esc(n) + '">' + esc(first(n)) + "</th>"; }).join("") + "</tr>";
+    var rows = names.map(function (a) {
+      return '<tr><th scope="row" title="' + esc(a) + '">' + esc(first(a)) + "</th>" + names.map(function (b) {
+        if (a === b) return '<td class="hm-self"></td>';
+        var s = pairStat(store, a, b);
+        if (!s || !s.n) return '<td class="hm-none">—</td>';
+        return '<td style="' + heatColor(s.pct) + '"><a class="hm-link" href="' + pairHref(a, b) + '" title="' + esc(a) + " and " + esc(b) + ": voted the same way on " + s.agree + " of " + s.n + " " + BASIS_LABEL[basis].toLowerCase() + ' (click to see the votes)"><b>' + pctText(s.agree, s.n) + "</b><small>of " + s.n + "</small></a></td>";
+      }).join("") + "</tr>";
+    }).join("");
+    return '<div class="hm-box"><h3>' + BASIS_LABEL[basis] + ' <span class="muted">· ' + (basis === "contested" ? REL.totals.contested : REL.totals.votes) + " votes</span></h3>" +
+      '<div class="hm-scroll"><table class="heatmap">' + head + rows + "</table></div></div>";
+  }
+  function relationsHome(current) {
+    if (!REL || current.length < 2) return "";
+    return '<div class="section-title">How often trustees vote the same way</div>' +
+      '<div class="hm-grid">' + heatmap(current, "contested") + heatmap(current, "all") + "</div>" +
+      '<div class="callout">Each square shows how often two trustees voted the same way, out of the votes both of them cast as Aye or Nay (abstentions and absences are left out). ' +
+      "<b>Contested votes</b> are the " + REL.totals.contested + " votes with at least one Aye and at least one Nay. " +
+      "<b>All votes</b> includes unanimous ones; because about 9 in 10 votes are unanimous, every pair agrees most of the time there. " +
+      "Counts cover the time both trustees served together. Each trustee's page breaks this down by board year.</div>";
+  }
+  function relationsTrustee(name) {
+    if (!REL) return "";
+    var others = REL.trustees.filter(function (n) {
+      var s = pairStat(REL.pairs.all, name, n);
+      return n !== name && s && s.n >= 20;
+    });
+    if (!others.length) return "";
+    others.sort(function (a, b) {
+      var sa = pairStat(REL.pairs.contested, name, a), sb = pairStat(REL.pairs.contested, name, b);
+      var pa = sa && sa.n ? sa.pct : -1, pb = sb && sb.n ? sb.pct : -1;
+      return pb - pa;
+    });
+    function cell(s) {
+      if (!s || !s.n) return '<td class="muted">—</td>';
+      var few = s.n < 10 ? ' class="few" title="Fewer than 10 votes"' : "";
+      return "<td" + few + '><div class="bar"><span style="width:' + s.pct + '%"></span></div><b>' + pctText(s.agree, s.n) + "</b> <small class=\"muted\">" + s.agree + " of " + s.n + "</small></td>";
+    }
+    var rows = others.map(function (n) {
+      var cur = REL.current.indexOf(n) > -1;
+      return '<tr><th scope="row"><a href="#/trustee/' + encodeURIComponent(n) + '">' + esc(n) + "</a>" + (cur ? "" : ' <small class="muted">former</small>') + "</th>" +
+        cell(pairStat(REL.pairs.contested, name, n)) + cell(pairStat(REL.pairs.all, name, n)) +
+        '<td><a href="' + pairHref(name, n) + '">See votes</a></td></tr>';
+    }).join("");
+    var mc = REL.majority.contested[name], ma = REL.majority.all[name];
+    function majTile(m, label) {
+      return '<div class="tile"><b>' + (m && m.n ? pctText(m["with"], m.n) : "—") + "</b><span>With the majority, " + label + (m && m.n ? " (" + m["with"] + " of " + m.n + ")" : "") + "</span></div>";
+    }
+    return '<div class="section-title">Votes the same way as…</div>' +
+      '<div class="summary">' + majTile(mc, "contested votes") + majTile(ma, "all votes") + "</div>" +
+      '<div class="panel"><div class="tbl-scroll"><table class="agree">' +
+        "<tr><th></th><th>Contested votes</th><th>All votes</th><th></th></tr>" + rows +
+      "</table></div>" +
+      '<p class="note">Share of votes where both cast Aye or Nay and voted the same way. Contested votes have at least one Aye and one Nay. Faded figures rest on fewer than 10 votes. “With the majority” leaves out tied votes.</p></div>' +
+      '<div class="section-title">By board year</div>' +
+      '<div class="filters" id="yrbasis">' +
+        '<button class="chip active" data-b="contested">Contested votes</button>' +
+        '<button class="chip" data-b="all">All votes</button>' +
+      "</div>" +
+      '<div class="panel" id="yrtable">' + yearTable(name, others, "contested") + "</div>";
+  }
+  function yearTable(name, others, basis) {
+    var years = REL.years.filter(function (y) { return y.members.indexOf(name) > -1; });
+    if (!years.length) return '<div class="empty">No board years.</div>';
+    function cell(s) {
+      if (!s || !s.n) return '<td class="muted">—</td>';
+      var faint = s.n < 10 ? ' class="few" title="Fewer than 10 votes"' : "";
+      return "<td" + faint + ' style="' + heatColor(s.pct) + '"><b>' + pctText(s.agree, s.n) + "</b><small>of " + s.n + "</small></td>";
+    }
+    var head = '<tr><th></th>' + years.map(function (y) { return '<th scope="col">' + esc(y.label.replace(/Dec (\d{4}) – Dec (\d{4})/, "$1–$2")) + "</th>"; }).join("") + "</tr>";
+    var maj = '<tr><th scope="row">With the majority</th>' + years.map(function (y) {
+      var m = y.majority[basis][name]; return cell(m ? { agree: m["with"], pct: m.pct, n: m.n } : null);
+    }).join("") + "</tr>";
+    var rows = others.map(function (n) {
+      if (!years.some(function (y) { return pairStat(y.pairs[basis], name, n); })) return "";
+      return '<tr><th scope="row">' + esc(n) + "</th>" + years.map(function (y) { return cell(pairStat(y.pairs[basis], name, n)); }).join("") + "</tr>";
+    }).join("");
+    return '<div class="tbl-scroll"><table class="heatmap years">' + head + maj + rows + "</table></div>" +
+      '<p class="note">Board years run from Dec 8 to the next Dec 7, so each starts with the December reorganization meeting, when newly elected trustees are seated. Faded cells have fewer than 10 votes; — means no votes to compare.</p>';
   }
 
   // ---- home ---------------------------------------------------------------
@@ -88,6 +193,7 @@
       '<div class="callout">Showing <b>' + voteCount + "</b> recorded votes across <b>" + meetingCount + "</b> meeting" + (meetingCount === 1 ? "" : "s") + (dateRange ? " (" + dateRange + ")" : "") + ". <b>Motions</b> counts how often a trustee <em>initiated</em> an action — a signal of who drives the agenda.</div>" +
       '<div class="section-title">Current board</div>' +
       '<div class="grid">' + current.map(card).join("") + "</div>" +
+      relationsHome(current.map(function (t) { return t.name; })) +
       splitSection +
       (former.length ? '<div class="section-title">Former trustees</div><div class="grid">' + former.map(card).join("") + "</div>" : "");
     var box = document.getElementById("splitbox");
@@ -100,8 +206,8 @@
   }
 
   // ---- vote row -----------------------------------------------------------
-  function voteRow(v, mine) {
-    var pill = mine ? '<div class="vpill ' + mine + '">' + mine + "</div>" : '<div class="vpill" style="background:var(--surface-2);color:var(--muted)">Vote</div>';
+  function voteRow(v, mine, pillHtml) {
+    var pill = pillHtml ? pillHtml : mine ? '<div class="vpill ' + mine + '">' + mine + "</div>" : '<div class="vpill" style="background:var(--surface-2);color:var(--muted)">Vote</div>';
     var link = v.video ? v.video + (v.video.indexOf("?") > -1 ? "&" : "?") + "t=" + v.t : null;
     var tags = [];
     if (v.split) tags.push('<span class="tag split">Split vote</span>');
@@ -133,6 +239,60 @@
         actions +
       "</div>"
     );
+  }
+
+  // ---- pair: the votes behind one agreement figure --------------------------
+  var pairFilter = "contested";
+  function renderPair(a, b) {
+    var known = REL && REL.trustees.indexOf(a) > -1 && REL.trustees.indexOf(b) > -1 && a !== b;
+    if (!known) { app.innerHTML = '<p class="back"><a href="#/">← Back</a></p><div class="empty">Unknown pair of trustees.</div>'; return; }
+    var rows = [];
+    DATA.meetings.forEach(function (m) {
+      m.votes.forEach(function (v) {
+        var va = v.votes[a], vb = v.votes[b];
+        if ((va !== "Aye" && va !== "Nay") || (vb !== "Aye" && vb !== "Nay")) return;
+        var cast = Object.keys(v.votes).filter(function (n) { return REL.trustees.indexOf(n) > -1; }).map(function (n) { return v.votes[n]; });
+        var contested = cast.indexOf("Aye") > -1 && cast.indexOf("Nay") > -1;
+        rows.push(Object.assign({ date: m.date, minutesUrl: m.minutes_url, same: va === vb, contested: contested, va: va, vb: vb }, v));
+      });
+    });
+    var sc = pairStat(REL.pairs.contested, a, b), sa = pairStat(REL.pairs.all, a, b);
+    function list() {
+      var f = rows.filter(function (r) {
+        if (pairFilter === "contested") return r.contested;
+        if (pairFilter === "differ") return !r.same;
+        return true;
+      });
+      if (!f.length) return '<div class="empty">No votes match this filter.</div>';
+      var shown = f.slice(0, 400);
+      return '<div class="votes">' + shown.map(function (r) {
+        var pill = '<div class="vpill ' + (r.same ? "Aye" : "Nay") + '" title="' + esc(first(a)) + ": " + r.va + ", " + esc(first(b)) + ": " + r.vb + '">' + (r.same ? "Same" : "Differed") + "</div>";
+        return voteRow(r, null, pill);
+      }).join("") + "</div>" + (f.length > shown.length ? '<p class="note">Showing the most recent ' + shown.length + " of " + f.length + ".</p>" : "");
+    }
+    var differ = rows.filter(function (r) { return !r.same; }).length;
+    var contestedN = rows.filter(function (r) { return r.contested; }).length;
+    app.innerHTML =
+      '<p class="back"><a href="#/">← All trustees</a></p>' +
+      '<h1 class="pair-title"><a href="#/trustee/' + encodeURIComponent(a) + '">' + esc(a) + '</a> <span class="muted">and</span> <a href="#/trustee/' + encodeURIComponent(b) + '">' + esc(b) + "</a></h1>" +
+      '<div class="summary">' +
+        '<div class="tile"><b>' + (sc ? pctText(sc.agree, sc.n) : "—") + "</b><span>Voted the same way, contested votes" + (sc ? " (" + sc.agree + " of " + sc.n + ")" : "") + "</span></div>" +
+        '<div class="tile"><b>' + (sa ? pctText(sa.agree, sa.n) : "—") + "</b><span>Voted the same way, all votes" + (sa ? " (" + sa.agree + " of " + sa.n + ")" : "") + "</span></div>" +
+      "</div>" +
+      '<div class="callout">Every vote where both ' + esc(first(a)) + " and " + esc(first(b)) + " voted Aye or Nay. Each row shows the full roll call and links to the video and minutes, so each figure above can be checked. Most recent first.</div>" +
+      '<div class="filters" id="pfilters">' +
+        '<button class="chip' + (pairFilter === "contested" ? " active" : "") + '" data-f="contested">Contested ' + contestedN + "</button>" +
+        '<button class="chip' + (pairFilter === "differ" ? " active" : "") + '" data-f="differ">Voted differently ' + differ + "</button>" +
+        '<button class="chip' + (pairFilter === "all" ? " active" : "") + '" data-f="all">All ' + rows.length + "</button>" +
+      "</div>" +
+      '<div id="pairlist">' + list() + "</div>";
+    document.getElementById("pfilters").addEventListener("click", function (e) {
+      var c = e.target.closest(".chip"); if (!c) return;
+      pairFilter = c.getAttribute("data-f");
+      Array.prototype.forEach.call(this.children, function (ch) { ch.classList.toggle("active", ch === c); });
+      document.getElementById("pairlist").innerHTML = list();
+    });
+    setFooter();
   }
 
   // ---- trustee ------------------------------------------------------------
@@ -178,6 +338,8 @@
         '<div class="tile"><b>' + t.motions + "</b><span>Motions made</span></div>" +
         '<div class="tile"><b>' + t.seconds + "</b><span>Seconds</span></div>" +
       "</div>" +
+      relationsTrustee(name) +
+      '<div class="section-title">Every recorded vote</div>' +
       '<div class="filters" id="filters">' +
         chip("all", "All " + votes.length) +
         chip("Aye", "Aye " + t.totals.aye) +
@@ -193,6 +355,14 @@
       Array.prototype.forEach.call(this.children, function (ch) { ch.classList.toggle("active", ch.getAttribute("data-f") === currentFilter); });
       document.getElementById("votelist").innerHTML = list();
     });
+    var yb = document.getElementById("yrbasis");
+    if (yb) yb.addEventListener("click", function (e) {
+      var c = e.target.closest(".chip"); if (!c) return;
+      var basis = c.getAttribute("data-b");
+      Array.prototype.forEach.call(this.children, function (ch) { ch.classList.toggle("active", ch === c); });
+      var others = Array.prototype.map.call(document.querySelectorAll("table.agree th[scope=row] a"), function (a) { return a.textContent; });
+      document.getElementById("yrtable").innerHTML = yearTable(name, others, basis);
+    });
     setFooter();
   }
   function chip(f, label) { return '<button class="chip' + (currentFilter === f ? " active" : "") + '" data-f="' + f + '">' + esc(label) + "</button>"; }
@@ -206,7 +376,12 @@
     var h = location.hash.replace(/^#\/?/, "");
     currentFilter = "all";
     window.scrollTo(0, 0);
+    pairFilter = "contested";
     if (h.indexOf("trustee/") === 0) renderTrustee(decodeURIComponent(h.slice("trustee/".length)));
+    else if (h.indexOf("pair/") === 0) {
+      var parts = h.slice("pair/".length).split("/");
+      renderPair(decodeURIComponent(parts[0] || ""), decodeURIComponent(parts[1] || ""));
+    }
     else renderHome();
   }
   window.addEventListener("hashchange", route);

@@ -7,3 +7,6 @@ board meeting/
 *.mp4
 *.mov
 *.mp3
+
+# Unreviewed topic tags: keep out of the public repo until the owner reviews them.
+data/topics*
