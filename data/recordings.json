@@ -1,0 +1,1412 @@
+{
+ "folder": "board meeting",
+ "generated": "2026-12-04T16:42:54-08:00",
+ "files": [
+  {
+   "file": "1 of 2 - 10.8.24 Board Meeting Recording.mp4",
+   "size_gb": 0.12,
+   "duration_s": 5068,
+   "duration_h": 1.41,
+   "created_pt": "2024-10-08 15:12",
+   "file_date": "2024-10-08",
+   "meeting_ids": [
+    "D9NN5N592A70",
+    "CXNSV46AC5E3"
+   ],
+   "role": "raw-part",
+   "part": "1/2",
+   "confidence": "medium",
+   "basis": "override",
+   "youtube_match": null,
+   "note": "Runs about 3:12-4:36pm: the joint workshop with the Personnel Commission (3:33-3:54pm) and the start of the regular meeting (4:30pm).",
+   "meetings": [
+    "20241008 Special Joint Workshop of the Governing Board and Personnel Commission",
+    "20241008 Regular Board Meeting"
+   ],
+   "primary": false
+  },
+  {
+   "file": "1 of 2 GMT20241217-232910_Recording_1280x720 .mp4",
+   "size_gb": 1.52,
+   "duration_s": 24416,
+   "duration_h": 6.78,
+   "created_pt": "2024-12-17 15:29",
+   "file_date": "2024-12-17",
+   "meeting_ids": [
+    "CXNSJL6AC15F"
+   ],
+   "role": "raw-part",
+   "part": "1/2",
+   "confidence": "high",
+   "basis": "override",
+   "youtube_match": null,
+   "note": "Unedited Zoom recording, 6.8 h. The published (YouTube) version is CVUSD_BM_20241217.mov.",
+   "meetings": [
+    "20241217 Regular Board Meeting"
+   ],
+   "primary": false
+  },
+  {
+   "file": "2 of 2 10.8.24 Board Meeting Recording.mp4",
+   "size_gb": 0.62,
+   "duration_s": 10747,
+   "duration_h": 2.99,
+   "created_pt": "2024-10-08 16:49",
+   "file_date": "2024-10-08",
+   "meeting_ids": [
+    "CXNSV46AC5E3"
+   ],
+   "role": "raw-part",
+   "part": "2/2",
+   "confidence": "high",
+   "basis": "override",
+   "youtube_match": null,
+   "note": "Runs about 4:49-7:48pm. Regular meeting adjourned 7:45pm.",
+   "meetings": [
+    "20241008 Regular Board Meeting"
+   ],
+   "primary": false
+  },
+  {
+   "file": "2 of 2 GMT20241218-061607_Recording_1280x720 .mp4",
+   "size_gb": 0.14,
+   "duration_s": 2475,
+   "duration_h": 0.69,
+   "created_pt": "2024-12-17 22:16",
+   "file_date": "2024-12-17",
+   "meeting_ids": [
+    "CXNSJL6AC15F"
+   ],
+   "role": "raw-part",
+   "part": "2/2",
+   "confidence": "high",
+   "basis": "override",
+   "youtube_match": null,
+   "note": "Unedited Zoom recording, last 41 min (started 10:16pm). Meeting adjourned 11:19pm.",
+   "meetings": [
+    "20241217 Regular Board Meeting"
+   ],
+   "primary": false
+  },
+  {
+   "file": "Audio_260908_1744.mp3",
+   "size_gb": 0.16,
+   "duration_s": 6702,
+   "duration_h": 1.86,
+   "created_pt": null,
+   "file_date": "2026-09-08",
+   "meeting_ids": [],
+   "role": "audio-only",
+   "part": null,
+   "confidence": "no meeting",
+   "basis": "no BoardDocs meeting on/near date",
+   "youtube_match": null,
+   "note": "Audio recorded 9/8/26 from 5:44pm, 1.9 h. BoardDocs has no meeting after 7/23/26.",
+   "meetings": [],
+   "primary": false
+  },
+  {
+   "file": "Board Meeting 041525 Edit Compressed (1).mp4",
+   "size_gb": 0.08,
+   "duration_s": 1390,
+   "duration_h": 0.39,
+   "created_pt": "2025-04-16 14:57",
+   "file_date": "2025-04-15",
+   "meeting_ids": [
+    "DC3RJC6CFAC3"
+   ],
+   "role": "partial",
+   "part": null,
+   "confidence": "high",
+   "basis": "override + YouTube length match",
+   "youtube_match": "beVMbjTYyD4",
+   "note": "Only 23 min. Identical in length to the YouTube video linked from the 4/15/25 minutes, so the published video itself is partial. No full recording here.",
+   "meetings": [
+    "20250415 Regular Board Meeting"
+   ],
+   "primary": false
+  },
+  {
+   "file": "CVUSD_BM_2023 08 13 2024.mp4",
+   "size_gb": 1.32,
+   "duration_s": 20457,
+   "duration_h": 5.68,
+   "created_pt": "2024-08-13 16:21",
+   "file_date": "2024-08-13",
+   "meeting_ids": [
+    "CXNQY76A4C8E"
+   ],
+   "role": "full",
+   "part": null,
+   "confidence": "high",
+   "basis": "override",
+   "youtube_match": null,
+   "note": "Filename says 2023, but it is 8/13/2024. It was created at 4:21pm on 8/13/24, and its 5.7 h fits the 4:31-10:01pm meeting. Longer than CVUSD_BM_20240813.mp4 (3.9 h). Which one was published is unknown.",
+   "meetings": [
+    "20240813 Regular Board Meeting"
+   ],
+   "primary": false
+  },
+  {
+   "file": "CVUSD_BM_2023 1 10.mp4",
+   "size_gb": 0.58,
+   "duration_s": 5986,
+   "duration_h": 1.66,
+   "created_pt": "2024-02-23 15:31",
+   "file_date": "2023-01-10",
+   "meeting_ids": [
+    "CFVRWH6C40BC"
+   ],
+   "role": "full",
+   "part": null,
+   "confidence": "high",
+   "basis": "filename date",
+   "youtube_match": null,
+   "note": "",
+   "meetings": [
+    "20230110 Regular Board Meeting"
+   ],
+   "primary": true
+  },
+  {
+   "file": "CVUSD_BM_2023 10 10.mp4",
+   "size_gb": 0.47,
+   "duration_s": 13400,
+   "duration_h": 3.72,
+   "created_pt": "2024-02-23 16:18",
+   "file_date": "2023-10-10",
+   "meeting_ids": [
+    "CHKT3A64F53F"
+   ],
+   "role": "full",
+   "part": null,
+   "confidence": "high",
+   "basis": "filename date",
+   "youtube_match": null,
+   "note": "",
+   "meetings": [
+    "20231010 Regular Board Meeting"
+   ],
+   "primary": true
+  },
+  {
+   "file": "CVUSD_BM_2023 11 14.mp4",
+   "size_gb": 1.58,
+   "duration_s": 18936,
+   "duration_h": 5.26,
+   "created_pt": "2024-02-23 16:42",
+   "file_date": "2023-11-14",
+   "meeting_ids": [
+    "CUBSD9721B9D",
+    "CWNNQC60A941"
+   ],
+   "role": "full",
+   "part": null,
+   "confidence": "low",
+   "basis": "override",
+   "youtube_match": null,
+   "note": "11/14/23 had a regular meeting (5:03pm) and a workshop. The 5.3 h file may include both. Needs a look at the video.",
+   "meetings": [
+    "20231114 Regular Board Meeting",
+    "20231114 Board Workshop"
+   ],
+   "primary": false
+  },
+  {
+   "file": "CVUSD_BM_2023 12 12.mp4",
+   "size_gb": 0.87,
+   "duration_s": 11478,
+   "duration_h": 3.19,
+   "created_pt": "2024-02-23 16:26",
+   "file_date": "2023-12-12",
+   "meeting_ids": [
+    "CUBSJK7234E8"
+   ],
+   "role": "full",
+   "part": null,
+   "confidence": "high",
+   "basis": "filename date",
+   "youtube_match": null,
+   "note": "",
+   "meetings": [
+    "20231212 Annual Organizational Meeting"
+   ],
+   "primary": true
+  },
+  {
+   "file": "CVUSD_BM_2023 2 28.mp4",
+   "size_gb": 0.38,
+   "duration_s": 5282,
+   "duration_h": 1.47,
+   "created_pt": "2024-02-23 15:46",
+   "file_date": "2023-02-28",
+   "meeting_ids": [
+    "CHKRJX6486EA"
+   ],
+   "role": "full",
+   "part": null,
+   "confidence": "high",
+   "basis": "filename date",
+   "youtube_match": null,
+   "note": "",
+   "meetings": [
+    "20230228 Regular Board Meeting"
+   ],
+   "primary": true
+  },
+  {
+   "file": "CVUSD_BM_2023 3 14.mp4",
+   "size_gb": 0.48,
+   "duration_s": 6959,
+   "duration_h": 1.93,
+   "created_pt": "2024-02-23 15:40",
+   "file_date": "2023-03-14",
+   "meeting_ids": [
+    "CHKRQ964933F"
+   ],
+   "role": "full",
+   "part": null,
+   "confidence": "high",
+   "basis": "filename date",
+   "youtube_match": null,
+   "note": "",
+   "meetings": [
+    "20230314 Regular Board Meeting"
+   ],
+   "primary": true
+  },
+  {
+   "file": "CVUSD_BM_2023 4 25.mp4",
+   "size_gb": 0.57,
+   "duration_s": 6985,
+   "duration_h": 1.94,
+   "created_pt": "2024-02-23 15:41",
+   "file_date": "2023-04-25",
+   "meeting_ids": [
+    "CHKS3A64B1C5"
+   ],
+   "role": "full",
+   "part": null,
+   "confidence": "high",
+   "basis": "filename date",
+   "youtube_match": null,
+   "note": "",
+   "meetings": [
+    "20230425 Regular Board Meeting"
+   ],
+   "primary": true
+  },
+  {
+   "file": "CVUSD_BM_2023 5 23.mp4",
+   "size_gb": 0.32,
+   "duration_s": 8692,
+   "duration_h": 2.41,
+   "created_pt": "2024-02-23 15:40",
+   "file_date": "2023-05-23",
+   "meeting_ids": [
+    "CHKSJF64CE69"
+   ],
+   "role": "full",
+   "part": null,
+   "confidence": "high",
+   "basis": "filename date",
+   "youtube_match": null,
+   "note": "",
+   "meetings": [
+    "20230523 Regular Board Meeting"
+   ],
+   "primary": true
+  },
+  {
+   "file": "CVUSD_BM_2023 6 27.mp4",
+   "size_gb": 0.79,
+   "duration_s": 10128,
+   "duration_h": 2.81,
+   "created_pt": "2024-02-23 15:56",
+   "file_date": "2023-06-27",
+   "meeting_ids": [
+    "CHKSVU64E8BC"
+   ],
+   "role": "full",
+   "part": null,
+   "confidence": "high",
+   "basis": "filename date",
+   "youtube_match": null,
+   "note": "",
+   "meetings": [
+    "20230627 Regular Board Meeting"
+   ],
+   "primary": true
+  },
+  {
+   "file": "CVUSD_BM_2023 9 12.mp4",
+   "size_gb": 0.95,
+   "duration_s": 13429,
+   "duration_h": 3.73,
+   "created_pt": "2024-02-23 16:07",
+   "file_date": "2023-09-12",
+   "meeting_ids": [
+    "CHKTEP65449A"
+   ],
+   "role": "full",
+   "part": null,
+   "confidence": "high",
+   "basis": "filename date",
+   "youtube_match": null,
+   "note": "",
+   "meetings": [
+    "20230912 Regular Board Meeting"
+   ],
+   "primary": true
+  },
+  {
+   "file": "CVUSD_BM_2023_06_13.mp4",
+   "size_gb": 0.77,
+   "duration_s": 12002,
+   "duration_h": 3.33,
+   "created_pt": "2023-06-15 11:25",
+   "file_date": "2023-06-13",
+   "meeting_ids": [
+    "CHKSQB64DD6E"
+   ],
+   "role": "full",
+   "part": null,
+   "confidence": "high",
+   "basis": "filename date",
+   "youtube_match": null,
+   "note": "",
+   "meetings": [
+    "20230613 Regular Board Meeting"
+   ],
+   "primary": true
+  },
+  {
+   "file": "CVUSD_BM_20240507.mp4",
+   "size_gb": 0.69,
+   "duration_s": 7949,
+   "duration_h": 2.21,
+   "created_pt": "2024-05-13 13:10",
+   "file_date": "2024-05-07",
+   "meeting_ids": [
+    "CXNRG46A5547"
+   ],
+   "role": "full",
+   "part": null,
+   "confidence": "high",
+   "basis": "filename date",
+   "youtube_match": null,
+   "note": "",
+   "meetings": [
+    "20240507 Regular Board Meeting"
+   ],
+   "primary": true
+  },
+  {
+   "file": "CVUSD_BM_20240611.mp4",
+   "size_gb": 1.31,
+   "duration_s": 20971,
+   "duration_h": 5.83,
+   "created_pt": "2024-06-21 14:47",
+   "file_date": "2024-06-11",
+   "meeting_ids": [
+    "CXNRAU6A5390"
+   ],
+   "role": "full",
+   "part": null,
+   "confidence": "high",
+   "basis": "filename date",
+   "youtube_match": null,
+   "note": "",
+   "meetings": [
+    "20240611 Regular Board Meeting"
+   ],
+   "primary": true
+  },
+  {
+   "file": "CVUSD_BM_20240625.mov",
+   "size_gb": 1.03,
+   "duration_s": 15054,
+   "duration_h": 4.18,
+   "created_pt": "2024-06-27 15:17",
+   "file_date": "2024-06-25",
+   "meeting_ids": [
+    "CXNR5L6A517B"
+   ],
+   "role": "full",
+   "part": null,
+   "confidence": "high",
+   "basis": "filename date",
+   "youtube_match": null,
+   "note": "",
+   "meetings": [
+    "20240625 Regular Board Meeting"
+   ],
+   "primary": true
+  },
+  {
+   "file": "CVUSD_BM_20240813.mp4",
+   "size_gb": 0.95,
+   "duration_s": 13976,
+   "duration_h": 3.88,
+   "created_pt": "2024-08-14 16:19",
+   "file_date": "2024-08-13",
+   "meeting_ids": [
+    "CXNQY76A4C8E"
+   ],
+   "role": "alt-version",
+   "part": null,
+   "confidence": "high",
+   "basis": "override",
+   "youtube_match": null,
+   "note": "Shorter (3.9 h) version of 8/13/24. See 'CVUSD_BM_2023 08 13 2024.mp4'.",
+   "meetings": [
+    "20240813 Regular Board Meeting"
+   ],
+   "primary": false
+  },
+  {
+   "file": "CVUSD_BM_20240813_jimmiller.mp4",
+   "size_gb": 0.04,
+   "duration_s": 703,
+   "duration_h": 0.2,
+   "created_pt": "2024-08-14 16:17",
+   "file_date": "2024-08-13",
+   "meeting_ids": [
+    "CXNQY76A4C8E"
+   ],
+   "role": "clip",
+   "part": null,
+   "confidence": "high",
+   "basis": "filename date",
+   "youtube_match": null,
+   "note": "12 min clip. Filename suggests a trustee report (speaker not verified).",
+   "meetings": [
+    "20240813 Regular Board Meeting"
+   ],
+   "primary": false
+  },
+  {
+   "file": "CVUSD_BM_20240910.mp4",
+   "size_gb": 0.9,
+   "duration_s": 12506,
+   "duration_h": 3.47,
+   "created_pt": "2024-09-18 08:38",
+   "file_date": "2024-09-10",
+   "meeting_ids": [
+    "CXNSDC6ABC1F"
+   ],
+   "role": "full",
+   "part": null,
+   "confidence": "high",
+   "basis": "filename date",
+   "youtube_match": null,
+   "note": "",
+   "meetings": [
+    "20240910 Regular Board Meeting"
+   ],
+   "primary": true
+  },
+  {
+   "file": "CVUSD_BM_20241008.mov",
+   "size_gb": 0.55,
+   "duration_s": 7607,
+   "duration_h": 2.11,
+   "created_pt": "2024-10-09 15:16",
+   "file_date": "2024-10-08",
+   "meeting_ids": [
+    "CXNSV46AC5E3"
+   ],
+   "role": "alt-version",
+   "part": null,
+   "confidence": "medium",
+   "basis": "override",
+   "youtube_match": null,
+   "note": "Shorter (2.1 h) version of the 10/8/24 regular meeting. The two raw parts also cover it. No YouTube video id in the minutes to tell which is published.",
+   "meetings": [
+    "20241008 Regular Board Meeting"
+   ],
+   "primary": false
+  },
+  {
+   "file": "CVUSD_BM_20241112.mp4",
+   "size_gb": 0.95,
+   "duration_s": 14385,
+   "duration_h": 4.0,
+   "created_pt": "2024-11-19 17:04",
+   "file_date": "2024-11-12",
+   "meeting_ids": [
+    "CXNSPU6AC3EA"
+   ],
+   "role": "full",
+   "part": null,
+   "confidence": "high",
+   "basis": "filename date",
+   "youtube_match": null,
+   "note": "",
+   "meetings": [
+    "20241112 Regular Board Meeting"
+   ],
+   "primary": true
+  },
+  {
+   "file": "CVUSD_BM_20241217.mov",
+   "size_gb": 1.27,
+   "duration_s": 18789,
+   "duration_h": 5.22,
+   "created_pt": "2024-12-20 15:33",
+   "file_date": "2024-12-17",
+   "meeting_ids": [
+    "CXNSJL6AC15F"
+   ],
+   "role": "published",
+   "part": null,
+   "confidence": "high",
+   "basis": "filename date + YouTube length match",
+   "youtube_match": "ndfMaUWuAFE",
+   "note": "",
+   "meetings": [
+    "20241217 Regular Board Meeting"
+   ],
+   "primary": true
+  },
+  {
+   "file": "CVUSD_BM_20250115.mp4",
+   "size_gb": 0.58,
+   "duration_s": 9405,
+   "duration_h": 2.61,
+   "created_pt": "2025-01-17 13:13",
+   "file_date": "2025-01-15",
+   "meeting_ids": [
+    "DC3R6S6C6F3C"
+   ],
+   "role": "published",
+   "part": null,
+   "confidence": "high",
+   "basis": "filename date +/-1 day + YouTube length match",
+   "youtube_match": "oAO3jWTphmc",
+   "note": "",
+   "meetings": [
+    "20250114 Regular Board Meeting"
+   ],
+   "primary": true
+  },
+  {
+   "file": "CVUSD_BM_20250212.mp4",
+   "size_gb": 0.87,
+   "duration_s": 11680,
+   "duration_h": 3.24,
+   "created_pt": "2025-02-12 12:30",
+   "file_date": "2025-02-12",
+   "meeting_ids": [
+    "DC3RBY6C7BE7"
+   ],
+   "role": "published",
+   "part": null,
+   "confidence": "high",
+   "basis": "filename date +/-1 day + YouTube length match",
+   "youtube_match": "j1g57YbpFhs",
+   "note": "",
+   "meetings": [
+    "20250211 Regular Board Meeting"
+   ],
+   "primary": true
+  },
+  {
+   "file": "CVUSD_BM_20250311.mp4",
+   "size_gb": 0.54,
+   "duration_s": 8009,
+   "duration_h": 2.22,
+   "created_pt": "2025-03-21 14:01",
+   "file_date": "2025-03-11",
+   "meeting_ids": [
+    "DDUPHG64B02C"
+   ],
+   "role": "published",
+   "part": null,
+   "confidence": "high",
+   "basis": "filename date + YouTube length match",
+   "youtube_match": "SQ8iB9nFEPc",
+   "note": "",
+   "meetings": [
+    "20250311 Regular Board Meeting"
+   ],
+   "primary": true
+  },
+  {
+   "file": "CVUSD_BM_20250325.mp4",
+   "size_gb": 0.6,
+   "duration_s": 10904,
+   "duration_h": 3.03,
+   "created_pt": "2025-03-26 21:01",
+   "file_date": "2025-03-25",
+   "meeting_ids": [
+    "DC3R746C8DF7"
+   ],
+   "role": "published",
+   "part": null,
+   "confidence": "high",
+   "basis": "filename date + YouTube length match",
+   "youtube_match": "Bs8xg42n-NY",
+   "note": "",
+   "meetings": [
+    "20250325 Regular Board Meeting"
+   ],
+   "primary": true
+  },
+  {
+   "file": "CVUSD_BM_20250513.mov",
+   "size_gb": 0.93,
+   "duration_s": 10988,
+   "duration_h": 3.05,
+   "created_pt": "2025-05-15 12:24",
+   "file_date": "2025-05-13",
+   "meeting_ids": [
+    "DC4T7375ED55"
+   ],
+   "role": "published",
+   "part": null,
+   "confidence": "high",
+   "basis": "filename date + YouTube length match",
+   "youtube_match": "5hAhjL-b8sM",
+   "note": "",
+   "meetings": [
+    "20250513 Regular Board Meeting"
+   ],
+   "primary": true
+  },
+  {
+   "file": "CVUSD_BM_20250610.mov",
+   "size_gb": 1.25,
+   "duration_s": 14014,
+   "duration_h": 3.89,
+   "created_pt": "2025-06-11 16:20",
+   "file_date": "2025-06-10",
+   "meeting_ids": [
+    "DC4TCP762049"
+   ],
+   "role": "published",
+   "part": null,
+   "confidence": "high",
+   "basis": "filename date + YouTube length match",
+   "youtube_match": "qVZONLQPV8w",
+   "note": "",
+   "meetings": [
+    "20250610 Regular Board Meeting"
+   ],
+   "primary": true
+  },
+  {
+   "file": "CVUSD_BM_20250805.mp4",
+   "size_gb": 0.73,
+   "duration_s": 8917,
+   "duration_h": 2.48,
+   "created_pt": "2025-08-06 09:56",
+   "file_date": "2025-08-05",
+   "meeting_ids": [
+    "DC4T9K764B4C"
+   ],
+   "role": "published",
+   "part": null,
+   "confidence": "high",
+   "basis": "filename date + YouTube length match",
+   "youtube_match": "E7RFiCdqp2U",
+   "note": "",
+   "meetings": [
+    "20250805 Regular Board Meeting"
+   ],
+   "primary": true
+  },
+  {
+   "file": "CVUSD_BM_20250909.mp4",
+   "size_gb": 0.59,
+   "duration_s": 6629,
+   "duration_h": 1.84,
+   "created_pt": "2025-09-10 12:39",
+   "file_date": "2025-09-09",
+   "meeting_ids": [
+    "DC4TES765C1E"
+   ],
+   "role": "published",
+   "part": null,
+   "confidence": "high",
+   "basis": "filename date + YouTube length match",
+   "youtube_match": "YfPwI4yMKCM",
+   "note": "",
+   "meetings": [
+    "20250909 Regular Board Meeting"
+   ],
+   "primary": true
+  },
+  {
+   "file": "CVUSD_BM_20251007.mp4",
+   "size_gb": 0.6,
+   "duration_s": 7909,
+   "duration_h": 2.2,
+   "created_pt": "2025-10-08 14:16",
+   "file_date": "2025-10-07",
+   "meeting_ids": [
+    "DL5REA6D9A8E"
+   ],
+   "role": "published",
+   "part": null,
+   "confidence": "high",
+   "basis": "filename date + YouTube length match",
+   "youtube_match": "wHF0QiSgP_8",
+   "note": "",
+   "meetings": [
+    "20251007 Regular Board Meeting"
+   ],
+   "primary": true
+  },
+  {
+   "file": "CVUSD_BM_20251104.mp4",
+   "size_gb": 0.69,
+   "duration_s": 8316,
+   "duration_h": 2.31,
+   "created_pt": "2025-11-05 10:20",
+   "file_date": "2025-11-04",
+   "meeting_ids": [
+    "DC4TBH7693B8"
+   ],
+   "role": "published",
+   "part": null,
+   "confidence": "high",
+   "basis": "filename date + YouTube length match",
+   "youtube_match": "hrFcypTk0-Y",
+   "note": "",
+   "meetings": [
+    "20251104 Regular Board Meeting"
+   ],
+   "primary": true
+  },
+  {
+   "file": "CVUSD_BM_20251217.mp4",
+   "size_gb": 0.71,
+   "duration_s": 9968,
+   "duration_h": 2.77,
+   "created_pt": "2025-12-19 07:56",
+   "file_date": "2025-12-17",
+   "meeting_ids": [
+    "DC4TGN7696AF"
+   ],
+   "role": "published",
+   "part": null,
+   "confidence": "high",
+   "basis": "filename date +/-1 day + YouTube length match",
+   "youtube_match": "SsGytsnBiRs",
+   "note": "",
+   "meetings": [
+    "20251216 Regular Board Meeting & Annual Reorganization of The Board"
+   ],
+   "primary": true
+  },
+  {
+   "file": "CVUSD_BM_2026 0908_v1.mp4",
+   "size_gb": 2.32,
+   "duration_s": 6677,
+   "duration_h": 1.85,
+   "created_pt": "2026-09-11 10:16",
+   "file_date": "2026-09-08",
+   "meeting_ids": [],
+   "role": "full",
+   "part": null,
+   "confidence": "no meeting",
+   "basis": "no BoardDocs meeting on/near date",
+   "youtube_match": null,
+   "note": "1.85 h. A second 9/8/26 video (CVUSD_BM_2026_0908.mp4) is only 1.0 h.",
+   "meetings": [],
+   "primary": false
+  },
+  {
+   "file": "CVUSD_BM_2026 0922.mp4",
+   "size_gb": 0.39,
+   "duration_s": 5815,
+   "duration_h": 1.62,
+   "created_pt": "2026-09-29 15:06",
+   "file_date": "2026-09-22",
+   "meeting_ids": [],
+   "role": "full",
+   "part": null,
+   "confidence": "no meeting",
+   "basis": "no BoardDocs meeting on/near date",
+   "youtube_match": null,
+   "note": "No BoardDocs meeting on this date (BoardDocs has none after 7/23/26).",
+   "meetings": [],
+   "primary": false
+  },
+  {
+   "file": "CVUSD_BM_2026 1013.mp4",
+   "size_gb": 0.84,
+   "duration_s": 9739,
+   "duration_h": 2.71,
+   "created_pt": "2026-10-20 15:53",
+   "file_date": "2026-10-13",
+   "meeting_ids": [],
+   "role": "full",
+   "part": null,
+   "confidence": "no meeting",
+   "basis": "no BoardDocs meeting on/near date",
+   "youtube_match": null,
+   "note": "No BoardDocs meeting on this date (BoardDocs has none after 7/23/26).",
+   "meetings": [],
+   "primary": false
+  },
+  {
+   "file": "CVUSD_BM_2026 1110.mp4",
+   "size_gb": 0.57,
+   "duration_s": 7587,
+   "duration_h": 2.11,
+   "created_pt": "2026-11-16 19:11",
+   "file_date": "2026-11-10",
+   "meeting_ids": [],
+   "role": "full",
+   "part": null,
+   "confidence": "no meeting",
+   "basis": "no BoardDocs meeting on/near date",
+   "youtube_match": null,
+   "note": "No BoardDocs meeting on this date (BoardDocs has none after 7/23/26).",
+   "meetings": [],
+   "primary": false
+  },
+  {
+   "file": "CVUSD_BM_20260113.mp4",
+   "size_gb": 0.71,
+   "duration_s": 9026,
+   "duration_h": 2.51,
+   "created_pt": "2026-01-14 13:34",
+   "file_date": "2026-01-13",
+   "meeting_ids": [
+    "DNMRVL6F9FE5"
+   ],
+   "role": "published",
+   "part": null,
+   "confidence": "high",
+   "basis": "filename date + YouTube length match",
+   "youtube_match": "03lTqyTsQA0",
+   "note": "",
+   "meetings": [
+    "20260113 Regular Board Meeting"
+   ],
+   "primary": true
+  },
+  {
+   "file": "CVUSD_BM_20260217.mp4",
+   "size_gb": 0.72,
+   "duration_s": 10633,
+   "duration_h": 2.95,
+   "created_pt": "2026-02-18 11:59",
+   "file_date": "2026-02-17",
+   "meeting_ids": [
+    "DNMS3A6FF184"
+   ],
+   "role": "published",
+   "part": null,
+   "confidence": "high",
+   "basis": "filename date + YouTube length match",
+   "youtube_match": "5WFiSLD7z4Q",
+   "note": "",
+   "meetings": [
+    "20260217 Regular Board Meeting"
+   ],
+   "primary": true
+  },
+  {
+   "file": "CVUSD_BM_20260217_JM.mp4",
+   "size_gb": 0.03,
+   "duration_s": 475,
+   "duration_h": 0.13,
+   "created_pt": "2026-02-18 12:55",
+   "file_date": "2026-02-17",
+   "meeting_ids": [
+    "DNMS3A6FF184",
+    "DQZVU4826204"
+   ],
+   "role": "clip",
+   "part": null,
+   "confidence": "high",
+   "basis": "filename date (2 candidates)",
+   "youtube_match": null,
+   "note": "8 min clip. 'JM' not verified.",
+   "meetings": [
+    "20260217 Regular Board Meeting",
+    "20260217 Governing Board Workshop"
+   ],
+   "primary": false
+  },
+  {
+   "file": "CVUSD_BM_20260310.mp4",
+   "size_gb": 0.65,
+   "duration_s": 8354,
+   "duration_h": 2.32,
+   "created_pt": "2026-03-11 17:56",
+   "file_date": "2026-03-10",
+   "meeting_ids": [
+    "DNMS8G6FFE05"
+   ],
+   "role": "published",
+   "part": null,
+   "confidence": "high",
+   "basis": "filename date + YouTube length match",
+   "youtube_match": "q7djrNFLWaI",
+   "note": "",
+   "meetings": [
+    "20260310 Regular Board Meeting"
+   ],
+   "primary": true
+  },
+  {
+   "file": "CVUSD_BM_20260414.mp4",
+   "size_gb": 0.9,
+   "duration_s": 13627,
+   "duration_h": 3.79,
+   "created_pt": "2026-04-15 13:50",
+   "file_date": "2026-04-14",
+   "meeting_ids": [
+    "DNMSDQ701172"
+   ],
+   "role": "published",
+   "part": null,
+   "confidence": "high",
+   "basis": "filename date + YouTube length match",
+   "youtube_match": "L4pYn2utpoo",
+   "note": "",
+   "meetings": [
+    "20260414 Regular Board Meeting"
+   ],
+   "primary": true
+  },
+  {
+   "file": "CVUSD_BM_20260512.mp4",
+   "size_gb": 0.51,
+   "duration_s": 6534,
+   "duration_h": 1.82,
+   "created_pt": "2026-05-14 10:17",
+   "file_date": "2026-05-12",
+   "meeting_ids": [
+    "DS8TYA799E66"
+   ],
+   "role": "published",
+   "part": null,
+   "confidence": "high",
+   "basis": "filename date + YouTube length match",
+   "youtube_match": "s_LVlIM_L2g",
+   "note": "",
+   "meetings": [
+    "20260512 Regular Board Meeting"
+   ],
+   "primary": true
+  },
+  {
+   "file": "CVUSD_BM_2026_0609.mov",
+   "size_gb": 1.27,
+   "duration_s": 16306,
+   "duration_h": 4.53,
+   "created_pt": "2026-06-11 15:18",
+   "file_date": "2026-06-09",
+   "meeting_ids": [
+    "DNMS59703B1E"
+   ],
+   "role": "published",
+   "part": null,
+   "confidence": "high",
+   "basis": "filename date + YouTube length match",
+   "youtube_match": "4g-KwGrYowI",
+   "note": "",
+   "meetings": [
+    "20260609 Regular Board Meeting"
+   ],
+   "primary": true
+  },
+  {
+   "file": "CVUSD_BM_2026_0630.mp4",
+   "size_gb": 0.89,
+   "duration_s": 12720,
+   "duration_h": 3.53,
+   "created_pt": "2026-07-01 11:08",
+   "file_date": "2026-06-30",
+   "meeting_ids": [
+    "DNMSAG704DAB"
+   ],
+   "role": "published",
+   "part": null,
+   "confidence": "high",
+   "basis": "filename date + YouTube length match",
+   "youtube_match": "TQYG6i9us9Q",
+   "note": "",
+   "meetings": [
+    "20260630 Regular Board Meeting"
+   ],
+   "primary": true
+  },
+  {
+   "file": "CVUSD_BM_2026_0804.mp4",
+   "size_gb": 0.38,
+   "duration_s": 6814,
+   "duration_h": 1.89,
+   "created_pt": "2026-08-05 12:02",
+   "file_date": "2026-08-04",
+   "meeting_ids": [],
+   "role": "full",
+   "part": null,
+   "confidence": "no meeting",
+   "basis": "no BoardDocs meeting on/near date",
+   "youtube_match": null,
+   "note": "No BoardDocs meeting on this date (BoardDocs has none after 7/23/26).",
+   "meetings": [],
+   "primary": false
+  },
+  {
+   "file": "CVUSD_BM_2026_0908.mp4",
+   "size_gb": 0.23,
+   "duration_s": 3626,
+   "duration_h": 1.01,
+   "created_pt": "2026-09-11 09:29",
+   "file_date": "2026-09-08",
+   "meeting_ids": [],
+   "role": "alt-version",
+   "part": null,
+   "confidence": "no meeting",
+   "basis": "no BoardDocs meeting on/near date",
+   "youtube_match": null,
+   "note": "1.0 h, shorter than the _v1 file. Possibly a partial export.",
+   "meetings": [],
+   "primary": false
+  },
+  {
+   "file": "CVUSD_BWS_2026_0723.mp4",
+   "size_gb": 0.27,
+   "duration_s": 4183,
+   "duration_h": 1.16,
+   "created_pt": "2026-07-24 11:17",
+   "file_date": "2026-07-23",
+   "meeting_ids": [
+    "DW8PGY64A0E2"
+   ],
+   "role": "full",
+   "part": null,
+   "confidence": "high",
+   "basis": "filename date",
+   "youtube_match": null,
+   "note": "",
+   "meetings": [
+    "20260723 Governing Board Workshop"
+   ],
+   "primary": true
+  },
+  {
+   "file": "CVUSD_SBM_20240422.mov",
+   "size_gb": 0.85,
+   "duration_s": 12928,
+   "duration_h": 3.59,
+   "created_pt": "2024-04-24 07:54",
+   "file_date": "2024-04-22",
+   "meeting_ids": [
+    "D4823F79D238"
+   ],
+   "role": "full",
+   "part": null,
+   "confidence": "high",
+   "basis": "filename date",
+   "youtube_match": null,
+   "note": "",
+   "meetings": [
+    "20240422 Special Board Meeting"
+   ],
+   "primary": true
+  },
+  {
+   "file": "CVUSD_SBM_20250129.mp4",
+   "size_gb": 0.23,
+   "duration_s": 4058,
+   "duration_h": 1.13,
+   "created_pt": "2025-01-29 09:52",
+   "file_date": "2025-01-29",
+   "meeting_ids": [
+    "DCXQQP6A71D9"
+   ],
+   "role": "published",
+   "part": null,
+   "confidence": "high",
+   "basis": "filename date +/-1 day + YouTube length match",
+   "youtube_match": "XeJgs3w6H7o",
+   "note": "",
+   "meetings": [
+    "20250128 Special Board Meeting"
+   ],
+   "primary": true
+  },
+  {
+   "file": "CVUSD_SBM_20250131.mp4",
+   "size_gb": 0.28,
+   "duration_s": 4436,
+   "duration_h": 1.23,
+   "created_pt": "2025-02-03 11:54",
+   "file_date": "2025-01-31",
+   "meeting_ids": [
+    "DDEPSH66062B"
+   ],
+   "role": "published",
+   "part": null,
+   "confidence": "high",
+   "basis": "filename date + YouTube length match",
+   "youtube_match": "S7P-SHDaY3A",
+   "note": "",
+   "meetings": [
+    "20250131 Special Board Meeting"
+   ],
+   "primary": true
+  },
+  {
+   "file": "CVUSD_SBM_20250617.mov",
+   "size_gb": 0.19,
+   "duration_s": 1947,
+   "duration_h": 0.54,
+   "created_pt": "2025-06-18 12:33",
+   "file_date": "2025-06-17",
+   "meeting_ids": [
+    "DHKV7P7F641F"
+   ],
+   "role": "full",
+   "part": null,
+   "confidence": "high",
+   "basis": "filename date",
+   "youtube_match": null,
+   "note": "",
+   "meetings": [
+    "20250617 Special Board Meeting"
+   ],
+   "primary": true
+  },
+  {
+   "file": "CVUSD_SBM_20250624.mov",
+   "size_gb": 0.77,
+   "duration_s": 8892,
+   "duration_h": 2.47,
+   "created_pt": "2025-08-01 14:06",
+   "file_date": "2025-06-24",
+   "meeting_ids": [
+    "DC4THV762C4D"
+   ],
+   "role": "full",
+   "part": null,
+   "confidence": "medium",
+   "basis": "override",
+   "youtube_match": null,
+   "note": "Filename says SBM (special), but BoardDocs lists 6/24/25 only as a Regular Board Meeting. 2.5 h. No YouTube id to confirm.",
+   "meetings": [
+    "20250624 Regular Board Meeting"
+   ],
+   "primary": true
+  },
+  {
+   "file": "CVUSD_SBM_20250718.mov",
+   "size_gb": 0.36,
+   "duration_s": 4506,
+   "duration_h": 1.25,
+   "created_pt": "2025-07-21 14:54",
+   "file_date": "2025-07-18",
+   "meeting_ids": [
+    "DHZT9L764BEE"
+   ],
+   "role": "published",
+   "part": null,
+   "confidence": "high",
+   "basis": "filename date + YouTube length match",
+   "youtube_match": "vEU-LUDKq_U",
+   "note": "",
+   "meetings": [
+    "20250718 Special Board Meeting"
+   ],
+   "primary": true
+  },
+  {
+   "file": "DM_09122023.mov",
+   "size_gb": 0.03,
+   "duration_s": 457,
+   "duration_h": 0.13,
+   "created_pt": "2023-09-13 15:06",
+   "file_date": "2023-09-12",
+   "meeting_ids": [
+    "CHKTEP65449A"
+   ],
+   "role": "clip",
+   "part": null,
+   "confidence": "high",
+   "basis": "filename date",
+   "youtube_match": null,
+   "note": "8 min clip from 9/12/23. Who 'DM' is is unknown.",
+   "meetings": [
+    "20230912 Regular Board Meeting"
+   ],
+   "primary": false
+  },
+  {
+   "file": "jmiller_boardreport_06102025.mp4",
+   "size_gb": 0.01,
+   "duration_s": 198,
+   "duration_h": 0.06,
+   "created_pt": "2025-06-11 16:06",
+   "file_date": "2025-06-10",
+   "meeting_ids": [
+    "DC4TCP762049"
+   ],
+   "role": "clip",
+   "part": null,
+   "confidence": "high",
+   "basis": "filename date",
+   "youtube_match": null,
+   "note": "3 min clip. Filename suggests a trustee report (speaker not verified).",
+   "meetings": [
+    "20250610 Regular Board Meeting"
+   ],
+   "primary": false
+  }
+ ],
+ "meetings_without_recording": [
+  {
+   "date": "20230131",
+   "id": "CN9UFH7BD9D9",
+   "name": "Board Workshop"
+  },
+  {
+   "date": "20230131",
+   "id": "CN9UGQ7BF100",
+   "name": "Special Board Meeting"
+  },
+  {
+   "date": "20230214",
+   "id": "CHKQWF646364",
+   "name": "Regular Board Meeting"
+  },
+  {
+   "date": "20230313",
+   "id": "CPQTRX78B121",
+   "name": "Board Workshop"
+  },
+  {
+   "date": "20230328",
+   "id": "CHKRVQ64A18E",
+   "name": "Regular Board Meeting"
+  },
+  {
+   "date": "20230509",
+   "id": "CHKS8Y64C222",
+   "name": "Regular Board Meeting"
+  },
+  {
+   "date": "20230601",
+   "id": "CSCM9V5A36FD",
+   "name": "Special Board Meeting"
+  },
+  {
+   "date": "20230808",
+   "id": "CHKT8Y652B9F",
+   "name": "Regular Board Meeting"
+  },
+  {
+   "date": "20230830",
+   "id": "CUXSJY72F862",
+   "name": "Special Board Meeting"
+  },
+  {
+   "date": "20231205",
+   "id": "CWNNRP60C2A3",
+   "name": "Board Workshop"
+  },
+  {
+   "date": "20240110",
+   "id": "CXNS586A5CAC",
+   "name": "Regular Board Meeting"
+  },
+  {
+   "date": "20240111",
+   "id": "CZ5VRN81D465",
+   "name": "Board Workshop"
+  },
+  {
+   "date": "20240130",
+   "id": "CZUU2K79F39F",
+   "name": "Special Board Meeting"
+  },
+  {
+   "date": "20240213",
+   "id": "D2EPFE644D9F",
+   "name": "Regular Board Meeting"
+  },
+  {
+   "date": "20240220",
+   "id": "CXNRXY6A5B1E",
+   "name": "Regular Board Meeting"
+  },
+  {
+   "date": "20240223",
+   "id": "D2PMZ95DA3DB",
+   "name": "Special Board Meeting"
+  },
+  {
+   "date": "20240307",
+   "id": "D2VR4M6B620B",
+   "name": "Board Workshop"
+  },
+  {
+   "date": "20240312",
+   "id": "CXNRSQ6A590F",
+   "name": "Regular Board Meeting"
+  },
+  {
+   "date": "20240409",
+   "id": "CXNRMF6A574A",
+   "name": "Regular Board Meeting"
+  },
+  {
+   "date": "20240826",
+   "id": "D8BRVL6FD96D",
+   "name": "Special Board Meeting"
+  },
+  {
+   "date": "20250128",
+   "id": "DD8VUS827C1C",
+   "name": "Governing Board Governance Workshop"
+  },
+  {
+   "date": "20250203",
+   "id": "DDENAC5EF8E2",
+   "name": "Governing Board Governance Workshop"
+  },
+  {
+   "date": "20250826",
+   "id": "DKRPYG66E486",
+   "name": "Workshop - Board Study Session"
+  },
+  {
+   "date": "20250917",
+   "id": "DLJRKB6E568D",
+   "name": "Workshop - Governing Board Self Evaluation"
+  },
+  {
+   "date": "20251007",
+   "id": "DLSM5H59931A",
+   "name": "Governing Board Workshop"
+  },
+  {
+   "date": "20251015",
+   "id": "DMFN295DC865",
+   "name": "Workshop - Superintendent Evaluation"
+  },
+  {
+   "date": "20251216",
+   "id": "DP9SW4749007",
+   "name": "Governing Board Workshop"
+  },
+  {
+   "date": "20260217",
+   "id": "DQZVU4826204",
+   "name": "Governing Board Workshop"
+  },
+  {
+   "date": "20260310",
+   "id": "DRF2EG01D34B",
+   "name": "Governing Board Workshop"
+  }
+ ]
+}

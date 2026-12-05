@@ -1,3 +1,9 @@
 .DS_Store
 .claude/
 __pycache__/
+
+# Local meeting recordings (38 GB). Never commit.
+board meeting/
+*.mp4
+*.mov
+*.mp3
