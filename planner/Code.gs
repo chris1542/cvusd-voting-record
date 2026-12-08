@@ -10,12 +10,11 @@
  *   GEMINI_API_KEY   required. Never put it in this file or in the repo.
  *   ALLOWED_EMAILS   comma-separated Google accounts allowed to use the tool.
  *   ALLOWED_DOMAIN   optional: also allow every account in this domain.
- *   GEMINI_MODEL     optional, default below.
+ *   GEMINI_MODEL     optional; if unset, the newest Gemini Flash model the key can use is picked.
  *   DATA_BASE_URL    optional, default: the live public site.
  *   DAILY_LIMIT      optional, requests per person per day (default 25).
  */
 var DEFAULTS = {
-  GEMINI_MODEL: "gemini-2.5-flash",
   DATA_BASE_URL: "https://chris1542.github.io/cvusd-voting-record/",
   DAILY_LIMIT: "25"
 };
@@ -58,8 +57,10 @@ function doGet() {
       (email ? "" : " (Your Google account could not be identified. Sign in with an invited account.)") + "</p>")
       .setTitle("Not available");
   }
-  return HtmlService.createHtmlOutputFromFile("Index")
-    .setTitle("Communicate your change — CVUSD board record")
+  var t = HtmlService.createTemplateFromFile("Index");
+  t.siteUrl = prop_("DATA_BASE_URL").replace(/\/?$/, "/");
+  return t.evaluate()
+    .setTitle("CVUSD board record")
     .addMetaTag("viewport", "width=device-width, initial-scale=1");
 }
 
@@ -142,11 +143,31 @@ function search_(records, keywords, limits) {
 }
 
 // ---- Gemini -------------------------------------------------------------------
-function gemini_(prompt, schema) {
-  var key = PropertiesService.getScriptProperties().getProperty("GEMINI_API_KEY");
-  if (!key) throw new Error("The Gemini API key has not been set up yet.");
-  var url = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(prop_("GEMINI_MODEL")) + ":generateContent";
-  var r = UrlFetchApp.fetch(url, {
+var GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta/";
+
+/** Newest stable "gemini-X-flash" model this key can use (Google retires model names over time). */
+function pickModel_(key) {
+  var cache = CacheService.getScriptCache(), hit = cache.get("model");
+  if (hit) return hit;
+  var r = UrlFetchApp.fetch(GEMINI_BASE + "models?pageSize=1000", { muteHttpExceptions: true, headers: { "x-goog-api-key": key } });
+  if (r.getResponseCode() !== 200) {
+    console.error("ListModels " + r.getResponseCode() + ": " + r.getContentText().slice(0, 500));
+    throw new Error("The AI service refused the API key (" + r.getResponseCode() + "). Check GEMINI_API_KEY in Script properties.");
+  }
+  var names = (JSON.parse(r.getContentText()).models || []).filter(function (m) {
+    return (m.supportedGenerationMethods || []).indexOf("generateContent") > -1;
+  }).map(function (m) { return m.name.replace(/^models\//, ""); });
+  function ver(n) { var x = n.match(/^gemini-(\d+(?:\.\d+)?)-/); return x ? Number(x[1]) : 0; }
+  var tiers = [/^gemini-[\d.]+-flash$/, /^gemini-[\d.]+-flash(-\d+)?$/, /^gemini-[\d.]+-flash(?!.*(lite|image|tts|live|audio))/, /^gemini-[\d.]+-pro$/];
+  for (var i = 0; i < tiers.length; i++) {
+    var c = names.filter(function (n) { return tiers[i].test(n); }).sort(function (a, b) { return ver(b) - ver(a); });
+    if (c.length) { cache.put("model", c[0], 6 * 3600); console.log("Using model " + c[0]); return c[0]; }
+  }
+  throw new Error("No suitable Gemini model is available to this API key.");
+}
+
+function callModel_(key, model, prompt, schema) {
+  return UrlFetchApp.fetch(GEMINI_BASE + "models/" + encodeURIComponent(model) + ":generateContent", {
     method: "post", contentType: "application/json", muteHttpExceptions: true,
     headers: { "x-goog-api-key": key },
     payload: JSON.stringify({
@@ -154,9 +175,25 @@ function gemini_(prompt, schema) {
       generationConfig: { temperature: 0.3, responseMimeType: "application/json", responseSchema: schema }
     })
   });
+}
+
+function gemini_(prompt, schema) {
+  var key = PropertiesService.getScriptProperties().getProperty("GEMINI_API_KEY");
+  if (!key) throw new Error("The Gemini API key has not been set up yet.");
+  // A GEMINI_MODEL set in Script properties wins; otherwise the newest Flash model is found automatically.
+  var set = PropertiesService.getScriptProperties().getProperty("GEMINI_MODEL");
+  var model = set || pickModel_(key);
+  var r = callModel_(key, model, prompt, schema);
+  if (r.getResponseCode() === 404) {                      // model retired or not offered to this key
+    console.error("Model " + model + " not found; picking another.");
+    CacheService.getScriptCache().remove("model");
+    var next = pickModel_(key);
+    if (next !== model) { model = next; r = callModel_(key, model, prompt, schema); }
+  }
   if (r.getResponseCode() !== 200) {
-    console.error("Gemini " + r.getResponseCode() + ": " + r.getContentText().slice(0, 500));
-    throw new Error("The AI service returned an error (" + r.getResponseCode() + "). Try again in a minute.");
+    console.error("Gemini " + model + " " + r.getResponseCode() + ": " + r.getContentText().slice(0, 500));
+    var msg = { 400: "rejected the request", 403: "refused the API key", 429: "is busy or over its limit" }[r.getResponseCode()] || "returned an error";
+    throw new Error("The AI service " + msg + " (" + r.getResponseCode() + ", model " + model + ").");
   }
   var body = JSON.parse(r.getContentText());
   var text = body.candidates && body.candidates[0] && body.candidates[0].content && body.candidates[0].content.parts[0].text;

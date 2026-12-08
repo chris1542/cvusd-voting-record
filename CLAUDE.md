@@ -430,7 +430,15 @@ A Google Apps Script web app with a Gemini key, for invited users only. It is no
 - **Links:** the tool keeps only cited ids that exist, and links come from the data.
 - **Rules in the prompt:** use only the records; never characterize motives or predict votes; treat
   every trustee the same; address the whole board.
-- **Status:** not deployed yet. It needs the owner's key, and `speech.js` only exists on the live
+- **Status:** deployed Dec 8, 2026 as the Apps Script project "CVUSD Board Helper" on the owner's district
+  Google account. The owner entered the Gemini key (paid tier) and allow-list in Script properties.
+- **Pushing edits (clasp 3.4, already logged in on this Mac):** from `planner/`, run `clasp push -f`, then
+  `clasp deploy -i AKfycbycvq5HPdcCLgScv3d6A0e-BQLj-W9bvub-HrqIZ8R1SoUPjbw_zvpMYJB1UZYIHpcD -d "<note>"`.
+  This updates the existing web app, so its URL stays the same. `planner/.clasp.json` holds the script id
+  and is git-ignored. `.claspignore` keeps README.md out of the push. Never touch Script properties.
+- **Model:** with no `GEMINI_MODEL` property, `pickModel_` lists the key's models and uses the newest stable
+  `gemini-X-flash` (cached 6 h); a 404 clears the cache and picks again. (`gemini-2.5-flash` returned 404 on Dec 8.)
+- **Layout:** the web app opens on a "Voting record" tab (the public site in an iframe), with the tool in a second tab.
   site after a push.
 
 ## What's next: see PLAN.md

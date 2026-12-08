@@ -24,3 +24,6 @@ firebase-debug*.log
 
 # Local code knowledge-graph cache (Understand Anything plugin).
 .ua/
+
+# Apps Script project link for clasp (planner/).
+planner/.clasp.json

@@ -27,10 +27,24 @@
   .auto { font-size:12px; color:var(--warn); font-weight:600; }
   pre.draft { white-space:pre-wrap; font:inherit; margin:0; }
   .hl { outline:2px solid var(--accent); }
+  html, body { height:100%; }
+  .tabs { display:flex; gap:4px; padding:10px 16px 0; background:var(--surface); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:5; }
+  .tabs button { border:0; border-bottom:3px solid transparent; border-radius:0; background:none; padding:10px 14px; font-weight:600; color:var(--muted); cursor:pointer; }
+  .tabs button[aria-selected="true"] { color:var(--text); border-bottom-color:var(--accent); }
+  .tabs .open { margin-left:auto; align-self:center; font-size:13px; color:var(--accent); text-decoration:none; }
+  #panel-site { height:calc(100vh - 52px); }
+  #panel-site iframe { width:100%; height:100%; border:0; display:block; background:#fff; }
+  [hidden] { display:none !important; }
 </style>
 </head>
 <body>
-<div class="wrap">
+<nav class="tabs" role="tablist">
+  <button role="tab" id="tab-site" aria-selected="true" aria-controls="panel-site">Voting record</button>
+  <button role="tab" id="tab-plan" aria-selected="false" aria-controls="panel-plan">Communicate your change</button>
+  <a class="open" href="<?= siteUrl ?>" target="_blank" rel="noopener">Open the site in a new tab ↗</a>
+</nav>
+<div id="panel-site" role="tabpanel"><iframe src="<?= siteUrl ?>" title="CVUSD trustee voting record"></iframe></div>
+<div class="wrap" id="panel-plan" role="tabpanel" hidden>
   <h1>Communicate your change</h1>
   <p class="lead">Describe a change you believe is good for students. This tool finds related votes and trustee remarks in the
     public board record and suggests how to present your idea to the whole Governing Board, with every point linked to the
@@ -55,6 +69,14 @@
 </div>
 <script>
   var $ = function (id) { return document.getElementById(id); };
+  function showTab(which) {
+    ["site", "plan"].forEach(function (k) {
+      $("tab-" + k).setAttribute("aria-selected", String(k === which));
+      $("panel-" + k).hidden = k !== which;
+    });
+  }
+  $("tab-site").onclick = function () { showTab("site"); };
+  $("tab-plan").onclick = function () { showTab("plan"); };
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function fmtDate(d) { var x = new Date(d + "T00:00:00"); return isNaN(x) ? d : x.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }); }
   var EV = {};

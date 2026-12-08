@@ -33,7 +33,7 @@ Links come from the data, never from the AI.
    - `ALLOWED_EMAILS`: the Google accounts allowed to use the tool, separated by commas (include your own).
    - Optional:
      - `ALLOWED_DOMAIN`: allows every account in one domain.
-     - `GEMINI_MODEL`: defaults to `gemini-2.5-flash`. Change it if Google has newer models.
+     - `GEMINI_MODEL`: leave it unset to use the newest Gemini Flash model your key can use (found automatically, so retired models don't break the tool). Set it only to force one model.
      - `DAILY_LIMIT`: requests per person per day. Defaults to 25.
 4. **Deploy it.** Click **Deploy → New deployment**, then the gear → **Web app**. Use these settings:
    - **Execute as:** Me
@@ -47,7 +47,8 @@ Links come from the data, never from the AI.
 ## Updating
 
 - **The data.** The tool reads the live public site (`data.json`, `remarks.js`, `speech.js`), so it updates whenever the site does. Nothing to do here.
-- **The code.** Paste the new files, then **Deploy → Manage deployments → Edit (pencil) → Version: New version**. The URL stays the same.
+- **The code.** From this folder run `clasp push -f`, then `clasp deploy -i <deployment id> -d "<note>"` (the id is in CLAUDE.md). Without clasp: paste the new files, then **Deploy → Manage deployments → Edit (pencil) → Version: New version**. The URL stays the same either way.
+- **The app** opens on a **Voting record** tab (the public site) with a **Communicate your change** tab beside it.
 
 ## Cost
 
