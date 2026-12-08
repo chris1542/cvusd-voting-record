@@ -439,6 +439,14 @@ A Google Apps Script web app with a Gemini key, for invited users only. It is no
 - **Model:** with no `GEMINI_MODEL` property, `pickModel_` lists the key's models and uses the newest stable
   `gemini-X-flash` (cached 6 h); a 404 clears the cache and picks again. (`gemini-2.5-flash` returned 404 on Dec 8.)
 - **Layout:** the web app opens on a "Voting record" tab (the public site in an iframe), with the tool in a second tab.
+- **Progress:** two server calls, `searchWords` (access, daily count, Gemini keywords; job cached 30 min under a token)
+  then `suggest(token, format)`, so the page can show the search words while the second call runs. The job is deleted
+  after use.
+- **"On the record" panel (owner decision, Dec 8):** the same facts for every current trustee: Aye/Nay/Abstain on
+  the 40 top related votes, plus up to 25 of their related remarks/audio passages, or "No remarks on this topic found".
+  No inference from other topics, no predictions. "Tell me more…" lists the records (no AI); an optional button
+  calls `trusteeSummary(keywords, name)`, which is factual only (`TRUSTEE_RULES`) and counts toward the daily limit.
+  Roll keys with clerk notes (e.g. "James Miller (arrived at 4:40pm)") are not matched, so a few old votes are missed.
   site after a push.
 
 ## What's next: see PLAN.md

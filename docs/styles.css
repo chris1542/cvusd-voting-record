@@ -88,6 +88,16 @@ a:hover { text-decoration: underline; }
 .stat span { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin-top: 4px; }
 .stat.aye b { color: var(--aye); } .stat.nay b { color: var(--nay); } .stat.abstain b { color: var(--abstain); }
 
+/* Current board: one row of compact cards on wide screens */
+@media (min-width: 900px) {
+  .grid.board { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 12px; }
+  .grid.board .card { padding: 16px 14px; }
+  .grid.board .card-top { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .grid.board .avatar { width: 44px; height: 44px; font-size: 16px; }
+  .grid.board .card h3 { font-size: 16px; line-height: 1.25; }
+  .grid.board .card-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 10px; margin-top: 12px; padding-top: 12px; }
+}
+
 /* Info callout */
 .callout { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 10px; padding: 14px 16px; margin: 18px 0; font-size: 14px; color: var(--muted); }
 

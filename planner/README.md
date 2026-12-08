@@ -7,6 +7,7 @@ meeting-audio passages in the public voting-record site, and asks Gemini for:
 - what the record shows on the topic,
 - ways to present the change, and questions trustees have raised on related items,
 - a draft email, public comment, or letter addressed to the whole board,
+- an "On the record" panel with the same facts for every current trustee: their votes on related items and their related remarks, or a plain note that there are none. It never guesses positions. "Tell me more…" lists the records; an optional AI summary reports only what they show,
 - what the record does not show.
 
 Every point links to the record it rests on: the vote, the minutes, the video second.

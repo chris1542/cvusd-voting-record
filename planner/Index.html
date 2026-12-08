@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
+<meta charset="utf-8">
 <base target="_top">
 <style>
   :root { --bg:#f6f7f9; --surface:#fff; --s2:#f0f2f5; --text:#1a1d21; --muted:#626a73; --border:#e2e6ea; --accent:#1f6feb; --aye:#1a7f4b; --nay:#c0392b; --warn:#b7791f; }
@@ -35,6 +36,32 @@
   #panel-site { height:calc(100vh - 52px); }
   #panel-site iframe { width:100%; height:100%; border:0; display:block; background:#fff; }
   [hidden] { display:none !important; }
+  .tr { padding:14px 16px; }
+  .tr h3 { margin:0 0 6px; font-size:16px; }
+  .tr .counts { font-size:14px; }
+  .tr .counts b { font-weight:600; }
+  .tr .none { color:var(--muted); font-style:italic; font-size:14px; margin-top:6px; }
+  .tr .more { margin-top:10px; }
+  .tr ul.vl { list-style:none; padding:0; margin:8px 0 0; font-size:14px; }
+  .tr ul.vl li { padding:6px 0; border-top:1px solid var(--border); }
+  .tr ul.vl .meta { color:var(--muted); font-size:13px; }
+  .tr ul.vl a { color:var(--accent); text-decoration:none; font-size:13px; margin-left:8px; }
+  .tr .q { margin:6px 0 0; font-size:14px; }
+  .tr .ai { margin-top:10px; padding:10px 12px; background:var(--s2); border-radius:10px; font-size:14px; }
+  button.link { border:0; background:none; color:var(--accent); padding:4px 0; font-weight:600; cursor:pointer; }
+  .caution { font-size:13px; color:var(--muted); margin:0 0 6px; }
+  .steps { list-style:none; padding:0; margin:16px 0 0; }
+  .steps li { display:flex; gap:10px; align-items:baseline; padding:6px 0; color:var(--muted); }
+  .steps li .ic { width:18px; flex:none; text-align:center; }
+  .steps li.on { color:var(--text); font-weight:600; }
+  .steps li.done { color:var(--text); }
+  .steps li.done .ic { color:var(--aye); }
+  .steps .sub { display:block; font-weight:400; color:var(--muted); font-size:13px; margin-top:2px; }
+  .chip { display:inline-block; font-size:12px; padding:1px 8px; margin:3px 4px 0 0; border-radius:999px; background:var(--s2); color:var(--text); font-weight:400; }
+  .bar { height:4px; border-radius:4px; background:var(--s2); overflow:hidden; margin-top:6px; max-width:420px; }
+  .bar i { display:block; height:100%; width:100%; background:var(--accent); border-radius:4px; opacity:.35; animation:pulse 1.6s ease-in-out infinite alternate; }
+  @keyframes pulse { to { opacity:.9; } }
+  @media (prefers-reduced-motion: reduce) { .bar i { animation:none; } }
 </style>
 </head>
 <body>
@@ -62,9 +89,10 @@
     <button class="go" id="go">Find the record and suggest</button>
     <span class="note" id="status"></span>
   </div>
-  <p class="note">Your description is sent to Google's Gemini AI to produce the suggestions and is not saved by this tool.
+  <p class="note">Your description is sent to Google's Gemini AI to produce the suggestions. This tool holds it only while your request runs, then deletes it.
     Suggestions are AI-written: check every cited record before you use it.</p>
 
+  <ol class="steps" id="steps" hidden></ol>
   <div id="out"></div>
 </div>
 <script>
@@ -112,28 +140,129 @@
     html += "<h2>Draft</h2><div class='box'><pre class='draft' id='draft'>" + esc(a.draft) + "</pre>" +
       "<div class='row'><button id='copy'>Copy draft</button><span class='note'>Edit it into your own words before sending.</span></div></div>";
     if (a.gaps) html += "<h2>What the record doesn't show</h2><div class='box warn'>" + esc(a.gaps) + "</div>";
+    TR = res.trustees || []; KW = res.keywords || [];
+    if (TR.length) html += "<h2>On the record: each current trustee</h2><p class='caution'>The same facts for every trustee, from the votes and remarks " +
+      "that share search words with your idea. A vote listed here was on a related item, not on your proposal, and is not a prediction of how anyone would vote.</p>" +
+      TR.map(function (t, i) { return trusteeHtml(t, i, res.relatedVotes); }).join("");
     html += "<h2>Records cited</h2>" + a.related_records.map(function (r) { return evHtml(r.id, r.why); }).join("");
-    var extra = Object.keys(EV).filter(function (id) { return !a.related_records.some(function (r) { return r.id === id; }); });
-    html += extra.map(function (id) { return evHtml(id, ""); }).join("");
-    html += "<p class='note'>Searched " + res.searched + " records for: " + esc(res.keywords.join(", ")) + ".</p>";
+    // Also show records cited in framing/questions but not listed above (the panel's records stay in the panel).
+    var shown = {};
+    a.related_records.forEach(function (r) { shown[r.id] = 1; });
+    var extra = [];
+    a.framing.concat(a.questions_raised).forEach(function (x) { (x.ids || []).forEach(function (id) { if (!shown[id]) { shown[id] = 1; extra.push(id); } }); });
+    html += extra.map(function (id) { return evHtml(id, ""); }).join("") + "<div id='extra-ev'></div>";
+    html += "<p class='note'>Used the " + res.searched + " best-matching of " + (res.total || "all") + " records for: " + esc(res.keywords.join(", ")) + ".</p>";
     $("out").innerHTML = html;
     $("copy").onclick = function () { navigator.clipboard.writeText($("draft").textContent); this.textContent = "Copied"; };
   }
   $("out").addEventListener("click", function (e) {
     var b = e.target.closest(".cite"); if (!b) return;
-    var t = $("ev-" + b.getAttribute("data-id")); if (!t) return;
+    var id = b.getAttribute("data-id"), t = $("ev-" + id);
+    if (!t && EV[id]) { $("extra-ev").insertAdjacentHTML("beforeend", evHtml(id, "")); t = $("ev-" + id); }
+    if (!t) return;
     t.scrollIntoView({ behavior: "smooth", block: "center" });
     t.classList.add("hl"); setTimeout(function () { t.classList.remove("hl"); }, 1600);
   });
+
+  // ---- On the record: the same facts for every current trustee (no AI unless asked) ----
+  var KW = [];
+  function last(n) { return String(n).split(" ").slice(-1)[0]; }
+  function voteLi(id, name) {
+    var e = EV[id]; if (!e) return "";
+    var mine = e.roll && e.roll[name] ? e.roll[name] : "";
+    return "<li><div><b>" + esc(e.title) + "</b></div><div class='meta'>" + esc(fmtDate(e.date)) +
+      (mine ? " · voted <span class='" + esc(mine) + "'>" + esc(mine === "—" ? "not recorded" : mine) + "</span>" : "") +
+      (e.result ? " · " + esc(e.result) : "") +
+      (e.video ? '<a href="' + esc(e.video) + '" target="_blank" rel="noopener">▶ Watch</a>' : "") +
+      (e.minutes ? '<a href="' + esc(e.minutes) + '" target="_blank" rel="noopener">📄 Minutes</a>' : "") + "</div></li>";
+  }
+  function wordLi(id) {
+    var e = EV[id]; if (!e) return "";
+    var auto = /automatic/.test(e.kind);
+    return "<li><div class='meta'>" + esc(fmtDate(e.date)) + " · " + (auto ? "meeting audio (automatic transcript, may contain errors)" : "minutes") +
+      (e.title ? " · " + esc(e.title) : "") + "</div><div class='q'>" + esc(e.text) + "</div><div class='meta'>" +
+      (e.video ? '<a href="' + esc(e.video) + '" target="_blank" rel="noopener">▶ Watch</a>' : "") +
+      (e.minutes ? '<a href="' + esc(e.minutes) + '" target="_blank" rel="noopener">📄 Minutes</a>' : "") + "</div></li>";
+  }
+  function trusteeHtml(t, i, relatedVotes) {
+    var c = t.counts, voted = c.aye + c.nay + c.abstain;
+    var counts = t.votes.length
+      ? "<div class='counts'>On " + t.votes.length + " of the " + relatedVotes + " related votes: <b class='Aye'>Aye " + c.aye +
+        "</b> · <b class='Nay'>Nay " + c.nay + "</b> · <b class='Abstain'>Abstain " + c.abstain + "</b>" +
+        (c.other ? " · not voting " + c.other : "") + "</div>"
+      : "<div class='none'>Was not on the board for any of the related votes.</div>";
+    var words = t.words.length
+      ? "<div class='counts'>" + t.words.length + (t.words.length >= 25 ? "+" : "") + " related remarks or audio passages.</div>"
+      : "<div class='none'>No remarks on this topic found in the minutes or meeting audio.</div>";
+    return "<div class='box tr' id='tr-" + i + "'><h3>" + esc(t.name) + "</h3>" + counts + words +
+      (t.votes.length || t.words.length ? "<button class='link' data-more='" + i + "'>Tell me more…</button><div class='more' hidden></div>" : "") +
+      "</div>";
+  }
+  function moreHtml(t, i) {
+    return (t.votes.length ? "<div class='meta'><b>Related votes</b></div><ul class='vl'>" + t.votes.map(function (id) { return voteLi(id, t.name); }).join("") + "</ul>" : "") +
+      (t.words.length ? "<div class='meta' style='margin-top:10px'><b>Related remarks and audio</b></div><ul class='vl'>" + t.words.map(wordLi).join("") + "</ul>" : "") +
+      "<div class='ai' id='ai-" + i + "'><button class='link' data-ai='" + i + "'>Summarize " + esc(last(t.name)) +
+      "'s record on this topic with AI</button><div class='note'>Reports only what these records show; never guesses positions. Counts as one request.</div></div>";
+  }
+  var TR = [];
+  $("out").addEventListener("click", function (e) {
+    var m = e.target.closest("[data-more]");
+    if (m) {
+      var i = +m.getAttribute("data-more"), box = $("tr-" + i).querySelector(".more");
+      if (box.hidden && !box.innerHTML) box.innerHTML = moreHtml(TR[i], i);
+      box.hidden = !box.hidden; m.textContent = box.hidden ? "Tell me more…" : "Show less";
+      return;
+    }
+    var a = e.target.closest("[data-ai]");
+    if (a) {
+      var j = +a.getAttribute("data-ai"), slot = $("ai-" + j);
+      slot.innerHTML = "<div class='note'>Reading " + esc(last(TR[j].name)) + "'s related records…</div><div class='bar'><i></i></div>";
+      google.script.run
+        .withFailureHandler(function (err) { slot.innerHTML = "<div class='err'>" + esc(err.message || err) + "</div>"; })
+        .withSuccessHandler(function (r) {
+          Object.keys(r.evidence || {}).forEach(function (id) { if (!EV[id]) EV[id] = r.evidence[id]; });
+          slot.innerHTML = "<div class='auto' style='color:var(--muted)'>AI summary — check each cited record</div><div>" + esc(r.summary || "No related records.") + "</div>" +
+            (r.points || []).map(function (p) { return "<div class='q'>• " + esc(p.point) + " " + cites(p.ids) + "</div>"; }).join("");
+        })
+        .trusteeSummary(KW, TR[j].name);
+    }
+  });
+  var timer = null;
+  function stepsHtml(state) {
+    // state: { at: 1|2, kw: [...], secs: n }
+    var s1 = state.at > 1
+      ? '<li class="done"><span class="ic">✓</span><span>Picked search words<span class="sub">' +
+          state.kw.map(function (k) { return '<span class="chip">' + esc(k) + "</span>"; }).join("") + "</span></span></li>"
+      : '<li class="on"><span class="ic">●</span><span>Choosing search words from your description…<div class="bar"><i></i></div></span></li>';
+    var s2 = state.at > 1
+      ? '<li class="on"><span class="ic">●</span><span>Searching the board record and writing suggestions… ' +
+          '<span class="sub">Votes, trustee remarks and meeting audio, then Gemini drafts from the best matches. Usually 15–40 seconds (' +
+          state.secs + " s so far).</span><div class=\"bar\"><i></i></div></span></li>"
+      : '<li><span class="ic">○</span><span>Search the board record and write suggestions</span></li>';
+    return s1 + s2;
+  }
+  function done(err) {
+    clearInterval(timer); $("go").disabled = false; $("status").textContent = ""; $("steps").hidden = true;
+    if (err) $("out").innerHTML = '<div class="box err">' + esc(err.message || err) + "</div>";
+  }
   $("go").onclick = function () {
     var d = $("desc").value.trim();
     if (d.length < 20) { $("status").textContent = "Please describe the change in a sentence or two."; return; }
-    $("go").disabled = true; $("status").textContent = "Searching the record and drafting… (about 20–40 seconds)"; $("out").innerHTML = "";
+    $("go").disabled = true; $("status").textContent = ""; $("out").innerHTML = "";
+    var st = { at: 1, kw: [], secs: 0 };
+    $("steps").hidden = false; $("steps").innerHTML = stepsHtml(st);
     google.script.run
-      .withSuccessHandler(function (res) { $("go").disabled = false; $("status").textContent = ""; render(res); })
-      .withFailureHandler(function (err) { $("go").disabled = false; $("status").textContent = "";
-        $("out").innerHTML = '<div class="box err">' + esc(err.message || err) + "</div>"; })
-      .suggest(d, $("fmt").value);
+      .withFailureHandler(done)
+      .withSuccessHandler(function (r) {
+        st.at = 2; st.kw = r.keywords || [];
+        $("steps").innerHTML = stepsHtml(st);
+        timer = setInterval(function () { st.secs++; $("steps").innerHTML = stepsHtml(st); }, 1000);
+        google.script.run
+          .withFailureHandler(done)
+          .withSuccessHandler(function (res) { done(); render(res); })
+          .suggest(r.token, $("fmt").value);
+      })
+      .searchWords(d);
   };
 </script>
 </body>

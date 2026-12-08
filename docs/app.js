@@ -316,7 +316,7 @@
       "</section>" +
       '<div class="callout">Showing <b>' + voteCount + "</b> recorded votes across <b>" + meetingCount + "</b> meeting" + (meetingCount === 1 ? "" : "s") + (dateRange ? " (" + dateRange + ")" : "") + ". <b>Motions</b> counts how often a trustee <em>initiated</em> an action — a signal of who drives the agenda.</div>" +
       '<div class="section-title">Current board</div>' +
-      '<div class="grid">' + current.map(card).join("") + "</div>" +
+      '<div class="grid board">' + current.map(card).join("") + "</div>" +
       relationsHome(current.map(function (t) { return t.name; })) +
       splitSection +
       (former.length ? '<div class="section-title">Former trustees</div><div class="grid">' + former.map(card).join("") + "</div>" : "");

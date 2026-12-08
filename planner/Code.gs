@@ -122,7 +122,8 @@ function records_() {
   return { records: out, current: data.trustees.filter(function (t) { return t.current; }).map(function (t) { return t.name; }) };
 }
 
-function search_(records, keywords, limits) {
+/** Every record matching the keywords, best first. */
+function scoreAll_(records, keywords) {
   var kws = keywords.map(norm_).filter(function (k) { return k.length > 2; });
   var scored = [];
   records.forEach(function (r) {
@@ -134,12 +135,43 @@ function search_(records, keywords, limits) {
     scored.push({ r: r, s: s });
   });
   scored.sort(function (a, b) { return b.s - a.s; });
+  return scored.map(function (x) { return x.r; });
+}
+
+function search_(records, keywords, limits) {
   var take = { vote: limits.vote, words: limits.words }, picked = [];
-  scored.forEach(function (x) {
-    var k = x.r.kind === "vote" ? "vote" : "words";
-    if (take[k]-- > 0) picked.push(x.r);
+  scoreAll_(records, keywords).forEach(function (r) {
+    var k = r.kind === "vote" ? "vote" : "words";
+    if (take[k]-- > 0) picked.push(r);
   });
   return picked;
+}
+
+var REL_VOTES = 40, REL_WORDS = 25;   // per-trustee panel: related votes considered, remarks/passages per trustee
+
+/**
+ * The same facts for every current trustee: how they voted on the related votes, and their related
+ * remarks and audio passages. No AI and no inference; an empty list is reported as empty.
+ */
+function trusteeRecord_(ranked, current) {
+  var votes = ranked.filter(function (r) { return r.kind === "vote"; }).slice(0, REL_VOTES);
+  return current.map(function (name) {
+    var c = { aye: 0, nay: 0, abstain: 0, other: 0 }, vids = [];
+    votes.forEach(function (v) {
+      var x = v.roll[name];
+      if (x == null) return;                                   // not on the board at the time
+      vids.push(v.id);
+      if (x === "Aye") c.aye++; else if (x === "Nay") c.nay++; else if (x === "Abstain") c.abstain++; else c.other++;
+    });
+    var words = ranked.filter(function (r) { return r.kind !== "vote" && r.speaker === name; }).slice(0, REL_WORDS)
+      .map(function (r) { return r.id; });
+    return { name: name, counts: c, votes: vids, words: words };
+  });
+}
+
+function evidence_(r) {
+  return { kind: r.kind, date: r.date, title: r.title, speaker: r.speaker || "", result: r.result || "",
+    roll: r.roll || null, text: String(r.text).slice(0, 600), video: r.video, minutes: r.minutes };
 }
 
 // ---- Gemini -------------------------------------------------------------------
@@ -242,16 +274,29 @@ var FORMATS = {
 };
 
 /** Called from the page. */
-function suggest(description, format) {
+/** Step 1 of 2 (the page shows progress between steps): checks access, counts the request, picks search words. */
+function searchWords(description) {
   var email = checkAccess_();
   description = String(description || "").trim().slice(0, MAX_DESC);
   if (description.length < 20) throw new Error("Please describe the change in a sentence or two.");
   if (!underLimit_(email)) throw new Error("Daily limit reached. Try again tomorrow.");
-  var fmt = FORMATS[format] || FORMATS.email;
-
   var kw = gemini_("List 8-15 short search keywords and synonyms (lowercase, 1-3 words each) that would appear in school board agenda " +
     "item titles, descriptions or trustee remarks related to this proposed change. Include program names, policy areas and common " +
     "district terms.\n\nPROPOSED CHANGE:\n" + description, KEYWORD_SCHEMA).keywords || [];
+  // Step 2 reads the description and keywords from here, so the page cannot change them in between.
+  var token = Utilities.getUuid();
+  CacheService.getUserCache().put("job:" + token, JSON.stringify({ email: email, description: description, keywords: kw }), 1800);
+  return { token: token, keywords: kw };
+}
+
+/** Step 2 of 2: searches the record and asks for cited suggestions. */
+function suggest(token, format) {
+  var email = checkAccess_();
+  var job = JSON.parse(CacheService.getUserCache().get("job:" + token) || "null");
+  if (!job || job.email !== email) throw new Error("This request expired. Please run it again.");
+  var description = job.description, kw = job.keywords;
+  var fmt = FORMATS[format] || FORMATS.email;
+
   var db = records_();
   var picked = search_(db.records, kw, { vote: 30, words: 40 });
   var byId = {};
@@ -277,10 +322,65 @@ function suggest(description, format) {
     (advice.questions_raised || []).forEach(function (q) { q.ids = keep(q.ids); });
   }
   var evidence = {};
-  Object.keys(cited).forEach(function (id) {
-    var r = byId[id];
-    evidence[id] = { kind: r.kind, date: r.date, title: r.title, speaker: r.speaker || "", result: r.result || "",
-      roll: r.roll || null, text: String(r.text).slice(0, 600), video: r.video, minutes: r.minutes };
+  Object.keys(cited).forEach(function (id) { evidence[id] = evidence_(byId[id]); });
+
+  // Per-trustee panel: facts only, the same for every current trustee.
+  var ranked = scoreAll_(db.records, kw), rankedById = {};
+  ranked.forEach(function (r) { rankedById[r.id] = r; });
+  var trustees = trusteeRecord_(ranked, db.current);
+  trustees.forEach(function (t) {
+    t.votes.concat(t.words).forEach(function (id) { if (!evidence[id]) evidence[id] = evidence_(rankedById[id]); });
   });
-  return { keywords: kw, searched: picked.length, advice: advice, evidence: evidence };
+  CacheService.getUserCache().remove("job:" + token);
+  return { keywords: kw, searched: picked.length, total: db.records.length, advice: advice, evidence: evidence,
+    trustees: trustees, relatedVotes: Math.min(REL_VOTES, ranked.filter(function (r) { return r.kind === "vote"; }).length) };
+}
+
+var TRUSTEE_SCHEMA = {
+  type: "OBJECT",
+  properties: {
+    summary: { type: "STRING" },
+    points: { type: "ARRAY", items: { type: "OBJECT", properties: {
+      point: { type: "STRING" }, ids: { type: "ARRAY", items: { type: "STRING" } } }, required: ["point", "ids"] } }
+  },
+  required: ["summary", "points"]
+};
+
+var TRUSTEE_RULES = [
+  "You summarize the public record of ONE school board trustee on a topic, for a community member preparing to speak to the whole board.",
+  "You are given RECORDS: votes (with how this trustee voted) and this trustee's remarks in the minutes or automatic transcripts of meeting audio. Each has an id.",
+  "Rules you must follow:",
+  "1. Report only what the RECORDS show: how the trustee voted on which items, and what they said or asked. Every point cites record ids.",
+  "2. Never infer or guess the trustee's position, beliefs, motives or likely future votes, and never generalize from votes on other topics. Do not use words like 'supports', 'opposes', 'skeptical' or 'favors' unless the trustee said so in a cited record.",
+  "3. The records were found by keyword search, so some may be only loosely related. Say which ones are directly about the topic and which are not.",
+  "4. If there are few or no remarks, say so plainly; that is useful information, not a gap to fill.",
+  "5. Records with ids starting with S are automatic transcripts and may contain errors; say they should be checked against the video.",
+  "6. Neutral, plain language. Do not include personal information about members of the public or staff.",
+  "'summary': 2-4 sentences. 'points': 2-6 factual points, each citing ids."
+].join("\n");
+
+/** "Tell me more" AI summary of one current trustee's related records. Counts toward the daily limit. */
+function trusteeSummary(keywords, name) {
+  var email = checkAccess_();
+  if (!underLimit_(email)) throw new Error("Daily limit reached. Try again tomorrow.");
+  var db = records_();
+  if (db.current.indexOf(name) < 0) throw new Error("Unknown trustee.");
+  var kw = (keywords || []).map(function (k) { return String(k).slice(0, 60); }).slice(0, 20);
+  var t = trusteeRecord_(scoreAll_(db.records, kw), [name])[0];
+  var byId = {};
+  db.records.forEach(function (r) { byId[r.id] = r; });
+  var ids = t.votes.concat(t.words);
+  if (!ids.length) return { summary: "", points: [], evidence: {} };
+  var recText = ids.map(function (id) {
+    var r = byId[id], o = { id: id, kind: r.kind, date: r.date, item: r.title };
+    if (r.kind === "vote") { o.result = r.result; o.this_trustee_voted = r.roll[name]; o.moved_by = r.motion_by; o.seconded_by = r.second_by; }
+    o.text = String(r.text).slice(0, 500);
+    return JSON.stringify(o);
+  }).join("\n");
+  var out = gemini_(TRUSTEE_RULES + "\n\nTRUSTEE: " + name + "\nTOPIC SEARCH WORDS: " + kw.join(", ") + "\n\nRECORDS:\n" + recText, TRUSTEE_SCHEMA);
+  var ev = {};
+  (out.points || []).forEach(function (p) {
+    p.ids = (p.ids || []).filter(function (id) { if (ids.indexOf(id) > -1) { ev[id] = evidence_(byId[id]); return true; } return false; });
+  });
+  return { summary: out.summary || "", points: out.points || [], evidence: ev };
 }
