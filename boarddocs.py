@@ -616,6 +616,15 @@ def build():
             all_names += v["aye_raw"] + v["nay_raw"] + v["abstain_raw"] + v["absent_raw"]
             all_names += [x for x in (v["motion_by_raw"], v["second_by_raw"]) if x]
 
+    # Meetings after BoardDocs ended (7/23/26) come from Simbli (simbli.py)
+    import simbli
+    for pm in simbli.parsed_meetings():
+        parsed.append(pm)
+        all_names += pm["present_raw"]
+        for v in pm["raw_votes"]:
+            all_names += v["aye_raw"] + v["nay_raw"] + v["abstain_raw"] + v["absent_raw"]
+            all_names += [x for x in (v["motion_by_raw"], v["second_by_raw"]) if x]
+
     canon, display = build_roster(all_names)
     def C(nm):
         if not nm:
@@ -654,7 +663,7 @@ def build():
             })
         meetings.append({"date": pm["date"], "name": pm["name"], "video": pm["video"],
                          "id": pm["unique"],
-                         "minutes_url": f"{BASE}/goto?open&id={pm['unique']}",
+                         "minutes_url": pm.get("minutes_url") or f"{BASE}/goto?open&id={pm['unique']}",
                          "present": present, "votes": votes})
 
     meetings.sort(key=lambda m: m["date"], reverse=True)

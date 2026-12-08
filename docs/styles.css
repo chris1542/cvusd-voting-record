@@ -207,3 +207,27 @@ a.hm-link:hover { text-decoration: none; outline: 2px solid var(--text); outline
 .rm-ghead { font-size: 14px; margin-bottom: 4px; }
 .rm-min { font-size: 12.5px; margin-left: 6px; white-space: nowrap; }
 .rm-more { margin-top: 12px; }
+
+/* ---- search ---- */
+.hdr-right { display: flex; align-items: center; gap: 10px; }
+.hdr-search { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); padding: 8px 12px; border-radius: 10px; font-size: 14px; }
+.hdr-search:hover { text-decoration: none; border-color: var(--accent); }
+.srch-form { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 14px 0 6px; }
+.srch-form input[type=search] { flex: 1 1 320px; font: inherit; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+.srch-form input[type=search]:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.srch-form.home { max-width: 640px; margin-top: 16px; }
+.srch-filters { display: flex; flex-wrap: wrap; gap: 14px; width: 100%; align-items: center; }
+.srch-f { display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--muted); }
+.srch-f select { font: inherit; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+.srch-check { cursor: pointer; }
+.srch-sum { margin-top: 14px; }
+.srch-tally { margin: 0 0 16px; }
+.srch-tally td { text-align: center; font-variant-numeric: tabular-nums; }
+.srch-vsum { font-size: 14px; margin: 2px 0 4px; }
+.srch-lines { display: flex; flex-direction: column; gap: 10px; }
+.srch-line { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+.srch-line .rm-line { margin: 6px 0 0; }
+.callout.auto { border: 1px solid var(--abstain); background: var(--abstain-soft); color: var(--text); }
+mark { background: var(--abstain-soft); color: inherit; padding: 0 1px; border-radius: 3px; }
+.srch-more { margin-top: 12px; }
+.srch-tally tbody tr:first-child th { font-size: inherit; color: inherit; text-transform: none; letter-spacing: 0; }

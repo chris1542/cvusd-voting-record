@@ -1,8 +1,1144 @@
 window.DATA = {
   "district": "Cajon Valley Union School District",
   "committee": "Governing Board",
-  "generated": "2026-12-04",
+  "generated": "2026-12-07",
   "meetings": [
+    {
+      "date": "2026-10-13",
+      "name": "October 13, 2026 Regular Board Meeting",
+      "video": "https://www.youtube.com/watch?v=xmtl-Nsvi44",
+      "id": "simbli-85512",
+      "minutes_url": "https://simbli.eboardsolutions.com/SB_Meetings/ViewMeeting.aspx?S=36031467&MID=85512&T=1",
+      "present": [
+        "Karen Clark-Mejia",
+        "Lily Schworm",
+        "Jolyana Jirjees",
+        "Anthony Carnevale",
+        "James Miller"
+      ],
+      "votes": [
+        {
+          "section": "5. ADOPTION OF AGENDA",
+          "item": "Adoption of Agenda",
+          "motion_by": "James Miller",
+          "second_by": "Lily Schworm",
+          "result": "Motion Carries",
+          "desc": "",
+          "unanimous": true,
+          "split": false,
+          "video": "https://youtu.be/xmtl-Nsvi44",
+          "t": 75,
+          "votes": {
+            "Karen Clark-Mejia": "Aye",
+            "Lily Schworm": "Aye",
+            "Jolyana Jirjees": "Aye",
+            "Anthony Carnevale": "Aye",
+            "James Miller": "Aye"
+          }
+        },
+        {
+          "section": "6. REPORT OUT OF CLOSED SESSION",
+          "item": "6. REPORT OUT OF CLOSED SESSION",
+          "motion_by": "James Miller",
+          "second_by": "Lily Schworm",
+          "result": "Motion Carries",
+          "desc": "",
+          "unanimous": true,
+          "split": false,
+          "video": "https://youtu.be/xmtl-Nsvi44",
+          "t": 128,
+          "votes": {
+            "Karen Clark-Mejia": "Aye",
+            "Lily Schworm": "Aye",
+            "Jolyana Jirjees": "Aye",
+            "Anthony Carnevale": "Aye",
+            "James Miller": "Aye"
+          }
+        },
+        {
+          "section": "7. INFORMATION & DISCUSSION",
+          "item": "Surplus Property: Chase/Jamacha",
+          "motion_by": null,
+          "second_by": null,
+          "result": "Consensus of the Board (no formal motion)",
+          "desc": "",
+          "unanimous": false,
+          "split": true,
+          "video": "https://youtu.be/xmtl-Nsvi44",
+          "t": 1517,
+          "votes": {
+            "Karen Clark-Mejia": "Nay",
+            "Lily Schworm": "Aye",
+            "Jolyana Jirjees": "Nay",
+            "Anthony Carnevale": "Aye",
+            "James Miller": "Nay"
+          }
+        },
+        {
+          "section": "10. STUDENT DISCIPLINE ACTION ITEM",
+          "item": "A. Student Discipline Matter: Student 26-27 AH#01",
+          "motion_by": "Anthony Carnevale",
+          "second_by": "Jolyana Jirjees",
+          "result": "Motion Carries",
+          "desc": "It is recommended the Governing Board approve the recommendations of the Administrative Hearing Panel in the matter of Student 26-27 AH#01.",
+          "unanimous": false,
+          "split": true,
+          "video": "https://youtu.be/xmtl-Nsvi44",
+          "t": 6967,
+          "votes": {
+            "Karen Clark-Mejia": "Aye",
+            "Lily Schworm": "Aye",
+            "Jolyana Jirjees": "Aye",
+            "Anthony Carnevale": "Aye",
+            "James Miller": "Nay"
+          }
+        },
+        {
+          "section": "10. STUDENT DISCIPLINE ACTION ITEM",
+          "item": "B. Student Readmission Matter: Student 26-27 RH#01",
+          "motion_by": "Lily Schworm",
+          "second_by": "Jolyana Jirjees",
+          "result": "Motion Carries",
+          "desc": "It is recommended the Governing Board approve the recommendations of the Readmission Hearing Panel in the matter of Student 26-27 RH#01.",
+          "unanimous": false,
+          "split": true,
+          "video": "https://youtu.be/xmtl-Nsvi44",
+          "t": 7034,
+          "votes": {
+            "Karen Clark-Mejia": "Aye",
+            "Lily Schworm": "Aye",
+            "Jolyana Jirjees": "Aye",
+            "Anthony Carnevale": "Aye",
+            "James Miller": "Nay"
+          }
+        },
+        {
+          "section": "10. STUDENT DISCIPLINE ACTION ITEM",
+          "item": "C. Student Readmission Matter: Student 26-27 RH#02",
+          "motion_by": "James Miller",
+          "second_by": "Lily Schworm",
+          "result": "Motion Carries",
+          "desc": "It is recommended the Governing Board approve the recommendations of the Readmission Hearing Panel in the matter of Student 26-27 RH#02.",
+          "unanimous": false,
+          "split": true,
+          "video": "https://youtu.be/xmtl-Nsvi44",
+          "t": 7089,
+          "votes": {
+            "Karen Clark-Mejia": "Aye",
+            "Lily Schworm": "Aye",
+            "Jolyana Jirjees": "Aye",
+            "Anthony Carnevale": "Aye",
+            "James Miller": "Nay"
+          }
+        },
+        {
+          "section": "10. STUDENT DISCIPLINE ACTION ITEM",
+          "item": "D. Student Readmission Matter: Student 26-27 RH#03",
+          "motion_by": "James Miller",
+          "second_by": "Anthony Carnevale",
+          "result": "Motion Carries",
+          "desc": "It is recommended the Governing Board approve the recommendations of the Readmission Hearing Panel in the matter of Student 26-27 RH#03.",
+          "unanimous": true,
+          "split": false,
+          "video": "https://youtu.be/xmtl-Nsvi44",
+          "t": 7151,
+          "votes": {
+            "Karen Clark-Mejia": "Aye",
+            "Lily Schworm": "Aye",
+            "Jolyana Jirjees": "Aye",
+            "Anthony Carnevale": "Aye",
+            "James Miller": "Aye"
+          }
+        },
+        {
+          "section": "10. STUDENT DISCIPLINE ACTION ITEM",
+          "item": "E. Student Readmission Matter: Student 26-27 RH#04",
+          "motion_by": "Lily Schworm",
+          "second_by": "James Miller",
+          "result": "Motion Carries",
+          "desc": "It is recommended the Governing Board approve the recommendations of the Readmission Hearing Panel in the matter of Student 26-27 RH#04.",
+          "unanimous": true,
+          "split": false,
+          "video": "https://youtu.be/xmtl-Nsvi44",
+          "t": 7203,
+          "votes": {
+            "Karen Clark-Mejia": "Aye",
+            "Lily Schworm": "Aye",
+            "Jolyana Jirjees": "Aye",
+            "Anthony Carnevale": "Aye",
+            "James Miller": "Aye"
+          }
+        },
+        {
+          "section": "10. STUDENT DISCIPLINE ACTION ITEM",
+          "item": "F. Student Readmission Matter: Student 26-27 RH#05",
+          "motion_by": "Karen Clark-Mejia",
+          "second_by": "James Miller",
+          "result": "Motion to table: Motion Carries",
+          "desc": "It is recommended the Governing Board approve the recommendations of the Readmission Hearing Panel in the matter of Student 26-27 RH#05.",
+          "unanimous": true,
+          "split": false,
+          "video": "https://youtu.be/xmtl-Nsvi44",
+          "t": 7257,
+          "votes": {
+            "Karen Clark-Mejia": "Aye",
+            "Lily Schworm": "Aye",
+            "Jolyana Jirjees": "Aye",
+            "Anthony Carnevale": "Aye",
+            "James Miller": "Aye"
+          }
+        },
+        {
+          "section": "11. CONSENT ITEMS",
+          "item": "A. Approve: Consent Agenda",
+          "motion_by": "James Miller",
+          "second_by": "Jolyana Jirjees",
+          "result": "Motion Carries",
+          "desc": "It is recommended the Governing Board approve Consent Agenda presented.",
+          "unanimous": true,
+          "split": false,
+          "video": "https://youtu.be/xmtl-Nsvi44",
+          "t": 7341,
+          "votes": {
+            "Karen Clark-Mejia": "Aye",
+            "Lily Schworm": "Aye",
+            "Jolyana Jirjees": "Aye",
+            "Anthony Carnevale": "Aye",
+            "James Miller": "Aye"
+          }
+        },
+        {
+          "section": "12. ACTION ITEMS",
+          "item": "A. Approve: 2027 Board Meeting Schedule",
+          "motion_by": "James Miller",
+          "second_by": "Karen Clark-Mejia",
+          "result": "Motion Carries",
+          "desc": "It is recommended the Governing Board approve the proposed 2027 Board Meeting Schedule.",
+          "unanimous": true,
+          "split": false,
+          "video": "https://youtu.be/xmtl-Nsvi44",
+          "t": 7391,
+          "votes": {
+            "Karen Clark-Mejia": "Aye",
+            "Lily Schworm": "Aye",
+            "Jolyana Jirjees": "Aye",
+            "Anthony Carnevale": "Aye",
+            "James Miller": "Aye"
+          }
+        },
+        {
+          "section": "12. ACTION ITEMS",
+          "item": "B. Approve: Travel and Conference",
+          "motion_by": "James Miller",
+          "second_by": "Jolyana Jirjees",
+          "result": "Motion Carries",
+          "desc": "It is recommended the Governing Board approve travel and conference presented.",
+          "unanimous": false,
+          "split": true,
+          "video": "https://youtu.be/xmtl-Nsvi44",
+          "t": 7555,
+          "votes": {
+            "Karen Clark-Mejia": "Aye",
+            "Lily Schworm": "Aye",
+            "Jolyana Jirjees": "Aye",
+            "Anthony Carnevale": "Nay",
+            "James Miller": "Aye"
+          }
+        },
+        {
+          "section": "12. ACTION ITEMS",
+          "item": "C. Approve: Continuation of Emergency Flooring Replacement",
+          "motion_by": "Anthony Carnevale",
+          "second_by": "James Miller",
+          "result": "Motion Carries",
+          "desc": "It is recommended the Board authorize the continuation of the emergency flooring replacement contracts at W.D. Hall Elementary School with A&S Flooring.",
+          "unanimous": true,
+          "split": false,
+          "video": "https://youtu.be/xmtl-Nsvi44",
+          "t": 7607,
+          "votes": {
+            "Karen Clark-Mejia": "Aye",
+            "Lily Schworm": "Aye",
+            "Jolyana Jirjees": "Aye",
+            "Anthony Carnevale": "Aye",
+            "James Miller": "Aye"
+          }
+        },
+        {
+          "section": "12. ACTION ITEMS",
+          "item": "D. Approve: Architectural and Engineering Services (HMS Relo)",
+          "motion_by": "James Miller",
+          "second_by": "Anthony Carnevale",
+          "result": "Motion Carries",
+          "desc": "It is recommended the Governing Board approve architectural and engineering services by HED for a new relocatable classroom building at Hillsdale Middle School and authorize staff to execute the necessary documents.",
+          "unanimous": true,
+          "split": false,
+          "video": "https://youtu.be/xmtl-Nsvi44",
+          "t": 7663,
+          "votes": {
+            "Karen Clark-Mejia": "Aye",
+            "Lily Schworm": "Aye",
+            "Jolyana Jirjees": "Aye",
+            "Anthony Carnevale": "Aye",
+            "James Miller": "Aye"
+          }
+        },
+        {
+          "section": "12. ACTION ITEMS",
+          "item": "E. Approve: Architectural and Engineering Services (Shade Structures)",
+          "motion_by": "James Miller",
+          "second_by": "Anthony Carnevale",
+          "result": "Motion Carries",
+          "desc": "It is recommended the Governing Board approve architectural and engineering services by HED for new shade structures at the District\u2019s 19 elementary schools; and authorize staff to execute the necessary documents.",
+          "unanimous": true,
+          "split": false,
+          "video": "https://youtu.be/xmtl-Nsvi44",
+          "t": 7712,
+          "votes": {
+            "Karen Clark-Mejia": "Aye",
+            "Lily Schworm": "Aye",
+            "Jolyana Jirjees": "Aye",
+            "Anthony Carnevale": "Aye",
+            "James Miller": "Aye"
+          }
+        },
+        {
+          "section": "12. ACTION ITEMS",
+          "item": "F. Reject: Claim",
+          "motion_by": "James Miller",
+          "second_by": "Anthony Carnevale",
+          "result": "Motion Carries",
+          "desc": "It is recommended the Governing Board reject Claim #678945.",
+          "unanimous": true,
+          "split": false,
+          "video": "https://youtu.be/xmtl-Nsvi44",
+          "t": 7756,
+          "votes": {
+            "Karen Clark-Mejia": "Aye",
+            "Lily Schworm": "Aye",
+            "Jolyana Jirjees": "Aye",
+            "Anthony Carnevale": "Aye",
+            "James Miller": "Aye"
+          }
+        },
+        {
+          "section": "12. ACTION ITEMS",
+          "item": "G. Adopt Resolution: Cooperative Contract for TadHealth Software",
+          "motion_by": "James Miller",
+          "second_by": "Karen Clark-Mejia",
+          "result": "Motion Carries",
+          "desc": "It is recommended that the Governing Board adopt the resolution for the cooperative contract for TadHealth software to support our mental health team in building internal capacity.",
+          "unanimous": false,
+          "split": true,
+          "video": "https://youtu.be/xmtl-Nsvi44",
+          "t": 7799,
+          "votes": {
+            "Karen Clark-Mejia": "Aye",
+            "Lily Schworm": "Nay",
+            "Jolyana Jirjees": "Aye",
+            "Anthony Carnevale": "Nay",
+            "James Miller": "Aye"
+          }
+        },
+        {
+          "section": "12. ACTION ITEMS",
+          "item": "H. Approve: Consultant Agreements",
+          "motion_by": "Anthony Carnevale",
+          "second_by": "James Miller",
+          "result": "Motion Carries",
+          "desc": "It is recommended the Governing Board approve the consultant agreements listed.",
+          "unanimous": true,
+          "split": false,
+          "video": "https://youtu.be/xmtl-Nsvi44",
+          "t": 7982,
+          "votes": {
+            "Karen Clark-Mejia": "Aye",
+            "Lily Schworm": "Aye",
+            "Jolyana Jirjees": "Aye",
+            "Anthony Carnevale": "Aye",
+            "James Miller": "Aye"
+          }
+        },
+        {
+          "section": "12. ACTION ITEMS",
+          "item": "H. Approve: Consultant Agreements",
+          "motion_by": "James Miller",
+          "second_by": "Karen Clark-Mejia",
+          "result": "Motion Carries",
+          "desc": "",
+          "unanimous": false,
+          "split": true,
+          "video": "https://youtu.be/xmtl-Nsvi44",
+          "t": 7982,
+          "votes": {
+            "Karen Clark-Mejia": "Aye",
+            "Lily Schworm": "Nay",
+            "Jolyana Jirjees": "Aye",
+            "Anthony Carnevale": "Nay",
+            "James Miller": "Aye"
+          }
+        },
+        {
+          "section": "12. ACTION ITEMS",
+          "item": "I. Second Reading and Adoption of Previously Discussed Policies",
+          "motion_by": "Lily Schworm",
+          "second_by": "Jolyana Jirjees",
+          "result": "Motion Carries",
+          "desc": "It is recommended the Governing Board conduct a second reading and approve the previously discussed and updated policies listed.",
+          "unanimous": true,
+          "split": false,
+          "video": "https://youtu.be/xmtl-Nsvi44",
+          "t": 8555,
+          "votes": {
+            "Karen Clark-Mejia": "Aye",
+            "Lily Schworm": "Aye",
+            "Jolyana Jirjees": "Aye",
+            "Anthony Carnevale": "Aye",
+            "James Miller": "Aye"
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-09-22",
+      "name": "September 22, 2026 Regular Board Meeting",
+      "video": "https://youtu.be/Sm2YxmsN3Qw",
+      "id": "simbli-82540",
+      "minutes_url": "https://simbli.eboardsolutions.com/SB_Meetings/ViewMeeting.aspx?S=36031467&MID=82540&T=1",
+      "present": [
+        "Karen Clark-Mejia",
+        "Lily Schworm",
+        "Jolyana Jirjees",
+        "Anthony Carnevale"
+      ],
+      "votes": [
+        {
+          "section": "5. ADOPTION OF AGENDA",
+          "item": "5. ADOPTION OF AGENDA",
+          "motion_by": "Lily Schworm",
+          "second_by": "Anthony Carnevale",
+          "result": "Motion Carries",
+          "desc": "It is recommended the Governing Board adopt the agenda less Item 11D which was pulled by staff.",
+          "unanimous": true,
+          "split": false,
+          "video": null,
+          "t": null,
+          "votes": {
+            "Karen Clark-Mejia": "Aye",
+            "Lily Schworm": "Aye",
+            "Jolyana Jirjees": "Aye",
+            "Anthony Carnevale": "Aye"
+          }
+        },
+        {
+          "section": "6. REPORT OUT OF CLOSED SESSION",
+          "item": "6. REPORT OUT OF CLOSED SESSION",
+          "motion_by": "Lily Schworm",
+          "second_by": "Jolyana Jirjees",
+          "result": "Motion Carries",
+          "desc": "",
+          "unanimous": true,
+          "split": false,
+          "video": "https://youtu.be/Sm2YxmsN3Qw",
+          "t": 217,
+          "votes": {
+            "Karen Clark-Mejia": "Aye",
+            "Lily Schworm": "Aye",
+            "Jolyana Jirjees": "Aye",
+            "Anthony Carnevale": "Aye"
+          }
+        },
+        {
+          "section": "10. CONSENT ITEMS",
+          "item": "A. Approve: Consent Agenda",
+          "motion_by": "Lily Schworm",
+          "second_by": "Karen Clark-Mejia",
+          "result": "Motion Carries",
+          "desc": "It is recommended the Governing Board approve the Consent Agenda presented.",
+          "unanimous": true,
+          "split": false,
+          "video": "https://youtu.be/Sm2YxmsN3Qw",
+          "t": 1453,
+          "votes": {
+            "Karen Clark-Mejia": "Aye",
+            "Lily Schworm": "Aye",
+            "Jolyana Jirjees": "Aye",
+            "Anthony Carnevale": "Aye"
+          }
+        },
+        {
+          "section": "11. ACTION ITEMS",
+          "item": "A. Adopt: Resolution Approving Recommendation of the CVUSD Real Property Advisory Committee (Ballantyne/Park Site)",
+          "motion_by": "Lily Schworm",
+          "second_by": "Karen Clark-Mejia",
+          "result": "Motion Carries",
+          "desc": "It is recommended the Board approve Resolution No.09-27-1567DM Approving Recommendation of the Cajon Valley Union School District Real Property Advisory Committee for the Ballantyne/Park Site, declaring the site surplus, and commencing the process for the potential sale or other asset management option for the site.",
+          "unanimous": false,
+          "split": true,
+          "video": "https://youtu.be/Sm2YxmsN3Qw",
+          "t": 1539,
+          "votes": {
+            "Karen Clark-Mejia": "Aye",
+            "Lily Schworm": "Aye",
+            "Jolyana Jirjees": "Aye",
+            "Anthony Carnevale": "Nay"
+          }
+        },
+        {
+          "section": "11. ACTION ITEMS",
+          "item": "A. Adopt: Resolution Approving Recommendation of the CVUSD Real Property Advisory Committee (Ballantyne/Park Site)",
+          "motion_by": null,
+          "second_by": null,
+          "result": "Motion to table: Motion Fails",
+          "desc": "",
+          "unanimous": false,
+          "split": true,
+          "video": "https://youtu.be/Sm2YxmsN3Qw",
+          "t": 1539,
+          "votes": {
+            "Karen Clark-Mejia": "Nay",
+            "Lily Schworm": "Aye",
+            "Jolyana Jirjees": "Nay",
+            "Anthony Carnevale": "Aye"
+          }
+        },
+        {
+          "section": "11. ACTION ITEMS",
+          "item": "B. Adopt: Resolution Approving Recommendation of the CVUSD Real Property Advisory Committee (Johnson Site)",
+          "motion_by": "Karen Clark-Mejia",
+          "second_by": "Jolyana Jirjees",
+          "result": "Motion Carries",
+          "desc": "It is recommended the Board approve Resolution No. 09-27-1568DM Approving Recommendation of the Cajon Valley Union School District Real Property Advisory Committee for the Johnson Site, declaring the site surplus, and commencing the process for the potential sale or other asset management option for the Site.",
+          "unanimous": false,
+          "split": true,
+          "video": "https://youtu.be/Sm2YxmsN3Qw",
+          "t": 3102,
+          "votes": {
+            "Karen Clark-Mejia": "Aye",
+            "Lily Schworm": "Aye",
+            "Jolyana Jirjees": "Aye",
+            "Anthony Carnevale": "Nay"
+          }
+        },
+        {
+          "section": "11. ACTION ITEMS",
+          "item": "C. Adopt Resolution: Sufficiency of Textbooks/Instructional Materials (2026-2027)",
+          "motion_by": "Lily Schworm",
+          "second_by": "Jolyana Jirjees",
+          "result": "Motion Carries",
+          "desc": "It is recommended that the Governing Board adopt the annual resolution Sufficiency of Textbooks and Instructional Materials for 2026-2027.",
+          "unanimous": true,
+          "split": false,
+          "video": "https://youtu.be/Sm2YxmsN3Qw",
+          "t": 3102,
+          "votes": {
+            "Karen Clark-Mejia": "Aye",
+            "Lily Schworm": "Aye",
+            "Jolyana Jirjees": "Aye",
+            "Anthony Carnevale": "Aye"
+          }
+        },
+        {
+          "section": "11. ACTION ITEMS",
+          "item": "E. Approve: Travel and Conference",
+          "motion_by": "Karen Clark-Mejia",
+          "second_by": "Jolyana Jirjees",
+          "result": "Motion Fails",
+          "desc": "It is recommended the Governing Board approve travel and conference requests presented.",
+          "unanimous": false,
+          "split": true,
+          "video": "https://youtu.be/Sm2YxmsN3Qw",
+          "t": 3277,
+          "votes": {
+            "Karen Clark-Mejia": "Aye",
+            "Lily Schworm": "Nay",
+            "Jolyana Jirjees": "Aye",
+            "Anthony Carnevale": "Nay"
+          }
+        },
+        {
+          "section": "11. ACTION ITEMS",
+          "item": "E. Approve: Travel and Conference",
+          "motion_by": "Lily Schworm",
+          "second_by": "Anthony Carnevale",
+          "result": "Motion to reject: Motion Fails",
+          "desc": "",
+          "unanimous": false,
+          "split": true,
+          "video": "https://youtu.be/Sm2YxmsN3Qw",
+          "t": 3277,
+          "votes": {
+            "Karen Clark-Mejia": "Nay",
+            "Lily Schworm": "Aye",
+            "Jolyana Jirjees": "Nay",
+            "Anthony Carnevale": "Aye"
+          }
+        },
+        {
+          "section": "11. ACTION ITEMS",
+          "item": "F. Approve/Ratify: Consultant Agreements",
+          "motion_by": "Anthony Carnevale",
+          "second_by": "Lily Schworm",
+          "result": "Motion Carries",
+          "desc": "It is recommended the Governing Board approve the consultant agreements listed less item 3 Alliance of AI for Equity.",
+          "unanimous": true,
+          "split": false,
+          "video": "https://youtu.be/Sm2YxmsN3Qw",
+          "t": 4283,
+          "votes": {
+            "Karen Clark-Mejia": "Aye",
+            "Lily Schworm": "Aye",
+            "Jolyana Jirjees": "Aye",
+            "Anthony Carnevale": "Aye"
+          }
+        },
+        {
+          "section": "11. ACTION ITEMS",
+          "item": "F. Approve/Ratify: Consultant Agreements",
+          "motion_by": "Karen Clark-Mejia",
+          "second_by": "Jolyana Jirjees",
+          "result": "Motion Fails",
+          "desc": "",
+          "unanimous": false,
+          "split": true,
+          "video": "https://youtu.be/Sm2YxmsN3Qw",
+          "t": 4283,
+          "votes": {
+            "Karen Clark-Mejia": "Aye",
+            "Lily Schworm": "Nay",
+            "Jolyana Jirjees": "Aye",
+            "Anthony Carnevale": "Nay"
+          }
+        },
+        {
+          "section": "11. ACTION ITEMS",
+          "item": "G. Approve: Continuation of Emergency Flooring Replacement",
+          "motion_by": "Anthony Carnevale",
+          "second_by": "Jolyana Jirjees",
+          "result": "Motion Carries",
+          "desc": "It is recommended the Board authorize the continuation of the emergency flooring replacement contracts at W.D. Hall Elementary School with A&S Flooring.",
+          "unanimous": true,
+          "split": false,
+          "video": "https://youtu.be/Sm2YxmsN3Qw",
+          "t": 5065,
+          "votes": {
+            "Karen Clark-Mejia": "Aye",
+            "Lily Schworm": "Aye",
+            "Jolyana Jirjees": "Aye",
+            "Anthony Carnevale": "Aye"
+          }
+        },
+        {
+          "section": "11. ACTION ITEMS",
+          "item": "H. Second Reading & Adoption of Previously Discussed Policy Updates",
+          "motion_by": "Jolyana Jirjees",
+          "second_by": "Lily Schworm",
+          "result": "Motion Carries",
+          "desc": "",
+          "unanimous": true,
+          "split": false,
+          "video": "https://youtu.be/Sm2YxmsN3Qw",
+          "t": 5111,
+          "votes": {
+            "Karen Clark-Mejia": "Aye",
+            "Lily Schworm": "Aye",
+            "Jolyana Jirjees": "Aye",
+            "Anthony Carnevale": "Aye"
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-09-08",
+      "name": "September 8, 2026 Regular Board Meeting",
+      "video": "https://www.youtube.com/watch?v=4mxdeElc3qE",
+      "id": "simbli-75929",
+      "minutes_url": "https://simbli.eboardsolutions.com/SB_Meetings/ViewMeeting.aspx?S=36031467&MID=75929&T=1",
+      "present": [
+        "Karen Clark-Mejia",
+        "Lily Schworm",
+        "Jolyana Jirjees",
+        "Anthony Carnevale",
+        "James Miller"
+      ],
+      "votes": [
+        {
+          "section": "5. ADOPTION OF AGENDA",
+          "item": "A. Adoption of Agenda",
+          "motion_by": "Anthony Carnevale",
+          "second_by": "James Miller",
+          "result": "Motion Carries",
+          "desc": "It is recommended the Governing Board adopt the agenda.",
+          "unanimous": true,
+          "split": false,
+          "video": "https://youtu.be/4mxdeElc3qE",
+          "t": 110,
+          "votes": {
+            "Karen Clark-Mejia": "Aye",
+            "Lily Schworm": "Aye",
+            "Jolyana Jirjees": "Aye",
+            "Anthony Carnevale": "Aye",
+            "James Miller": "Aye"
+          }
+        },
+        {
+          "section": "9. CONSENT ITEMS",
+          "item": "A. Approve: Consent Agenda",
+          "motion_by": "James Miller",
+          "second_by": "Jolyana Jirjees",
+          "result": "Motion Carries",
+          "desc": "It is recommended the Governing Board approve Consent Agenda presented.",
+          "unanimous": false,
+          "split": true,
+          "video": "https://youtu.be/4mxdeElc3qE",
+          "t": 875,
+          "votes": {
+            "Karen Clark-Mejia": "Aye",
+            "Lily Schworm": "Nay",
+            "Jolyana Jirjees": "Aye",
+            "Anthony Carnevale": "Aye",
+            "James Miller": "Aye"
+          }
+        },
+        {
+          "section": "10. ACTION ITEMS",
+          "item": "A. Accept: Unaudited Financial Report (2025-2026)",
+          "motion_by": "James Miller",
+          "second_by": "Jolyana Jirjees",
+          "result": "Motion Carries",
+          "desc": "It is recommended the Governing Board accept the revised unaudited actual financial report for 2025-2026; and authorize staff to file the report with County and State authorities.",
+          "unanimous": true,
+          "split": false,
+          "video": "https://youtu.be/4mxdeElc3qE",
+          "t": 939,
+          "votes": {
+            "Karen Clark-Mejia": "Aye",
+            "Lily Schworm": "Aye",
+            "Jolyana Jirjees": "Aye",
+            "Anthony Carnevale": "Aye",
+            "James Miller": "Aye"
+          }
+        },
+        {
+          "section": "10. ACTION ITEMS",
+          "item": "B. Adopt Resolution: Cooperative Bid/Award for Fleet Vehicles (State of California)",
+          "motion_by": "James Miller",
+          "second_by": "Lily Schworm",
+          "result": "Motion Carries",
+          "desc": "It is recommended the Governing Board adopt the resolution for cooperative bids/awards from State of California, Department of General Services' Contract #'s 1-22-23-10 C-E; 1-22-23-20 C-K; 1-22-23-23 C-I; 1-25-23-01A-Q; and 1-23-23-22A-D&F-G for Fleet Vehicles (Cars, Trucks, Vans & SUVs, and Alternative Fuel Vehicles) for purchases on an as-needed basis.",
+          "unanimous": true,
+          "split": false,
+          "video": "https://youtu.be/4mxdeElc3qE",
+          "t": 1477,
+          "votes": {
+            "Karen Clark-Mejia": "Aye",
+            "Lily Schworm": "Aye",
+            "Jolyana Jirjees": "Aye",
+            "Anthony Carnevale": "Aye",
+            "James Miller": "Aye"
+          }
+        },
+        {
+          "section": "10. ACTION ITEMS",
+          "item": "C. Approve RFP: Substitute Teaching Services",
+          "motion_by": "James Miller",
+          "second_by": "Jolyana Jirjees",
+          "result": "Motion Carries",
+          "desc": "It is recommended the Governing Board award RFP No. 1701 to Swing Education as the highest ranked provider for Substitute Teaching Services on an as-needed basis; and authorize staff to execute contracts.",
+          "unanimous": false,
+          "split": true,
+          "video": "https://youtu.be/4mxdeElc3qE",
+          "t": 1587,
+          "votes": {
+            "Karen Clark-Mejia": "Aye",
+            "Lily Schworm": "Nay",
+            "Jolyana Jirjees": "Aye",
+            "Anthony Carnevale": "Aye",
+            "James Miller": "Aye"
+          }
+        },
+        {
+          "section": "10. ACTION ITEMS",
+          "item": "D. Approve: Travel and Conference",
+          "motion_by": "James Miller",
+          "second_by": "Karen Clark-Mejia",
+          "result": "Motion Carries",
+          "desc": "It is recommended the Governing Board approve travel and conference presented.",
+          "unanimous": false,
+          "split": true,
+          "video": "https://youtu.be/4mxdeElc3qE",
+          "t": 1950,
+          "votes": {
+            "Karen Clark-Mejia": "Aye",
+            "Lily Schworm": "Nay",
+            "Jolyana Jirjees": "Aye",
+            "Anthony Carnevale": "Nay",
+            "James Miller": "Aye"
+          }
+        },
+        {
+          "section": "10. ACTION ITEMS",
+          "item": "D. Approve: Travel and Conference",
+          "motion_by": "Anthony Carnevale",
+          "second_by": "Lily Schworm",
+          "result": "Motion to remove: Motion Fails",
+          "desc": "",
+          "unanimous": false,
+          "split": true,
+          "video": "https://youtu.be/4mxdeElc3qE",
+          "t": 1950,
+          "votes": {
+            "Karen Clark-Mejia": "Nay",
+            "Lily Schworm": "Aye",
+            "Jolyana Jirjees": "Nay",
+            "Anthony Carnevale": "Aye",
+            "James Miller": "Nay"
+          }
+        },
+        {
+          "section": "10. ACTION ITEMS",
+          "item": "E. Second Reading & Approval of Previously Discussed Policy Updates",
+          "motion_by": "Lily Schworm",
+          "second_by": "James Miller",
+          "result": "Motion Carries",
+          "desc": "",
+          "unanimous": true,
+          "split": false,
+          "video": "https://youtu.be/4mxdeElc3qE",
+          "t": 2595,
+          "votes": {
+            "Karen Clark-Mejia": "Aye",
+            "Lily Schworm": "Aye",
+            "Jolyana Jirjees": "Aye",
+            "Anthony Carnevale": "Aye",
+            "James Miller": "Aye"
+          }
+        },
+        {
+          "section": "10. ACTION ITEMS",
+          "item": "F. Approve: Intellectual Property Assignment and Licensing Agreement by and Between Cajon Valley Union School District and The World of Work Foundation",
+          "motion_by": "James Miller",
+          "second_by": "Jolyana Jirjees",
+          "result": "Motion Carries",
+          "desc": "It is recommended the Governing Board Approve Intellectual Property Exclusive Licensing Agreement by and Between Cajon Valley Union School District and The World of Work Foundation.",
+          "unanimous": false,
+          "split": true,
+          "video": "https://youtu.be/4mxdeElc3qE",
+          "t": 2977,
+          "votes": {
+            "Karen Clark-Mejia": "Aye",
+            "Lily Schworm": "Nay",
+            "Jolyana Jirjees": "Aye",
+            "Anthony Carnevale": "Nay",
+            "James Miller": "Aye"
+          }
+        },
+        {
+          "section": "10. ACTION ITEMS",
+          "item": "G. Adopt Resolution: Emergency Flooring Replacement",
+          "motion_by": "James Miller",
+          "second_by": "Jolyana Jirjees",
+          "result": "Motion Carries",
+          "desc": "It is recommended the board adopt the attached resolution ratifying and authorizing two emergency contracts (Contract Numbers 134 & 138) with A&S Flooring for flooring replacement at W.D. Hall Elementary School without competitive bidding.",
+          "unanimous": true,
+          "split": false,
+          "video": "https://youtu.be/4mxdeElc3qE",
+          "t": 4425,
+          "votes": {
+            "Karen Clark-Mejia": "Aye",
+            "Lily Schworm": "Aye",
+            "Jolyana Jirjees": "Aye",
+            "Anthony Carnevale": "Aye",
+            "James Miller": "Aye"
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-08-04",
+      "name": "August 4, 2026 Regular Board Meeting",
+      "video": "https://youtu.be/eoA6vaMKQL4",
+      "id": "simbli-75928",
+      "minutes_url": "https://simbli.eboardsolutions.com/SB_Meetings/ViewMeeting.aspx?S=36031467&MID=75928&T=1",
+      "present": [
+        "Karen Clark-Mejia",
+        "Lily Schworm",
+        "Anthony Carnevale",
+        "James Miller"
+      ],
+      "votes": [
+        {
+          "section": "5. ADOPTION OF AGENDA",
+          "item": "A. Adoption of Agenda",
+          "motion_by": "Lily Schworm",
+          "second_by": "Anthony Carnevale",
+          "result": "Motion Carries",
+          "desc": "It is recommended the Governing Board adopt the agenda.",
+          "unanimous": true,
+          "split": false,
+          "video": "https://youtu.be/eoA6vaMKQL4",
+          "t": 71,
+          "votes": {
+            "Karen Clark-Mejia": "Aye",
+            "Lily Schworm": "Aye",
+            "Anthony Carnevale": "Aye",
+            "James Miller": "Aye"
+          }
+        },
+        {
+          "section": "6. REPORT OUT OF CLOSED SESSION",
+          "item": "A. Report Out of Closed Session",
+          "motion_by": "Lily Schworm",
+          "second_by": "Anthony Carnevale",
+          "result": "Motion Carries",
+          "desc": "",
+          "unanimous": true,
+          "split": false,
+          "video": "https://youtu.be/eoA6vaMKQL4",
+          "t": 358,
+          "votes": {
+            "Karen Clark-Mejia": "Aye",
+            "Lily Schworm": "Aye",
+            "Anthony Carnevale": "Aye",
+            "James Miller": "Aye"
+          }
+        },
+        {
+          "section": "6. REPORT OUT OF CLOSED SESSION",
+          "item": "A. Report Out of Closed Session",
+          "motion_by": "James Miller",
+          "second_by": "Anthony Carnevale",
+          "result": "Motion Carries",
+          "desc": "",
+          "unanimous": true,
+          "split": false,
+          "video": "https://youtu.be/eoA6vaMKQL4",
+          "t": 358,
+          "votes": {
+            "Karen Clark-Mejia": "Aye",
+            "Lily Schworm": "Aye",
+            "Anthony Carnevale": "Aye",
+            "James Miller": "Aye"
+          }
+        },
+        {
+          "section": "9. STUDENT DISCIPLINE ACTION ITEM",
+          "item": "A. Student Discipline Matter: Student 25-26 AH#18",
+          "motion_by": "Anthony Carnevale",
+          "second_by": "Lily Schworm",
+          "result": "Motion Carries",
+          "desc": "",
+          "unanimous": true,
+          "split": false,
+          "video": "https://youtu.be/eoA6vaMKQL4",
+          "t": 749,
+          "votes": {
+            "Karen Clark-Mejia": "Aye",
+            "Lily Schworm": "Aye",
+            "Anthony Carnevale": "Aye",
+            "James Miller": "Aye"
+          }
+        },
+        {
+          "section": "9. STUDENT DISCIPLINE ACTION ITEM",
+          "item": "B. Student Readmission Matter: Student 25-26 RH#8",
+          "motion_by": "James Miller",
+          "second_by": "Lily Schworm",
+          "result": "Motion Carries",
+          "desc": "It is recommended the Governing Board approve the recommendations of the Readmission Hearing Panel in the matter of Student 25-26 RH#8.",
+          "unanimous": true,
+          "split": false,
+          "video": "https://youtu.be/eoA6vaMKQL4",
+          "t": 979,
+          "votes": {
+            "Karen Clark-Mejia": "Aye",
+            "Lily Schworm": "Aye",
+            "Anthony Carnevale": "Aye",
+            "James Miller": "Aye"
+          }
+        },
+        {
+          "section": "9. STUDENT DISCIPLINE ACTION ITEM",
+          "item": "C. Student Readmission Matter: Student 25-26 RH#9",
+          "motion_by": "James Miller",
+          "second_by": "Anthony Carnevale",
+          "result": "Motion Carries",
+          "desc": "It is recommended the Governing Board approve the recommendations of the Readmission Hearing Panel in the matter of Student 25-26 RH#9.",
+          "unanimous": true,
+          "split": false,
+          "video": "https://youtu.be/eoA6vaMKQL4",
+          "t": 1172,
+          "votes": {
+            "Karen Clark-Mejia": "Aye",
+            "Lily Schworm": "Aye",
+            "Anthony Carnevale": "Aye",
+            "James Miller": "Aye"
+          }
+        },
+        {
+          "section": "10. CONSENT ITEMS",
+          "item": "A. Approve: Consent Agenda",
+          "motion_by": "James Miller",
+          "second_by": "Lily Schworm",
+          "result": "Motion Carries",
+          "desc": "It is recommended the Governing Board approve Consent Agenda presented.",
+          "unanimous": true,
+          "split": false,
+          "video": "https://youtu.be/eoA6vaMKQL4",
+          "t": 1313,
+          "votes": {
+            "Karen Clark-Mejia": "Aye",
+            "Lily Schworm": "Aye",
+            "Anthony Carnevale": "Aye",
+            "James Miller": "Aye"
+          }
+        },
+        {
+          "section": "11. ACTION ITEMS",
+          "item": "A. Approve / Ratify: Consultant Agreements",
+          "motion_by": "James Miller",
+          "second_by": "Karen Clark-Mejia",
+          "result": "Motion Fails",
+          "desc": "It is recommended the Governing Board approve/ratify the consultant agreements listed.It is recommended the Governing Board approve/ratify the consultant agreements listed.",
+          "unanimous": false,
+          "split": true,
+          "video": "https://youtu.be/eoA6vaMKQL4",
+          "t": 1419,
+          "votes": {
+            "Karen Clark-Mejia": "Aye",
+            "Lily Schworm": "Nay",
+            "Anthony Carnevale": "Nay",
+            "James Miller": "Aye"
+          }
+        },
+        {
+          "section": "11. ACTION ITEMS",
+          "item": "A. Approve / Ratify: Consultant Agreements",
+          "motion_by": "Anthony Carnevale",
+          "second_by": "James Miller",
+          "result": "Motion Carries",
+          "desc": "",
+          "unanimous": true,
+          "split": false,
+          "video": "https://youtu.be/eoA6vaMKQL4",
+          "t": 1419,
+          "votes": {
+            "Karen Clark-Mejia": "Aye",
+            "Lily Schworm": "Aye",
+            "Anthony Carnevale": "Aye",
+            "James Miller": "Aye"
+          }
+        },
+        {
+          "section": "11. ACTION ITEMS",
+          "item": "B. Approve: Single Plan for Student Achievement (2026-2027)",
+          "motion_by": "Lily Schworm",
+          "second_by": "James Miller",
+          "result": "Motion Carries",
+          "desc": "It is recommended the Governing Board approve the annual Single Plan for Student Achievement for 2026-2027",
+          "unanimous": true,
+          "split": false,
+          "video": "https://youtu.be/eoA6vaMKQL4",
+          "t": 3078,
+          "votes": {
+            "Karen Clark-Mejia": "Aye",
+            "Lily Schworm": "Aye",
+            "Anthony Carnevale": "Aye",
+            "James Miller": "Aye"
+          }
+        },
+        {
+          "section": "11. ACTION ITEMS",
+          "item": "C. Adopt Resolution: Omnia Partners Contract for Software Solutions and Services (Zoom Phone Service)",
+          "motion_by": "Anthony Carnevale",
+          "second_by": "James Miller",
+          "result": "Motion Carries",
+          "desc": "It is recommended the Governing Board adopt the resolution authorizing the use of Omnia Partners Software Solutions and Services contract, # R240303, to purchase Zoom phone service from Carahsoft Technology Corporation.",
+          "unanimous": true,
+          "split": false,
+          "video": "https://youtu.be/eoA6vaMKQL4",
+          "t": 3238,
+          "votes": {
+            "Karen Clark-Mejia": "Aye",
+            "Lily Schworm": "Aye",
+            "Anthony Carnevale": "Aye",
+            "James Miller": "Aye"
+          }
+        },
+        {
+          "section": "11. ACTION ITEMS",
+          "item": "D. Approve: Provisional Internship Permit (Extensive Support Needs)",
+          "motion_by": "Lily Schworm",
+          "second_by": "James Miller",
+          "result": "Motion Carries",
+          "desc": "It is recommended the Governing Board approve the Provisional Internship Permit.",
+          "unanimous": true,
+          "split": false,
+          "video": "https://youtu.be/eoA6vaMKQL4",
+          "t": 3333,
+          "votes": {
+            "Karen Clark-Mejia": "Aye",
+            "Lily Schworm": "Aye",
+            "Anthony Carnevale": "Aye",
+            "James Miller": "Aye"
+          }
+        },
+        {
+          "section": "11. ACTION ITEMS",
+          "item": "E. Second Reading/Adoption: Previously Discussed Board Policy Updates",
+          "motion_by": "James Miller",
+          "second_by": "Lily Schworm",
+          "result": "Motion Carries",
+          "desc": "It is recommended the Governing Board conduct a second reading and adopt the revised Board Policies listed. With adding the same change from 4111 4211 to 4311.",
+          "unanimous": true,
+          "split": false,
+          "video": "https://youtu.be/eoA6vaMKQL4",
+          "t": 3333,
+          "votes": {
+            "Karen Clark-Mejia": "Aye",
+            "Lily Schworm": "Aye",
+            "Anthony Carnevale": "Aye",
+            "James Miller": "Aye"
+          }
+        },
+        {
+          "section": "11. ACTION ITEMS",
+          "item": "F. Adopt Resolution: Omnia Partners Contract for Information Technology Products and Services",
+          "motion_by": "James Miller",
+          "second_by": "Lily Schworm",
+          "result": "Motion Carries",
+          "desc": "It is recommended the Governing Board adopt the attached resolution authorizing the use of Omnia Partners Contract #2024056-02, Information Technology Products and Services, as needed, and authorize the purchase of data center hardware, software, and services from SHI International Corporation.",
+          "unanimous": true,
+          "split": false,
+          "video": "https://youtu.be/eoA6vaMKQL4",
+          "t": 3583,
+          "votes": {
+            "Karen Clark-Mejia": "Aye",
+            "Lily Schworm": "Aye",
+            "Anthony Carnevale": "Aye",
+            "James Miller": "Aye"
+          }
+        },
+        {
+          "section": "11. ACTION ITEMS",
+          "item": "G. Review and Approval of the Governing Board Self-Evaluation Results",
+          "motion_by": "James Miller",
+          "second_by": "Anthony Carnevale",
+          "result": "Motion Carries",
+          "desc": "",
+          "unanimous": true,
+          "split": false,
+          "video": "https://youtu.be/eoA6vaMKQL4",
+          "t": 3651,
+          "votes": {
+            "Karen Clark-Mejia": "Aye",
+            "Lily Schworm": "Aye",
+            "Anthony Carnevale": "Aye",
+            "James Miller": "Aye"
+          }
+        }
+      ]
+    },
     {
       "date": "2026-07-23",
       "name": "Governing Board Workshop",
@@ -71283,71 +72419,71 @@ window.DATA = {
       "name": "Karen Clark-Mejia",
       "current": true,
       "totals": {
-        "aye": 2854,
-        "nay": 19,
+        "aye": 2908,
+        "nay": 23,
         "abstain": 6,
-        "total": 2879
+        "total": 2937
       },
-      "motions": 712,
-      "seconds": 741,
+      "motions": 716,
+      "seconds": 748,
       "first": "2016-12-13",
-      "last": "2026-06-30"
+      "last": "2026-10-13"
     },
     {
       "name": "James Miller",
       "current": true,
       "totals": {
-        "aye": 2430,
-        "nay": 68,
+        "aye": 2470,
+        "nay": 73,
         "abstain": 22,
-        "total": 2520
+        "total": 2565
       },
-      "motions": 716,
-      "seconds": 476,
+      "motions": 743,
+      "seconds": 486,
       "first": "2016-12-13",
-      "last": "2026-06-30"
+      "last": "2026-10-13"
     },
     {
       "name": "Anthony Carnevale",
       "current": true,
       "totals": {
-        "aye": 1034,
-        "nay": 86,
+        "aye": 1082,
+        "nay": 96,
         "abstain": 5,
-        "total": 1125
+        "total": 1183
       },
-      "motions": 196,
-      "seconds": 290,
+      "motions": 206,
+      "seconds": 301,
       "first": "2022-12-13",
-      "last": "2026-06-30"
+      "last": "2026-10-13"
     },
     {
       "name": "Jolyana Jirjees",
       "current": true,
       "totals": {
-        "aye": 971,
-        "nay": 19,
+        "aye": 1010,
+        "nay": 23,
         "abstain": 2,
-        "total": 992
+        "total": 1035
       },
-      "motions": 39,
-      "seconds": 360,
+      "motions": 40,
+      "seconds": 376,
       "first": "2022-12-13",
-      "last": "2026-06-30"
+      "last": "2026-10-13"
     },
     {
       "name": "Lily Schworm",
       "current": true,
       "totals": {
-        "aye": 759,
-        "nay": 41,
+        "aye": 808,
+        "nay": 50,
         "abstain": 1,
-        "total": 801
+        "total": 859
       },
-      "motions": 111,
-      "seconds": 151,
+      "motions": 125,
+      "seconds": 163,
       "first": "2024-05-07",
-      "last": "2026-06-30"
+      "last": "2026-10-13"
     },
     {
       "name": "Jo Alegria",

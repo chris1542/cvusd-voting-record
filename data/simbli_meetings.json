@@ -1,0 +1,13 @@
+{
+ "fetched": "2026-12-07T07:40:00",
+ "source": "https://simbli.eboardsolutions.com/SB_Meetings/SB_MeetingListing.aspx?S=36031467 (Prior); copied by hand in a browser",
+ "meetings": [
+  {"mid": "76747", "date": "2026-07-23", "time": "02:00 PM", "name": "July 23, 2026 Governing Board Workshop", "minutes": false},
+  {"mid": "75928", "date": "2026-08-04", "time": "05:30 PM", "name": "August 4, 2026 Regular Board Meeting", "minutes": true},
+  {"mid": "75929", "date": "2026-09-08", "time": "05:30 PM", "name": "September 8, 2026 Regular Board Meeting", "minutes": true},
+  {"mid": "82540", "date": "2026-09-22", "time": "05:30 PM", "name": "September 22, 2026 Regular Board Meeting", "minutes": true},
+  {"mid": "85512", "date": "2026-10-13", "time": "05:30 PM", "name": "October 13, 2026 Regular Board Meeting", "minutes": true},
+  {"mid": "98569", "date": "2026-11-10", "time": "03:30 PM", "name": "November 10, 2026 Special Joint Workshop of the Governing Board and Personnel Commission", "minutes": false},
+  {"mid": "86941", "date": "2026-11-10", "time": "05:30 PM", "name": "November 10, 2026 Regular Board Meeting", "minutes": false}
+ ]
+}

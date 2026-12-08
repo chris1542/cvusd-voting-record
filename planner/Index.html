@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+<base target="_top">
+<style>
+  :root { --bg:#f6f7f9; --surface:#fff; --s2:#f0f2f5; --text:#1a1d21; --muted:#626a73; --border:#e2e6ea; --accent:#1f6feb; --aye:#1a7f4b; --nay:#c0392b; --warn:#b7791f; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 28px 20px 60px; }
+  h1 { font-size: 26px; margin: 0 0 6px; letter-spacing: -.01em; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 28px 0 10px; }
+  p.lead { color: var(--muted); margin: 0 0 18px; }
+  textarea { width:100%; min-height:130px; font:inherit; padding:12px; border:1px solid var(--border); border-radius:10px; background:var(--surface); }
+  .row { display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-top:10px; }
+  select, button { font:inherit; padding:8px 12px; border-radius:10px; border:1px solid var(--border); background:var(--surface); }
+  button.go { background:var(--accent); color:#fff; border-color:var(--accent); cursor:pointer; font-weight:600; }
+  button:disabled { opacity:.6; cursor:wait; }
+  .note { font-size:13px; color:var(--muted); }
+  .box { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:14px 16px; margin:10px 0; }
+  .warn { border-left:4px solid var(--warn); }
+  .err { border-left:4px solid var(--nay); color:var(--nay); }
+  .cite { display:inline-block; font-size:12px; padding:1px 7px; margin:2px 3px 0 0; border-radius:999px; background:var(--s2); color:var(--accent); cursor:pointer; border:0; }
+  .ev { font-size:14px; }
+  .ev .meta { color:var(--muted); font-size:13px; }
+  .ev a { color:var(--accent); text-decoration:none; margin-right:10px; font-size:13px; }
+  .roll b { font-weight:600; } .Aye { color:var(--aye); } .Nay { color:var(--nay); } .Abstain { color:var(--warn); }
+  .auto { font-size:12px; color:var(--warn); font-weight:600; }
+  pre.draft { white-space:pre-wrap; font:inherit; margin:0; }
+  .hl { outline:2px solid var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Communicate your change</h1>
+  <p class="lead">Describe a change you believe is good for students. This tool finds related votes and trustee remarks in the
+    public board record and suggests how to present your idea to the whole Governing Board, with every point linked to the
+    record so you can check it.</p>
+
+  <textarea id="desc" maxlength="2000" placeholder="Example: Expand after-school tutoring at every elementary school, paid for with existing learning-recovery funds."></textarea>
+  <div class="row">
+    <label>Format
+      <select id="fmt">
+        <option value="email">Email to the board</option>
+        <option value="comment">Public comment (3 minutes)</option>
+        <option value="letter">Letter for the record</option>
+      </select>
+    </label>
+    <button class="go" id="go">Find the record and suggest</button>
+    <span class="note" id="status"></span>
+  </div>
+  <p class="note">Your description is sent to Google's Gemini AI to produce the suggestions and is not saved by this tool.
+    Suggestions are AI-written: check every cited record before you use it.</p>
+
+  <div id="out"></div>
+</div>
+<script>
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function fmtDate(d) { var x = new Date(d + "T00:00:00"); return isNaN(x) ? d : x.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }); }
+  var EV = {};
+  function cites(ids) {
+    return (ids || []).map(function (id) {
+      var e = EV[id]; if (!e) return "";
+      return '<button class="cite" data-id="' + esc(id) + '">' + esc(fmtDate(e.date)) + (e.speaker ? " · " + esc(e.speaker.split(" ").slice(-1)[0]) : " · vote") + "</button>";
+    }).join("");
+  }
+  function evHtml(id, why) {
+    var e = EV[id];
+    var roll = e.roll ? '<div class="roll">' + Object.keys(e.roll).map(function (n) {
+      return "<b>" + esc(n.split(" ")[0]) + '</b>: <span class="' + esc(e.roll[n]) + '">' + esc(e.roll[n]) + "</span>"; }).join(" · ") + "</div>" : "";
+    var auto = /automatic/.test(e.kind) ? '<div class="auto">Automatic transcript — may contain errors; check the video</div>' : "";
+    return '<div class="box ev" id="ev-' + esc(id) + '">' +
+      '<div class="meta">' + esc(fmtDate(e.date)) + " · " + esc(e.kind) + (e.speaker ? " · <b>" + esc(e.speaker) + "</b>" : "") + "</div>" +
+      "<div><b>" + esc(e.title) + "</b>" + (e.result ? " — " + esc(e.result) : "") + "</div>" + roll + auto +
+      (e.text ? "<div>" + esc(e.text) + "</div>" : "") +
+      (why ? '<div class="note">Why it is relevant: ' + esc(why) + "</div>" : "") +
+      "<div>" + (e.video ? '<a href="' + esc(e.video) + '" target="_blank" rel="noopener">▶ Watch</a>' : "") +
+        (e.minutes ? '<a href="' + esc(e.minutes) + '" target="_blank" rel="noopener">📄 Minutes</a>' : "") + "</div></div>";
+  }
+  function render(res) {
+    EV = res.evidence || {};
+    var a = res.advice;
+    if (!a) { $("out").innerHTML = '<div class="box warn">No related records were found in the board record (searched for: ' +
+      esc(res.keywords.join(", ")) + "). Try describing the change with the words the district uses for it.</div>"; return; }
+    var html = "<h2>What the record shows</h2><div class='box'>" + esc(a.record_summary) + "</div>";
+    if (a.framing.length) html += "<h2>Ways to present it</h2>" + a.framing.map(function (f) {
+      return "<div class='box'>" + esc(f.point) + "<div>" + cites(f.ids) + "</div></div>"; }).join("");
+    if (a.questions_raised.length) html += "<h2>Questions trustees have raised on related items</h2>" + a.questions_raised.map(function (q) {
+      return "<div class='box'>" + esc(q.question) + "<div>" + cites(q.ids) + "</div></div>"; }).join("");
+    html += "<h2>Draft</h2><div class='box'><pre class='draft' id='draft'>" + esc(a.draft) + "</pre>" +
+      "<div class='row'><button id='copy'>Copy draft</button><span class='note'>Edit it into your own words before sending.</span></div></div>";
+    if (a.gaps) html += "<h2>What the record doesn't show</h2><div class='box warn'>" + esc(a.gaps) + "</div>";
+    html += "<h2>Records cited</h2>" + a.related_records.map(function (r) { return evHtml(r.id, r.why); }).join("");
+    var extra = Object.keys(EV).filter(function (id) { return !a.related_records.some(function (r) { return r.id === id; }); });
+    html += extra.map(function (id) { return evHtml(id, ""); }).join("");
+    html += "<p class='note'>Searched " + res.searched + " records for: " + esc(res.keywords.join(", ")) + ".</p>";
+    $("out").innerHTML = html;
+    $("copy").onclick = function () { navigator.clipboard.writeText($("draft").textContent); this.textContent = "Copied"; };
+  }
+  $("out").addEventListener("click", function (e) {
+    var b = e.target.closest(".cite"); if (!b) return;
+    var t = $("ev-" + b.getAttribute("data-id")); if (!t) return;
+    t.scrollIntoView({ behavior: "smooth", block: "center" });
+    t.classList.add("hl"); setTimeout(function () { t.classList.remove("hl"); }, 1600);
+  });
+  $("go").onclick = function () {
+    var d = $("desc").value.trim();
+    if (d.length < 20) { $("status").textContent = "Please describe the change in a sentence or two."; return; }
+    $("go").disabled = true; $("status").textContent = "Searching the record and drafting… (about 20–40 seconds)"; $("out").innerHTML = "";
+    google.script.run
+      .withSuccessHandler(function (res) { $("go").disabled = false; $("status").textContent = ""; render(res); })
+      .withFailureHandler(function (err) { $("go").disabled = false; $("status").textContent = "";
+        $("out").innerHTML = '<div class="box err">' + esc(err.message || err) + "</div>"; })
+      .suggest(d, $("fmt").value);
+  };
+</script>
+</body>
+</html>

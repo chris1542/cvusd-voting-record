@@ -37,6 +37,8 @@ hard-coded (see Parser).
 
 ```
 boarddocs.py          The pipeline: fetch from BoardDocs, parse votes, build site data
+planner/              Apps Script + Gemini "communicate your change" tool (invited users; see its README)
+simbli.py             Minutes after 7/23/26 (Simbli): parse hand-copied minutes; build() includes them
 recordings.py         Phase 0: match local recordings to meetings -> data/recordings.json/.md
 analyze.py            Phase 1: agreement / majority figures -> docs/relations.js; topic tags -> data/topics_*
 remarks.py            Phase 2: trustee remarks from the minutes -> docs/remarks.js, remarks_index.js
@@ -73,10 +75,13 @@ Standard library only (no pip installs needed). Python 3.12 is what was used.
 
 **Updating after a board meeting:**
 ```bash
-python3 boarddocs.py list && python3 boarddocs.py && python3 analyze.py && python3 remarks.py && git add -A && git commit -m "Add latest meeting" && git push
+python3 boarddocs.py build && python3 analyze.py && python3 remarks.py
 ```
-(`list` is needed because the meetings list is cached; without it new meetings are
-not seen.)
+**Since Aug 2026 the minutes are on Simbli, not BoardDocs** (see "Simbli" below). New
+minutes are copied by hand in a browser into `data/minutes_simbli/`, then the command
+above rebuilds. Ask before committing/pushing. (For BoardDocs-era refreshes,
+`python3 boarddocs.py list && python3 boarddocs.py` still works; `list` is needed
+because the meetings list is cached.)
 
 ## BoardDocs API (undocumented, public, stable)
 
@@ -176,7 +181,8 @@ Other gotchas, each one a real bug that was fixed:
 ### Ground truth to re-check after any parser change
 
 Run `python3 boarddocs.py build` and confirm:
-- About **3,573 votes**, about **342 split votes**, **11 people (5 current)**.
+- **303 meetings, 3,631 votes, 361 split** (BoardDocs alone: 3,573 votes, 342 split; the
+  BoardDocs part must stay byte-identical when only simbli.py changes), **11 people (5 current)**.
 - Current-board Nay counts close to: Carnevale 86, Miller 68, Schworm 41, Jirjees 19,
   Clark-Mejia 19.
 - **2026-06-30 "E. Approve: Warrants, Wire Transfers and Purchase Orders"**: 4-1,
@@ -243,7 +249,8 @@ Findings:
   2025-01-31). Before 2026 the minutes link the meeting video without per-item times.
   Earlier text saying "every vote has a timestamp" was wrong.
 - **BoardDocs has no meetings after 2026-07-23** (both committees, API and public
-  page). Recordings for 8/4, 9/8, 9/22, 10/13 and 11/10/26 have no minutes to match.
+  page): the district moved to Simbli. Minutes for 8/4, 9/8, 9/22 and 10/13/26 are now in
+  (see "Simbli"); 11/10/26 minutes were not yet published on Dec 7, 2026.
 - 29 BoardDocs meetings since Jan 2023 have no recording here, including 9 regular
   meetings (Jan to Apr 2024 is a large gap) and most workshops.
 - `CVUSD_BM_2023 08 13 2024.mp4` is 8/13/**2024**. Some files are a day off from the
@@ -320,6 +327,111 @@ a roll call, two results with no roll recorded (2026-03-10 "Final Resolution: Mo
 Carries" with no Aye list; 2019-12-17 "Motion Fails" with all five "Not Present at
 Vote"), which cannot be counted, and a 2024-09-10 "Not Present at Vote: James Miller"
 cut off from its vote by a recusal note (Miller shows "—" there; counts unaffected).
+
+## Phase 3 status (Dec 2026): pilot PASSED the 90% gate
+
+Laptop pipeline in `audio/` (run with `.venv/bin/python`; `.venv/` and `audio_work/` are
+git-ignored; HF login done for gated `pyannote/speaker-diarization-community-1`):
+`transcribe.py` (mlx-whisper large-v3, word timestamps, ~12 min per audio hour) ->
+`diarize.py` (pyannote on MPS, ~4-5 min per audio hour) -> `answer_key.py` (aligns the
+near-verbatim minutes to Whisper words with difflib; only runs of >=4 matching words) ->
+`match.py` (WeSpeaker embeddings; trustee profiles from OTHER meetings only; a speaker
+cluster is named only if cosine >= 0.55 and beats the runner-up by 0.05; words in gaps
+<1 s go to the nearest turn).
+Pilot (owner chose 2025-09-09, 2025-10-07, 2024-12-17; leave-one-out), threshold 0.55:
+- 9/9/25: 97.9% of trustee words correct, 1.0% wrong, 1.1% unnamed, precision 98.9%.
+- 10/7/25: 96.4% correct, 3.1% wrong. 12/17/24: 95.9% correct, 3.0% wrong.
+- Real scores equal the "oracle" ceiling, so naming clusters is solved; the remaining
+  error is diarization at turn boundaries (and errors in the minutes' own speaker names).
+- Trustee voices score ~0.95 against their profile; everyone else <= ~0.45. At 0.35,
+  staff get named as trustees (thousands of words on 12/17) — never go below 0.55.
+- A trustee with no profile yet stays unattributed (Carnevale before 12/17 was added).
+
+## Simbli (minutes after 7/23/26), added Dec 7, 2026
+
+Listing: https://simbli.eboardsolutions.com/SB_Meetings/SB_MeetingListing.aspx?S=36031467
+(Meetings -> Meetings Listing -> Prior). Personnel Commission meetings are skipped.
+- **No automatic fetch.** Pages are built by JavaScript behind an Imperva bot check; plain
+  HTTP and headless Playwright both get "Request unsuccessful". Calling the page's own
+  data API with tokens copied from the page was blocked by Claude's safety check. Do not
+  try to get around either. The owner chose copying by hand in a browser.
+- In a Claude session: open the minutes page (`ViewMeeting.aspx?S=36031467&MID=<mid>&T=1`)
+  in the in-app browser, run `simbli.CAPTURE_JS` prefixed with a tag
+  `'@@SIMBLI YYYYMMDD_<mid>@@' + ...`, then copy the tool result out of the session
+  transcript (.jsonl) byte-exact into `data/minutes_simbli/YYYYMMDD_<mid>.html` (a POST to
+  a localhost receiver is blocked by the page's security policy). Add the meeting to
+  `data/simbli_meetings.json`. Retyping 15-20 KB by hand risks errors; don't.
+- Vote format and the rewrites are documented at the top of simbli.py. Ground truth
+  (checked against the pages): 8/4 consultant agreements 2-2 fails (Clark-Mejia, Miller
+  Aye); 9/8 motion to remove conferences fails 2-3; 9/22 motion to table 11A fails 2-2
+  (Miller absent), motion to reject travel fails 2-2, AI for Equity (F3) fails 2-2;
+  10/13 Surplus Chase/Jamacha consensus 2-3 (no formal motion); 10/13 AH#01, RH#01,
+  RH#02 4-1 with Miller the No.
+- Remarks (remarks.py) do not cover Simbli meetings yet (clerk summaries, few trustee lines).
+- Playwright is still installed in `.venv` from the failed attempt; it is unused.
+
+## Phase 4 status (started Dec 6, 2026): full archive run
+
+`audio/run_all.py` runs 49 recordings (136.8 h; one per meeting: the 41 "primary" files
+plus the `EXTRA` list: 11/14/23, 8/13/24 long version, 10/8/24 .mov, and five 2026 files
+with no minutes). Each stage is its own process; every output is written to a temp
+name and renamed, so a killed run restarts safely (`done` = `<name>.emb.json` exists).
+`<name>` = BoardDocs meeting date (the 20250115 file is `20250114`). `audio_work/manifest.json`
+maps name → file → meeting ids (word times are valid only for that file).
+- Launch detached: `nohup caffeinate -is .venv/bin/python audio/run_all.py > audio_work/run.out 2>&1 &`.
+  Watch `audio_work/progress.log`. `--list` shows the plan; names as args run only those.
+- Order: the 19 keyed (near-verbatim "transcript" minutes) meetings first, then other
+  minuted meetings newest first, then the no-minutes 2026 files.
+- Answer keys only for "transcript" meetings (`answer_key.py name=<BoardDocs id>`); summary
+  minutes would give chance matches.
+- `embed.py` saves cluster centroids and trustee enrollment clips (same code as match.py),
+  then the wav is deleted (pilot wavs kept). Stops below 5 GB free.
+- `name.py` names speakers from saved embeddings (profiles = all OTHER keyed meetings),
+  scores keyed meetings leave-one-out, writes `<name>.named.json`. `name.py --gate`
+  reproduces the pilot from stored embeddings: 97.9 / 96.4 / 95.9 exactly (checked).
+- For unkeyed meetings, check named trustees against each meeting's `present` list.
+- 8/13/24 and 10/8/24: which version went to YouTube is unknown, so timestamps may not
+  match YouTube there.
+
+**Phase 4 results (Dec 7, 2026).** The run finished: 45 of 45 recordings, 0 failed (49 `.emb.json` with the pilot).
+`name.py --gate` still gives 97.9 / 96.4 / 95.9. The 19 keyed meetings score 94.1-98.9% correct (precision
+92.0-99.2%). Attendance check (every named trustee vs the minutes' `present` list): no real conflicts. The
+flags were parse artifacts in `present`: a missing comma drops Miller on 11/14 and 12/12/23; "Remote" and
+"(remote)" lines on 10/10/23 and 7/18/25. **4/22/24: Lily Schworm's voice is correctly found, but she was a
+candidate being interviewed, not a trustee.** Jo Alegria (2023) has no voice profile, so her speech may be
+misnamed. A stricter similarity cutoff does not help: errors are at speaker changes, not in naming clusters.
+
+`audio/speech_export.py` (standard library) builds `docs/speech.js` (~1 MB, loaded on demand). It publishes
+trustee passages only under these rules:
+- the meeting's file exactly matches its YouTube upload (22 meetings, Dec 2024 to Jun 2026);
+- the passage has 8 or more words (97.8% of shown words correctly attributed; 94% of trustee words kept);
+- the passage is not inside a sensitive agenda window (`remarks.SENSITIVE_RE` on timestamped minutes lines);
+- for keyed meetings, the minutes agree with the passage;
+- the date is within the trustee's tenure.
+
+Held back: 2023, 4/22/24, the other 2024 files, and Aug-Nov 2026 (YouTube not yet verified). Run it after `name.py`.
+
+## Site search (Dec 7, 2026)
+
+`#/search?q=…&who=…&from=…&to=…&split=1&tab=votes|remarks|audio` is in `docs/app.js` (`renderSearch`). It
+runs entirely in the browser:
+- **Matching:** every word must match the start of a word; words of 3 letters or fewer must match whole
+  words; "quoted phrases" are supported.
+- **Summaries are factual only:** counts, outcome and roll, plus a per-trustee Aye/Nay/Abstain table.
+- **The audio tab** is labeled as an automatic transcript and possibly wrong.
+
+## Communicate-your-change tool (planner/, Dec 7, 2026)
+
+A Google Apps Script web app with a Gemini key, for invited users only. It is not part of the public site.
+- **Setup:** `planner/README.md`.
+- **Access:** an allow-list in Script properties, which fails closed if the visitor's email is unknown.
+- **How it works:** the tool reads the live site's `data.json`, `remarks.js` and `speech.js`. It asks
+  Gemini for search words, retrieves about 70 records, and asks Gemini for cited suggestions.
+- **Links:** the tool keeps only cited ids that exist, and links come from the data.
+- **Rules in the prompt:** use only the records; never characterize motives or predict votes; treat
+  every trustee the same; address the whole board.
+- **Status:** not deployed yet. It needs the owner's key, and `speech.js` only exists on the live
+  site after a push.
 
 ## What's next: see PLAN.md
 

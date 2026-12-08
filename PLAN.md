@@ -118,6 +118,51 @@ site building, publishing) can run on either machine from the same repo.
 - Add a methodology page: sources, how attribution works, known error rate.
 - Add a "Report an error" link on each quote (a GitHub issue or form).
 
+## Later track A: Planning tool (internal, for administrators)
+
+Owner decisions (Dec 2026):
+- **Separate internal tool**, not part of the public voter site. Never deployed from
+  `docs/` (GitHub Pages publishes everything there).
+- **Users:** superintendent, cabinet and administrators. Whether trustees also see it
+  is the superintendent's call.
+- **Cite, never characterize.** It shows what each trustee voted and said, with links
+  to the video second and the minutes. No "persuadable" scores, no summaries of what
+  someone "meant", no predictions about individuals.
+- **Public record only.** Votes, minutes and public meeting speech. Never closed
+  session or anything inferred from it.
+- **Interactive search page.** The user describes an item ("here is what I need
+  passed"); the page shows related past votes (how each trustee voted; split, tabled
+  or amended outcomes with motion wording) and each trustee's own public remarks on
+  similar topics, each with its source link.
+- **An AI API may be used** for matching by meaning (e.g. "outdoor education" finds
+  the YMCA vote). Run a small local server so the API key stays on the machine and is
+  never in the repo or the page. Note: a described item may be a non-public draft;
+  use an API account whose terms exclude training on inputs.
+- Data: `docs/data.json` (votes), `docs/remarks.js` (minutes remarks), and audio
+  transcripts once Phases 3-5 produce them.
+
+## Later track B: Other districts (onboarding)
+
+Owner direction: explore open-sourcing / packaging this later, run from a personal
+device. Platform scope is undecided (BoardDocs-first reuses the most).
+Draft onboarding flow for a superintendent or cabinet:
+1. Paste the minutes link. Detect the platform (BoardDocs, Simbli/eBoard, Diligent
+   Community, Granicus/Legistar, eSCRIBE, PDFs) and the governing-board committee.
+   One adapter per platform; BoardDocs exists.
+2. Confirm the roster: proposed trustees, name variants, terms, trustee areas.
+3. Accuracy check before publishing: about 15 parsed votes (including split, tabled,
+   roll-call) shown beside the minutes text for the clerk to mark right or wrong.
+4. Paste the YouTube channel link. Public listing (title, date, length) matches
+   videos to meetings and gives meeting-level video links with no download.
+   Transcripts and speaker names need audio or captions from the channel OWNER:
+   Google Takeout / YouTube Studio download, or owner sign-in for captions. Do not
+   build in scraping of public YouTube audio (against YouTube's terms).
+5. Voice samples: automatic from transcript-style minutes when available, otherwise a
+   short manual tagging screen.
+6. Publish; update after each meeting with one command or a schedule.
+Keep the code district-neutral as Phases 3-5 are built (no hard-coded names or IDs
+outside config) so this stays possible.
+
 ## Accuracy and fairness (this matters on an election site)
 
 - **Every quote links to its exact second of video.** Voters can check anything.

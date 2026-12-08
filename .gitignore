@@ -13,3 +13,14 @@ data/topics*
 
 # Generated check list from remarks.py (large; rebuild any time).
 data/remarks_check.md
+
+# Audio pipeline Python environment and working files (large; never commit).
+.venv/
+audio_work/
+
+# Firebase CLI cache and debug logs.
+.firebase/
+firebase-debug*.log
+
+# Local code knowledge-graph cache (Understand Anything plugin).
+.ua/

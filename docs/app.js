@@ -310,6 +310,9 @@
       '<section class="hero">' +
         "<h1>How your school board voted</h1>" +
         "<p>Pick a trustee to see every recorded vote they've made on the Cajon Valley Union School District Board — back to 2014. Each vote links to the exact moment in the official meeting video and to the official minutes.</p>" +
+        '<form class="srch-form home" onsubmit="location.hash=\'#/search?q=\'+encodeURIComponent(this.q.value);return false">' +
+          '<input type="search" name="q" placeholder="Search votes and remarks, e.g. charter, budget" aria-label="Search the record">' +
+          '<button class="watch" type="submit">Search</button></form>' +
       "</section>" +
       '<div class="callout">Showing <b>' + voteCount + "</b> recorded votes across <b>" + meetingCount + "</b> meeting" + (meetingCount === 1 ? "" : "s") + (dateRange ? " (" + dateRange + ")" : "") + ". <b>Motions</b> counts how often a trustee <em>initiated</em> an action — a signal of who drives the agenda.</div>" +
       '<div class="section-title">Current board</div>' +
@@ -496,6 +499,287 @@
   }
   function chip(f, label) { return '<button class="chip' + (currentFilter === f ? " active" : "") + '" data-f="' + f + '">' + esc(label) + "</button>"; }
 
+  // ---- search: votes, remarks in the minutes, meeting audio (automatic) ----
+  var SPEECH_NOTE = "Automatic transcript of the meeting audio. Words and who said them were matched by software and may be wrong; " +
+    "check the video before quoting. Only stretches the software matched to a trustee's voice are shown.";
+  function loadScript(src, ready, cb) {
+    if (ready()) return cb(true);
+    var s = document.createElement("script");
+    s.src = src;
+    s.onload = function () { cb(ready()); };
+    s.onerror = function () { cb(false); };
+    document.head.appendChild(s);
+  }
+  function loadSpeech(cb) { loadScript("speech.js", function () { return !!window.SPEECH; }, cb); }
+  function norm(s) {
+    return String(s == null ? "" : s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
+      .replace(/[’']/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+  }
+  // words must all appear (as word starts); "quoted phrases" must appear as written
+  function parseQuery(q) {
+    var terms = [], re = /"([^"]+)"|(\S+)/g, m;
+    while ((m = re.exec(q || ""))) { var t = norm(m[1] || m[2]); if (t) terms.push(t); }
+    return terms;
+  }
+  function matches(txt, terms) {
+    var h = " " + txt + " ";
+    // short words ("ed", "art") match whole words only; longer ones also match longer forms (budget -> budgets)
+    return terms.every(function (t) { return h.indexOf(" " + t + (t.length <= 3 ? " " : "")) > -1; });
+  }
+  function highlight(text, terms) {
+    var s = esc(text);
+    if (!terms.length) return s;
+    var words = [];
+    terms.forEach(function (t) { t.split(" ").forEach(function (w) { if (w.length > 1) words.push(w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")); }); });
+    if (!words.length) return s;
+    var long = words.filter(function (w) { return w.length > 3; }), short = words.filter(function (w) { return w.length <= 3; });
+    var re = [];
+    if (long.length) re.push("\\b(?:" + long.join("|") + ")");
+    if (short.length) re.push("\\b(?:" + short.join("|") + ")\\b");
+    return s.replace(new RegExp("(" + re.join("|") + ")", "gi"), "<mark>$1</mark>");
+  }
+  var VOTE_DOCS = null;
+  function voteDocs() {
+    if (VOTE_DOCS) return VOTE_DOCS;
+    VOTE_DOCS = [];
+    DATA.meetings.forEach(function (m) {
+      m.votes.forEach(function (v, i) {
+        var o = Object.assign({ date: m.date, minutesUrl: m.minutes_url, mid: m.id, vi: i, meeting: m.name }, v);
+        o._txt = norm([v.item, v.desc, v.section, v.result, m.name, v.motion_by, v.second_by].join(" "));
+        VOTE_DOCS.push(o);
+      });
+    });
+    return VOTE_DOCS;
+  }
+  var REMARK_DOCS = null;
+  function remarkDocs() {
+    if (REMARK_DOCS) return REMARK_DOCS;
+    REMARK_DOCS = [];
+    Object.keys(window.REMARKS.meetings).forEach(function (mid) {
+      var r = window.REMARKS.meetings[mid], m = MEET_BY_ID[mid];
+      if (!m) return;
+      function add(entries, context) {
+        entries.forEach(function (e) {
+          if (e.s) REMARK_DOCS.push({ date: m.date, m: m, s: e.s, x: e.x, t: e.t, style: r.style, context: context, _txt: norm(e.x) });
+        });
+      }
+      Object.keys(r.votes).forEach(function (vi) { var v = m.votes[+vi]; add(r.votes[vi], v ? v.item : ""); });
+      r.other.forEach(function (g) { add(g.entries, g.heading || g.section || ""); });
+    });
+    return REMARK_DOCS;
+  }
+  var SPEECH_DOCS = null;
+  function speechDocs() {
+    if (SPEECH_DOCS) return SPEECH_DOCS;
+    SPEECH_DOCS = [];
+    var S = window.SPEECH;
+    Object.keys(S.meetings).forEach(function (k) {
+      var r = S.meetings[k], m = r.mid ? MEET_BY_ID[r.mid] : null;
+      r.segs.forEach(function (g) {
+        SPEECH_DOCS.push({ date: r.date, m: m, meetingName: r.name, video: r.video, s: S.speakers[g[0]], t: g[1], x: g[2], _txt: norm(g[2]) });
+      });
+    });
+    return SPEECH_DOCS;
+  }
+  function tally(v) {
+    var c = { Aye: 0, Nay: 0, Abstain: 0, Absent: 0 };
+    Object.keys(v.votes).forEach(function (n) { if (c[v.votes[n]] != null) c[v.votes[n]]++; });
+    return c;
+  }
+  function outcome(v) {
+    var r = (v.result || "").toLowerCase();
+    if (/fail|dies|not (pass|carr)|denied|defeated/.test(r)) return "failed";
+    if (/carr|pass|approv|adopt/.test(r)) return "carried";
+    return "other";
+  }
+  function voteSummary(v) {
+    var c = tally(v), bits = [c.Aye + " Aye", c.Nay + " Nay"];
+    if (c.Abstain) bits.push(c.Abstain + " Abstain");
+    if (c.Absent) bits.push(c.Absent + " absent");
+    var names = function (val) { return Object.keys(v.votes).filter(function (n) { return v.votes[n] === val; }); };
+    var s = (v.result || "Result not recorded") + " (" + bits.join(", ") + ").";
+    if (v.motion_by) s += " Moved by " + v.motion_by + (v.second_by ? ", seconded by " + v.second_by : "") + ".";
+    if (c.Nay && c.Nay < c.Aye) s += " Nay: " + names("Nay").join(", ") + ".";
+    else if (c.Aye && c.Aye < c.Nay) s += " Aye: " + names("Aye").join(", ") + ".";
+    if (c.Abstain) s += " Abstained: " + names("Abstain").join(", ") + ".";
+    return s;
+  }
+  function inYears(date, st) {
+    var y = +date.slice(0, 4);
+    return (!st.from || y >= +st.from) && (!st.to || y <= +st.to);
+  }
+  function parseSearchHash(h) {
+    var st = { q: "", who: "", from: "", to: "", split: "", tab: "votes" };
+    var qs = h.split("?")[1] || "";
+    qs.split("&").forEach(function (p) {
+      var kv = p.split("="); if (kv[0] in st) st[kv[0]] = decodeURIComponent((kv[1] || "").replace(/\+/g, " "));
+    });
+    return st;
+  }
+  function searchHash(st) {
+    var parts = [];
+    Object.keys(st).forEach(function (k) { if (st[k] && !(k === "tab" && st[k] === "votes")) parts.push(k + "=" + encodeURIComponent(st[k])); });
+    return "#/search" + (parts.length ? "?" + parts.join("&") : "");
+  }
+  function trusteeTable(votes) {
+    var per = {};
+    votes.forEach(function (v) {
+      Object.keys(v.votes).forEach(function (n) {
+        var val = v.votes[n];
+        if (val !== "Aye" && val !== "Nay" && val !== "Abstain") return;
+        per[n] = per[n] || { Aye: 0, Nay: 0, Abstain: 0 };
+        per[n][val]++;
+      });
+    });
+    var names = Object.keys(per).filter(function (n) { return DATA.trustees.some(function (t) { return t.name === n; }); });
+    names.sort(function (a, b) {
+      var ta = per[a].Aye + per[a].Nay + per[a].Abstain, tb = per[b].Aye + per[b].Nay + per[b].Abstain;
+      return tb - ta || (a < b ? -1 : 1);
+    });
+    if (!names.length) return "";
+    return '<table class="agree srch-tally"><thead><tr><th>Trustee</th><th>Aye</th><th>Nay</th><th>Abstain</th></tr></thead><tbody>' +
+      names.map(function (n) {
+        return '<tr><th scope="row"><a href="#/trustee/' + encodeURIComponent(n) + '">' + esc(n) + "</a></th>" +
+          '<td style="color:var(--aye)">' + per[n].Aye + '</td><td style="color:var(--nay)">' + per[n].Nay +
+          '</td><td style="color:var(--abstain)">' + per[n].Abstain + "</td></tr>";
+      }).join("") + "</tbody></table>";
+  }
+  function voteSummaryBlock(votes, st) {
+    if (!votes.length) return "";
+    var ds = votes.map(function (v) { return v.date; }).sort();
+    var oc = { carried: 0, failed: 0, other: 0 }, split = 0;
+    votes.forEach(function (v) { oc[outcome(v)]++; if (v.split) split++; });
+    var range = ds[0] === ds[ds.length - 1] ? fmtDate(ds[0]) : fmtDate(ds[0]) + " – " + fmtDate(ds[ds.length - 1]);
+    var parts = [oc.carried + " carried", oc.failed + " failed"];
+    if (oc.other) parts.push(oc.other + " with another result (consensus, procedural or not recorded)");
+    return '<div class="callout srch-sum"><b>' + votes.length + "</b> matching vote" + (votes.length === 1 ? "" : "s") + ", " + range + ". " +
+      parts.join(", ") + ". <b>" + split + "</b> " + (split === 1 ? "was" : "were") + " split (not unanimous)." +
+      (st.who ? "" : " Counts below are how each trustee voted on these items.") + "</div>" +
+      (st.who ? "" : trusteeTable(votes));
+  }
+  function speechRow(d, terms, kind) {
+    var video = d.video || (d.m && d.m.video);
+    var ctx = kind === "remark"
+      ? (d.context ? esc(d.context) + " · " : "") + fmtDate(d.date)
+      : fmtDate(d.date) + (d.meetingName ? " · " + esc(d.meetingName) : "");
+    var minutes = d.m && d.m.minutes_url ? ' <a class="rm-min" href="' + esc(d.m.minutes_url) + '" target="_blank" rel="noopener">📄 Minutes</a>' : "";
+    return '<div class="srch-line">' +
+      '<div class="rm-ghead"><a href="#/trustee/' + encodeURIComponent(d.s) + '"><b>' + esc(d.s) + "</b></a>" +
+        '<span class="muted"> · ' + ctx + "</span>" + minutes + "</div>" +
+      '<p class="rm-line">' + highlight(d.x, terms) + clipLink(video, d.t) + "</p>" +
+      (kind === "remark" ? remarkLabel(d.style) : "") +
+    "</div>";
+  }
+  function renderSearch(h) {
+    var st = parseSearchHash(h);
+    var terms = parseQuery(st.q);
+    var years = DATA.meetings.filter(function (m) { return m.votes.length; }).map(function (m) { return +m.date.slice(0, 4); });
+    var y0 = Math.min.apply(null, years), y1 = Math.max.apply(null, years), yopts = "";
+    for (var y = y1; y >= y0; y--) yopts += "<option>" + y + "</option>";
+    var people = DATA.trustees.map(function (t) { return t.name; }).sort();
+    function sel(name, label, opts, val) {
+      return '<label class="srch-f"><span>' + label + '</span><select name="' + name + '"><option value="">Any</option>' +
+        opts.replace('<option>' + val + '</option>', '<option selected>' + val + "</option>") + "</select></label>";
+    }
+    var nothing = !terms.length && !st.who && !st.from && !st.to && !st.split;
+    app.innerHTML =
+      '<p class="back"><a href="#/">← All trustees</a></p>' +
+      '<section class="hero"><h1>Search the record</h1>' +
+        "<p>Search every recorded vote, trustees’ remarks in the official minutes, and automatic transcripts of meeting audio. " +
+        "Results are drawn from the record and summarized by count only.</p></section>" +
+      '<form class="srch-form" id="srchform">' +
+        '<input type="search" name="q" value="' + esc(st.q) + '" placeholder="e.g. charter, budget, &quot;outdoor education&quot;" aria-label="Search words" autofocus>' +
+        '<button class="watch" type="submit">Search</button>' +
+        '<div class="srch-filters">' +
+          sel("who", "Trustee", people.map(function (n) { return "<option>" + esc(n) + "</option>"; }).join(""), esc(st.who)) +
+          sel("from", "From", yopts, st.from) + sel("to", "To", yopts, st.to) +
+          '<label class="srch-f srch-check"><input type="checkbox" name="split" value="1"' + (st.split ? " checked" : "") + "> Split votes only</label>" +
+        "</div>" +
+      "</form>" +
+      '<div id="srchres">' + (nothing ? '<p class="note">Type words to search, or pick a trustee or years.</p>' : '<p class="note">Searching…</p>') + "</div>";
+
+    var form = document.getElementById("srchform");
+    function submit(e) {
+      if (e) e.preventDefault();
+      var f = new FormData(form);
+      location.hash = searchHash({ q: f.get("q") || "", who: f.get("who") || "", from: f.get("from") || "", to: f.get("to") || "",
+        split: f.get("split") ? "1" : "", tab: st.tab });
+    }
+    form.addEventListener("submit", submit);
+    Array.prototype.forEach.call(form.querySelectorAll("select, input[type=checkbox]"), function (x) { x.addEventListener("change", submit); });
+    setFooter();
+    if (nothing) return;
+
+    var votes = voteDocs().filter(function (v) {
+      return matches(v._txt, terms) && inYears(v.date, st) && (!st.split || v.split) &&
+        (!st.who || (v.votes[st.who] && v.votes[st.who] !== "—") || v.motion_by === st.who || v.second_by === st.who);
+    }).sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : a.vi - b.vi; });
+    var box = document.getElementById("srchres");
+    var lists = { votes: votes, remarks: null, audio: null };
+
+    function lineFilter(d) { return matches(d._txt, terms) && inYears(d.date, st) && (!st.who || d.s === st.who); }
+    function tabs() {
+      function tab(k, label) {
+        var n = lists[k] ? lists[k].length : "…";
+        return '<button class="chip' + (st.tab === k ? " active" : "") + '" data-tab="' + k + '">' + label + " " + n + "</button>";
+      }
+      return '<div class="filters" id="srchtabs">' + tab("votes", "Votes") + tab("remarks", "Remarks in minutes") +
+        tab("audio", "Meeting audio (automatic)") + "</div>";
+    }
+    var PAGE = 40, shown = 0;
+    function rowsFor(k, from, to) {
+      var L = lists[k];
+      if (k === "votes") return L.slice(from, to).map(function (v) {
+        var mine = st.who ? v.votes[st.who] : null;
+        return voteRow(v, mine && /^(Aye|Nay|Abstain)$/.test(mine) ? mine : null).replace('<div class="sub">', '<div class="srch-vsum">' + esc(voteSummary(v)) + '</div><div class="sub">');
+      }).join("");
+      return L.slice(from, to).map(function (d) { return speechRow(d, terms, k === "remarks" ? "remark" : "audio"); }).join("");
+    }
+    function draw() {
+      var L = lists[st.tab];
+      var head = tabs();
+      if (!L) { box.innerHTML = head + '<p class="note">Loading…</p>'; wire(); return; }
+      var intro = st.tab === "votes" ? voteSummaryBlock(L, st)
+        : st.tab === "remarks" ? '<div class="callout">' + esc(REMARKS_NOTE) + " Each line is labeled by how the minutes were written.</div>"
+        : '<div class="callout auto">' + esc(SPEECH_NOTE) + (window.SPEECH && window.SPEECH.coverage ? " " + esc(window.SPEECH.coverage) : "") + "</div>";
+      shown = Math.min(PAGE, L.length);
+      box.innerHTML = head + intro + (L.length
+        ? '<div class="' + (st.tab === "votes" ? "votes" : "srch-lines") + '" id="srchlist">' + rowsFor(st.tab, 0, shown) + "</div>" + moreBtn(L)
+        : '<div class="empty">Nothing matches.</div>');
+      wire();
+    }
+    function moreBtn(L) { return shown < L.length ? '<button class="chip srch-more">Show more (' + (L.length - shown) + " left)</button>" : ""; }
+    function wire() {
+      document.getElementById("srchtabs").addEventListener("click", function (e) {
+        var c = e.target.closest(".chip"); if (!c) return;
+        st.tab = c.getAttribute("data-tab");
+        history.replaceState(null, "", searchHash(st));
+        draw();
+      });
+      var mb = box.querySelector(".srch-more");
+      if (mb) mb.addEventListener("click", function () {
+        var L = lists[st.tab], from = shown;
+        shown = Math.min(shown + PAGE, L.length);
+        document.getElementById("srchlist").insertAdjacentHTML("beforeend", rowsFor(st.tab, from, shown));
+        mb.remove();
+        box.insertAdjacentHTML("beforeend", moreBtn(L));
+        wire();
+      });
+    }
+    draw();
+    var byDate = function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : (a.t || 0) - (b.t || 0); };
+    loadRemarks(function (ok) {
+      if (!document.getElementById("srchres")) return;
+      lists.remarks = ok ? remarkDocs().filter(lineFilter).sort(byDate) : [];
+      draw();
+    });
+    loadSpeech(function (ok) {
+      if (!document.getElementById("srchres")) return;
+      lists.audio = ok ? speechDocs().filter(lineFilter).sort(byDate) : [];
+      draw();
+    });
+  }
+
   // ---- footer + router ----------------------------------------------------
   function setFooter() {
     var f = document.getElementById("footer-meta");
@@ -506,7 +790,8 @@
     currentFilter = "all";
     window.scrollTo(0, 0);
     pairFilter = "contested";
-    if (h.indexOf("trustee/") === 0) renderTrustee(decodeURIComponent(h.slice("trustee/".length)));
+    if (h === "search" || h.indexOf("search?") === 0) renderSearch(h);
+    else if (h.indexOf("trustee/") === 0) renderTrustee(decodeURIComponent(h.slice("trustee/".length)));
     else if (h.indexOf("pair/") === 0) {
       var parts = h.slice("pair/".length).split("/");
       renderPair(decodeURIComponent(parts[0] || ""), decodeURIComponent(parts[1] || ""));
